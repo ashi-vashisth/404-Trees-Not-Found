@@ -145,9 +145,9 @@ async def scan_events(street: Street, token: str, model: str, api_key: str) -> A
             await asyncio.gather(context_task, *tasks, return_exceptions=True)
 
 
-def settings() -> tuple[str, str, str]:
+def settings(*keys: str) -> tuple[str, ...]:
     env = dotenv_values(REPO_ROOT / ".env")
-    keys = ("MAPILLARY_TOKEN", "OPENAI_MODEL", "OPENAI_API_KEY")
+    keys = keys or ("MAPILLARY_TOKEN", "OPENAI_MODEL", "OPENAI_API_KEY")
     missing = [key for key in keys if not (env.get(key) or "").strip()]
     if missing:
         raise RuntimeError("Set these variables in .env: " + ", ".join(missing))

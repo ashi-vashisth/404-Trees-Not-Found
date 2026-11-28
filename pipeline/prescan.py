@@ -13,7 +13,7 @@ from .street import resolve_street
 
 
 async def prescan(clicks: list[list[float]], coverage_only: bool) -> int:
-    credentials = settings()
+    credentials = settings("MAPILLARY_TOKEN") if coverage_only else settings()
     token = credentials[0]
     successful = set()
     async with httpx.AsyncClient(timeout=10) as http:

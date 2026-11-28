@@ -165,7 +165,7 @@ async def survival(photo: UploadFile = File(), spotId: str = Form(min_length=1))
         return {"spotId": spotId, "verdict": "unclear",
                 "advice": "Mock mode has no photo assessment.", "confidence": 0.0}
     try:
-        _, model, key = settings()
+        model, key = settings("OPENAI_MODEL", "OPENAI_API_KEY")
     except RuntimeError:
         raise HTTPException(503, "Vision model credentials are missing") from None
 

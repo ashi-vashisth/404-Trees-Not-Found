@@ -26,3 +26,17 @@ Added live and fixture SSE, offline cache lookup by street geometry, atomic cach
 ## Person A · Step 7 · prescan and future images
 
 Added a coverage-first prescan CLI and image editing for each cache's three highest-priority planting spots. Selected candidate clicks near BTS On Nut, Phra Khanong and Ekkamai. The coverage command stopped before contacting Mapillary because the root .env is absent. The image command stopped for the missing OpenAI key. No verified cache files or illustrations were produced.
+
+## Person A · Step 8 · latency verification
+
+Measured local Uvicorn over loopback on ten requests per path. Scan timings start before POST /scan and end at the first spot or done event. Cache lookup used a temporary copy of the mock SpotsFile, with MOCK=0 and no credentials. Times are median / maximum.
+
+| Path | First pin | Full scan or response |
+|---|---:|---:|
+| Mock SSE | 1.15 / 7.85 ms | 1.58 / 8.44 ms |
+| Offline cache SSE | 1.24 / 5.04 ms | 1.36 / 5.17 ms |
+| Mock survival | — | 0.63 / 0.95 ms |
+| Live scan, up to 800 m | Unmeasured | Unmeasured |
+| Live survival | — | Unmeasured |
+
+The real first-pin, 800 m and survival targets remain unverified because the root .env is absent. Coverage checks now need only the Mapillary token. Survival checks need only the OpenAI key and vision model. All 16 rule tests passed in the available Python 3.14 environment.
