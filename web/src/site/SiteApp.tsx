@@ -99,6 +99,7 @@ export function SiteApp() {
         </select>
       </label>
       <button type="button" className="primary" onClick={() => setRun((r) => r + 1)}>Scan this street again</button>
+      <a href="/">Site survey</a>
       <a href="?fleet">Fleet view</a>
     </header>
 

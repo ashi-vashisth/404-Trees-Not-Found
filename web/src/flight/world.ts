@@ -1,4 +1,7 @@
 import * as T from "three";
+import SunCalc from "suncalc";
+import {canopyAt,heightAt} from "../sim/growth";
+import type {Species} from "../../../shared/types";
 import {sites,cellAssessor,columnsBehind,duration,type Cell,type Verdict} from "./geography";
 import {drawSite} from "./mappedWorld";
 
@@ -105,6 +108,33 @@ export function createFlight(host:HTMLElement,id:string,report:(time:number,colu
     frame=requestAnimationFrame(render);
   }
   frame=requestAnimationFrame(render);
-  return {start(){time=0;running=true;last=performance.now();},pause(){running=false;},resume(){running=true;last=performance.now();},
+  // Planned trees and the real sun, set from the site report.
+  const forest=new T.Group();scene.add(forest);
+  const leafMaterials=new Map<string,T.MeshStandardMaterial>();
+  const bark=new T.MeshStandardMaterial({color:"#6a5a4a",roughness:.9});
+  const crownGeometry=new T.IcosahedronGeometry(1,2),trunkGeometry=new T.CylinderGeometry(.7,1,1,8);
+  function setTrees(trees:{x:number;z:number;species:Species}[],years:number){
+    forest.clear();
+    for(const t of trees){
+      const h=heightAt(t.species,years),r=canopyAt(t.species,years);
+      if(h<.3||r<.15)continue;
+      const tone=t.species.id.length%3;
+      const leaf=leafMaterials.get(t.species.id)??new T.MeshStandardMaterial({color:["#3f6330","#4f7337","#46683a"][tone],roughness:.85,flatShading:true});
+      leafMaterials.set(t.species.id,leaf);
+      const trunk=new T.Mesh(trunkGeometry,bark);trunk.scale.set(Math.max(.12,r*.06),h*.5,Math.max(.12,r*.06));trunk.position.set(t.x,h*.25,t.z);
+      const crown=new T.Mesh(crownGeometry,leaf);crown.scale.set(r,(h*.62)/2,r);crown.position.set(t.x,h*.66,t.z);
+      for(const m of [trunk,crown]){m.castShadow=true;m.receiveShadow=true;forest.add(m);}
+    }
+  }
+  function setSun(date:Date){
+    const p=SunCalc.getPosition(date,site.center[1],site.center[0]);
+    const bearing=p.azimuth+Math.PI,alt=Math.max(.02,p.altitude),d=150;
+    sun.position.set(Math.cos(alt)*Math.sin(bearing)*d,Math.sin(alt)*d,-Math.cos(alt)*Math.cos(bearing)*d);
+    sun.target.position.set(0,0,0);
+    sun.intensity=p.altitude>0?2.6:.15;
+    sun.color.set(p.altitude<.26?"#ffc896":"#fff2df");
+    Object.assign(sun.shadow.camera,{left:-120,right:120,top:120,bottom:-120,near:1,far:400});sun.shadow.camera.updateProjectionMatrix();
+  }
+  return {setTrees,setSun,start(){time=0;running=true;last=performance.now();},pause(){running=false;},resume(){running=true;last=performance.now();},
     dispose(){stopTiles();renderer.domElement.removeEventListener("pointerup",pick);cancelAnimationFrame(frame);resize.disconnect();scene.traverse(obj=>{if(obj instanceof T.Mesh){obj.geometry.dispose();const mats=Array.isArray(obj.material)?obj.material:[obj.material];mats.forEach(m=>{if("map" in m)m.map?.dispose();m.dispose();});}});renderer.dispose();renderer.domElement.remove();}};
 }

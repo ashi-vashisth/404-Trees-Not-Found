@@ -75,3 +75,19 @@
   .site-head { flex-wrap: wrap; gap: 8px 16px; padding: 8px 16px; }
   .street-pick { margin-left: 0; }
 }
+
+/* Survey view: Janav's 3D survey in the stage, the report beside it. */
+.site-tabs { display: flex; gap: 4px; margin-left: auto; }
+.site-tabs a, .site-head > a { color: var(--grey); text-decoration: none; padding: 4px 8px; border-radius: 4px; }
+.site-tabs a[aria-current="page"] { color: var(--ink); background: #e3ddd0; }
+.site-head > a:hover, .site-tabs a:hover { color: var(--ink); }
+.sim.inline { position: static; width: auto; padding: 0; border: 0; background: none; }
+.survey-layout .flight { height: 100%; background: #c9c4b8; color: var(--ink); }
+.survey-layout .flight-head, .survey-layout .coverage-readout { display: none; }
+.survey-layout .flight-panel { left: 16px; bottom: 16px; width: min(320px, calc(100% - 32px)); padding: 12px 14px; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 1px 2px #0003; backdrop-filter: none; }
+.survey-layout .flight-panel h1 { font-size: 16px; letter-spacing: 0; margin: 2px 0 4px; }
+.survey-layout .flight-panel p { color: var(--grey); font-size: 13px; }
+.survey-layout .flight-place, .survey-layout .flight-controls span { color: var(--grey); font: 500 12px var(--mono); letter-spacing: 0; }
+.survey-layout .flight-controls button { background: var(--leaf); color: var(--paper); border-radius: 4px; padding: 6px 12px; font-weight: 600; }
+.survey-layout .flight-panel progress { height: 2px; accent-color: var(--leaf); }
+.survey-layout .mapcredits { background: var(--paper); color: var(--grey); }
