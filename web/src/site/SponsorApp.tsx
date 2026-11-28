@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
-import type { Species } from "../../../shared/types";
-import { species as catalog } from "../map/demo";
+import { MONTHS, SITES, sampleTrees, type Status, type Tree } from "./plantedTrees";
 import { canopyAt } from "../sim/growth";
 import { CO2_KG_PER_MATURE_TREE_YEAR } from "./analysis";
 import "./site.css";
@@ -10,52 +9,11 @@ import "./site.css";
  * sponsor sees after a year of monthly LINE/web photo check-ins, not real results.
  */
 
-type Status = "alive" | "stressed" | "dead";
-interface Check { month: number; status: Status; note: string }
-interface Tree { id: string; site: string; species: Species; checks: Check[]; replacedAt?: number }
-
-const MONTHS = ["Dec 25", "Jan 26", "Feb 26", "Mar 26", "Apr 26", "May 26", "Jun 26", "Jul 26", "Aug 26", "Sep 26", "Oct 26", "Nov 26"];
-const HOT = new Set([3, 4, 5]); // Mar–May
-const SITES: [string, string[], number][] = [
-  ["Lat Krabang meadow", ["yangna", "pradu", "yomhin", "inthanin"], 31],
-  ["Sukhumvit Rd, On Nut", ["pradu", "pikul", "jik", "sok", "inthanin", "yangna"], 28],
-  ["Southern parcel, Bang Khun Thian", ["jik", "wa", "inthanin", "pradu"], 40],
-  ["Rama I Road, Siam", ["yangna", "jik"], 2],
-];
-const NOTES: Record<Status, string[]> = {
-  alive: ["New leaves, healthy colour", "Canopy filling out", "Healthy, no action"],
-  stressed: ["Leaf scorch after hot spell: water twice a week", "Wilting: check the tree guard and water", "Yellowing leaves: inspect drainage"],
-  dead: ["No live leaves: replace next month", "Snapped trunk: replace with a guarded sapling"],
-};
-
-function rng(seed: number) { return () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296); }
-
-function sampleTrees(): Tree[] {
-  const r = rng(2026);
-  const trees: Tree[] = [];
-  for (const [site, ids, n] of SITES) for (let i = 0; i < n; i++) {
-    const sp = catalog.get(ids[i % ids.length])!;
-    const checks: Check[] = [];
-    let state: Status = "alive", replacedAt: number | undefined;
-    for (let m = 0; m < 12; m++) {
-      const month = (m + 11) % 12 + 1; // Dec=12, Jan=1, ...
-      const heat = HOT.has(month) ? (sp.floodTolerant ? 2.2 : 3) : 1;
-      if (state === "dead") { state = "alive"; replacedAt = m; }
-      else if (state === "stressed") state = r() < 0.72 ? "alive" : r() < 0.5 ? "stressed" : "dead";
-      else state = r() < 0.035 * heat ? "stressed" : r() < 0.006 * heat ? "dead" : "alive";
-      const pool = NOTES[state];
-      checks.push({ month: m, status: state, note: pool[Math.floor(r() * pool.length)] });
-    }
-    trees.push({ id: `T-${String(trees.length + 1).padStart(3, "0")}`, site, species: sp, checks, replacedAt });
-  }
-  return trees;
-}
-
 const fmt = (n: number, d = 0) => n.toLocaleString("en-GB", { maximumFractionDigits: d, minimumFractionDigits: d });
 const STATUS: Record<Status, { label: string; icon: string; color: string }> = {
-  alive: { label: "Alive", icon: "●", color: "#2f6b3a" },
-  stressed: { label: "Needs water", icon: "▲", color: "#b7791f" },
-  dead: { label: "Replace", icon: "✕", color: "#b0503c" },
+  alive: { label: "Alive", icon: "●", color: "var(--green)" },
+  stressed: { label: "Needs water", icon: "▲", color: "var(--amber)" },
+  dead: { label: "Replace", icon: "✕", color: "var(--red)" },
 };
 
 export function SponsorApp() {
@@ -102,10 +60,11 @@ export function SponsorApp() {
 
   return <div className="site sponsor">
     <header className="site-head">
-      <p className="wordmark"><span lang="th">ร่ม</span> Rom</p>
+      <p className="wordmark">RootMap</p>
       <nav className="site-tabs" aria-label="Views">
         <a href="/">Thailand</a><a href="?site=R01">Drone surveys</a><a href="?street">Street scan</a>
         <a href="?sponsor" aria-current="page">Sponsor dashboard</a>
+        <a href="?doctor">Tree Doctor</a><a href="?field">Drone code</a>
       </nav>
       <button type="button" className="primary" onClick={() => window.print()}>Export ESG report</button>
     </header>
@@ -140,16 +99,16 @@ export function SponsorApp() {
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Survival fell from 100% to ${fmt(monthly[11].survival, 1)}% over 12 months, mostly in the hot months March to May`}
           onMouseLeave={() => setHover(null)}>
           {[lo, (lo + 100) / 2, 100].map((v) => <g key={v}>
-            <line x1={P.l} x2={W - P.r} y1={y(v)} y2={y(v)} stroke="#d6d0c3" strokeWidth={1} />
-            <text x={P.l - 6} y={y(v) + 4} textAnchor="end" fontSize={11} fill="#6b6a63">{fmt(v)}%</text></g>)}
-          <rect x={x(3)} width={x(5) - x(3)} y={P.t} height={H - P.t - P.b} fill="#b7791f" opacity={0.08} />
-          <text x={(x(3) + x(5)) / 2} y={P.t + 12} textAnchor="middle" fontSize={11} fill="#6b6a63">hot season</text>
-          {monthly.map((d) => <text key={d.m} x={x(d.m)} y={H - 8} textAnchor="middle" fontSize={10} fill="#6b6a63">{d.m % 2 ? "" : MONTHS[d.m]}</text>)}
-          <path d={path} fill="none" stroke="#2f6b3a" strokeWidth={2} />
-          {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={P.t} y2={H - P.b} stroke="#1d1f1c" strokeWidth={1} opacity={0.4} />}
-          {monthly.map((d) => <circle key={d.m} cx={x(d.m)} cy={y(d.survival)} r={hover === d.m ? 5 : 4} fill="#2f6b3a" stroke="#f3f0e8" strokeWidth={2} />)}
+            <line x1={P.l} x2={W - P.r} y1={y(v)} y2={y(v)} stroke="var(--line)" strokeWidth={1} />
+            <text x={P.l - 6} y={y(v) + 4} textAnchor="end" fontSize={11} fill="var(--muted)">{fmt(v)}%</text></g>)}
+          <rect x={x(3)} width={x(5) - x(3)} y={P.t} height={H - P.t - P.b} fill="var(--amber)" opacity={0.08} />
+          <text x={(x(3) + x(5)) / 2} y={P.t + 12} textAnchor="middle" fontSize={11} fill="var(--muted)">hot season</text>
+          {monthly.map((d) => <text key={d.m} x={x(d.m)} y={H - 8} textAnchor="middle" fontSize={10} fill="var(--muted)">{d.m % 2 ? "" : MONTHS[d.m]}</text>)}
+          <path d={path} fill="none" stroke="var(--green)" strokeWidth={2} />
+          {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={P.t} y2={H - P.b} stroke="var(--text)" strokeWidth={1} opacity={0.4} />}
+          {monthly.map((d) => <circle key={d.m} cx={x(d.m)} cy={y(d.survival)} r={hover === d.m ? 5 : 4} fill="var(--green)" stroke="var(--panel)" strokeWidth={2} />)}
           {monthly.map((d) => <rect key={d.m} x={x(d.m) - 22} width={44} y={P.t} height={H - P.t - P.b} fill="transparent" onMouseEnter={() => setHover(d.m)} />)}
-          <text x={x(11) - 4} y={y(monthly[11].survival) - 10} textAnchor="end" fontSize={12} fill="#1d1f1c">{fmt(monthly[11].survival, 1)}%</text>
+          <text x={x(11) - 4} y={y(monthly[11].survival) - 10} textAnchor="end" fontSize={12} fill="var(--text)">{fmt(monthly[11].survival, 1)}%</text>
         </svg>
         <p className="meta" aria-live="polite">{hover === null ? "Hover a month for details." :
           `${MONTHS[hover]}: ${fmt(monthly[hover].survival, 1)}% of original saplings alive · ${monthly[hover].stressed} trees flagged as needing water`}</p>

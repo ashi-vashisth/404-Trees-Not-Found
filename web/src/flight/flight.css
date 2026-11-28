@@ -1,31 +1,31 @@
-.flight {position:relative;isolation:isolate;height:100dvh;overflow:hidden;background:#25312f;color:#fff6e5}
+.flight {position:relative;isolation:isolate;height:100dvh;overflow:hidden;background:var(--base);color:var(--text)}
 .flight-world,.flight-world canvas {position:absolute;inset:0;width:100%;height:100%;display:block}
 .flight-head {position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:16px;padding:20px clamp(16px,3vw,44px) 55px;background:linear-gradient(#152120a8,transparent);pointer-events:none;text-shadow:0 1px 4px #17201c}
-.flight-head strong {font-size:26px;letter-spacing:-.05em}.flight-head strong span {color:#c8ffd5;font-size:22px}.flight-head>span {border-left:1px solid #ffffff80;padding-left:16px;font-size:13px}
-.flight-panel {position:absolute;bottom:clamp(12px,3vw,40px);left:clamp(12px,3vw,40px);width:min(355px,calc(100% - 24px));background:#152522ed;backdrop-filter:blur(12px);padding:20px 22px 16px;border:1px solid #85988a88;border-radius:14px;box-shadow:0 5px 25px #18232133}
-.flight-place,.flight-controls span,.flight-panel small {font:11px ui-monospace,monospace;letter-spacing:.08em;color:#c4debd}
+.flight-head strong {font-size:26px;letter-spacing:-.05em}.flight-head strong span {color:var(--accent);font-size:22px}.flight-head>span {border-left:1px solid #ffffff80;padding-left:16px;font-size:13px}
+.flight-panel {position:absolute;bottom:clamp(12px,3vw,40px);left:clamp(12px,3vw,40px);width:min(355px,calc(100% - 24px));background:#121b29f2;backdrop-filter:blur(12px);padding:20px 22px 16px;border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 25px #18232133}
+.flight-place,.flight-controls span,.flight-panel small {font:11px ui-monospace,monospace;letter-spacing:.08em;color:var(--muted)}
 .flight-panel h1 {font-size:clamp(29px,4vw,44px);line-height:1.05;letter-spacing:-.055em;margin:7px 0 9px}
-.flight-panel p,.flight-species {font-size:14px;line-height:1.45;color:#e1e8dd}.flight-species {margin-top:5px;font-style:italic}
+.flight-panel p,.flight-species {font-size:14px;line-height:1.45;color:var(--text)}.flight-species {margin-top:5px;font-style:italic}
 .flight-controls {display:flex;align-items:center;justify-content:space-between;margin-top:15px}
-.flight-controls button {background:#cdf6ad;color:#153427;font-weight:750;border:0;border-radius:6px;padding:10px 17px}
-.flight-panel progress {width:100%;height:5px;accent-color:#b6ed9c;margin-top:11px}
+.flight-controls button {background:var(--accent);color:var(--base);font-weight:750;border:0;border-radius:6px;padding:10px 17px}
+.flight-panel progress {width:100%;height:5px;accent-color:var(--accent);margin-top:11px}
 .flight-panel ol {padding:0;list-style:none;margin:10px 0}.flight-panel li {display:flex;gap:10px;align-items:center;border-bottom:1px solid #ffffff20;padding:5px 0;font-size:14px}
-.flight-tag {position:absolute;transform:translate(-50%,-100%);background:#12362ded;border:1px solid #86e3ad;color:#dbffe4;padding:5px 10px;border-radius:6px;font-size:12px;pointer-events:none;white-space:nowrap}
+.flight-tag {position:absolute;transform:translate(-50%,-100%);background:#121b29f2;border:1px solid var(--cyan);color:var(--text);padding:5px 10px;border-radius:6px;font-size:12px;pointer-events:none;white-space:nowrap}
 @media(max-width:600px){.flight-panel{padding:12px 15px}.flight-head{padding:14px}.flight-tag{transform:translate(-50%,-160%)}}
-.survey-nav {margin-left:auto;display:flex;gap:3px;padding:4px;background:#102521dd;border-radius:8px;pointer-events:auto}
-.survey-nav a {padding:6px 10px;color:#e4efdf;text-decoration:none;font-size:12px;border-radius:5px;text-shadow:none}
-.survey-nav a[aria-current=page] {color:#14281d;background:#c4edb2}
-.coverage-readout {position:absolute;right:clamp(12px,3vw,40px);bottom:clamp(12px,3vw,40px);background:#172825ec;padding:16px 20px;border-radius:12px;border:1px solid #839a8988;color:#e7f1df}
-.coverage-readout small,.coverage-readout div {font-size:12px;color:#c4d8bf}
-.coverage-readout strong {display:block;color:#b4f0a9;font:600 42px/1.2 ui-monospace,monospace;letter-spacing:-.08em}
+.survey-nav {margin-left:auto;display:flex;gap:3px;padding:4px;background:#121b29f2;border-radius:8px;pointer-events:auto}
+.survey-nav a {padding:6px 10px;color:var(--text);text-decoration:none;font-size:12px;border-radius:5px;text-shadow:none}
+.survey-nav a[aria-current=page] {color:var(--base);background:var(--accent)}
+.coverage-readout {position:absolute;right:clamp(12px,3vw,40px);bottom:clamp(12px,3vw,40px);background:#121b29f2;padding:16px 20px;border-radius:12px;border:1px solid var(--line);color:var(--text)}
+.coverage-readout small,.coverage-readout div {font-size:12px;color:var(--muted)}
+.coverage-readout strong {display:block;color:var(--accent);font:600 42px/1.2 ui-monospace,monospace;letter-spacing:-.08em}
 .coverage-readout strong span {font-size:20px;letter-spacing:0}
 @media(max-width:700px){.coverage-readout{top:72px;bottom:auto;padding:8px 11px}.coverage-readout strong{font-size:24px}.coverage-readout div{display:none}.survey-nav a{padding:6px;font-size:11px}.flight-head>span{display:none}}
 .coverage-readout ul {padding:0;margin:8px 0;list-style:none;font-size:12px;}
 .coverage-readout li {display:flex;gap:6px;align-items:center;margin:4px 0}
 .coverage-readout li b {margin-left:auto}
 .coverage-readout i {width:8px;height:8px;border-radius:2px}
-.candidate {background:#61ff92}.blocked {background:#ff745e}.review {background:#ffd16f}
-.mapcredits {position:absolute;bottom:0;right:0;background:#12221eee;color:white;padding:2px 5px;font-size:9px}.mapcredits a {color:inherit}
+.candidate {background:var(--green)}.blocked {background:var(--red)}.review {background:var(--amber)}
+.mapcredits {position:absolute;bottom:0;right:0;background:#121b29f2;color:white;padding:2px 5px;font-size:9px}.mapcredits a {color:inherit}
 .mapped-flight .flight-panel,.mapped-flight .coverage-readout {bottom:28px}
 @media(max-width:700px){
 .mapped-flight .flight-head {flex-wrap:wrap;gap:4px}.mapped-flight .survey-nav {width:100%;overflow-x:auto}.mapped-flight .survey-nav a {white-space:nowrap}

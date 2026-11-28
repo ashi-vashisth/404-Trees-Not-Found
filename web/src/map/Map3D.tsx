@@ -68,12 +68,12 @@ export function Map3D({ scan, spots, selected, flightProgress, scanning, onSelec
       map.addLayer({
         id: "scan-glow", source: "scan-route", type: "line",
         layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": "#66e6ac", "line-width": 17, "line-blur": 8, "line-opacity": 0.8 },
+        paint: { "line-color": "#35dc76", "line-width": 17, "line-blur": 8, "line-opacity": 0.8 },
       });
       map.addLayer({
         id: "scan-route", source: "scan-route", type: "line",
         layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": "#75f3ad", "line-width": 5 },
+        paint: { "line-color": "#adf500", "line-width": 5 },
       });
       setStyleVersion((previous) => previous + 1);
     });

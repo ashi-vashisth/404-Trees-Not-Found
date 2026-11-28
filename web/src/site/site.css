@@ -2,17 +2,17 @@
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Thai:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap");
 
 .site {
-  --paper: #f3f0e8; --ink: #1d1f1c; --leaf: #2f6b3a; --grey: #6b6a63; --rule: #d6d0c3;
+  --paper: var(--base); --ink: var(--text); --leaf: var(--accent); --grey: var(--muted); --rule: var(--line);
   --sans: "IBM Plex Sans", "IBM Plex Sans Thai", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
   display: grid; grid-template: "head head" 48px "report stage" minmax(0, 1fr) / clamp(360px, 32vw, 396px) minmax(0, 1fr);
-  height: 100vh; height: 100dvh; background: var(--paper); color: var(--ink); font: 14px/1.45 var(--sans); color-scheme: light;
+  height: 100vh; height: 100dvh; background: var(--paper); color: var(--ink); font: 14px/1.45 var(--sans); color-scheme: dark;
 }
 .site :focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
 
-.site-head { grid-area: head; display: flex; align-items: center; gap: 24px; padding: 0 16px; border-bottom: 1px solid var(--rule); }
+.site-head { background: var(--panel); grid-area: head; display: flex; align-items: center; gap: 24px; padding: 0 16px; border-bottom: 1px solid var(--rule); }
 .wordmark { font-weight: 600; font-size: 16px; }
-.wordmark span { color: var(--leaf); margin-right: 4px; }
+.wordmark { color: var(--leaf); }
 .street-pick { display: flex; align-items: center; gap: 8px; margin-left: auto; color: var(--grey); }
 .street-pick select { font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 4px; padding: 4px 8px; }
 .site .primary { font: 600 14px var(--sans); color: var(--paper); background: var(--leaf); border: 0; border-radius: 4px; padding: 6px 12px; cursor: pointer; }
@@ -39,12 +39,12 @@
 
 .plan { list-style: none; padding: 0; }
 .plan button { display: grid; grid-template-columns: 8px 1fr auto; gap: 8px; align-items: baseline; width: 100%; padding: 8px 4px; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-top: 1px solid var(--rule); cursor: pointer; }
-.plan button:hover { background: #e8e3d7; }
-.plan button[aria-pressed="true"] { background: #dfe8dc; }
+.plan button:hover { background: var(--surface); }
+.plan button[aria-pressed="true"] { background: var(--selection); }
 .plan small { display: block; color: var(--grey); font-size: 12px; }
 .method p { color: var(--grey); font-size: 12px; max-width: 60ch; }
 
-.site-stage { grid-area: stage; position: relative; overflow: hidden; background: #c9c4b8; }
+.site-stage { grid-area: stage; position: relative; overflow: hidden; background: var(--surface); }
 .site-map { position: absolute; inset: 0; }
 .site-map-error { position: absolute; left: 16px; top: 16px; padding: 8px 12px; background: var(--paper); border: 1px solid var(--rule); }
 .site-pin { display: block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; background: var(--pin); box-shadow: 0 1px 2px #0006; cursor: pointer; font-size: 0; animation: drop .25s ease-out both; }
@@ -65,7 +65,7 @@
 .site .spot-label, .site .info-card i, .site .info-card dt, .site .spot-analysis dt { color: var(--grey); }
 .site .close { border-color: var(--rule); }
 .site .priority strong { color: var(--leaf); font-family: var(--mono); }
-.site .photo-placeholder { background: #e8e3d7; color: var(--grey); border-radius: 4px; }
+.site .photo-placeholder { background: var(--surface); color: var(--grey); border-radius: 4px; }
 .site .street-view-link { color: var(--leaf); }
 .spot-analysis dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
 
@@ -79,10 +79,10 @@
 /* Survey view: Janav's 3D survey in the stage, the report beside it. */
 .site-tabs { display: flex; gap: 4px; margin-left: auto; }
 .site-tabs a, .site-head > a { color: var(--grey); text-decoration: none; padding: 4px 8px; border-radius: 4px; }
-.site-tabs a[aria-current="page"] { color: var(--ink); background: #e3ddd0; }
+.site-tabs a[aria-current="page"] { color: var(--ink); background: var(--surface); }
 .site-head > a:hover, .site-tabs a:hover { color: var(--ink); }
 .sim.inline { position: static; width: auto; padding: 0; border: 0; background: none; }
-.survey-layout .flight { height: 100%; background: #c9c4b8; color: var(--ink); }
+.survey-layout .flight { height: 100%; background: var(--surface); color: var(--ink); }
 .survey-layout .flight-head, .survey-layout .coverage-readout { display: none; }
 .survey-layout .flight-panel { left: 16px; bottom: 16px; width: min(320px, calc(100% - 32px)); padding: 12px 14px; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 1px 2px #0003; backdrop-filter: none; }
 .survey-layout .flight-panel h1 { font-size: 16px; letter-spacing: 0; margin: 2px 0 4px; }
@@ -94,52 +94,29 @@
 
 /* Survey workspace: keep the canvas clear and the primary action in one place. */
 .survey-layout {grid-template-rows:58px minmax(0,1fr)}
-.survey-layout .site-head {gap:14px;background:#faf8f2}
+.survey-layout .site-head {gap:14px;background:var(--panel)}
 .survey-layout .wordmark {display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:21px;letter-spacing:-.04em}
-.survey-layout .wordmark span {color:var(--paper);background:var(--leaf);font-size:16px;padding:3px 7px;border-radius:4px}
 .site-tabs {min-width:0;overflow-x:auto;scrollbar-width:thin}
 .site-tabs a {white-space:nowrap;padding:7px 9px;font-size:13px}
-.site-tabs a[aria-current="page"] {background:#dfebda;color:#284e2a;font-weight:600}
+.site-tabs a[aria-current="page"] {background:var(--blue);color:var(--text);font-weight:600}
 .survey-layout .report {padding:0 20px 28px}
 .survey-layout .report > header {padding:20px 0 16px;border-bottom:1px solid var(--rule)}
 .district {font:500 11px var(--mono);color:var(--grey);margin-bottom:6px}
 .survey-layout .report h1 {font-size:clamp(24px,2.4vw,32px);letter-spacing:-.045em}
-.survey-results {
-  background: #193f31;
-  color: #fffdf2;
-  border-radius: 6px;
-  margin-top: 14px;
-  padding: 16px;
-}
-.survey-metrics {
-  display: grid;
-  grid-template-columns: .88fr 1.12fr;
-  gap: 12px;
-  margin: 0 0 14px;
-}
-.survey-metrics div + div {border-left: 1px solid #537161; padding-left: 12px}
-.survey-metrics dt {font-size: 13px; font-weight: 600}
-.survey-metrics dd {
-  margin: 4px 0 0;
-  color: #daf59e;
-  font: 600 clamp(32px, 3vw, 44px)/1.05 var(--sans);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -.045em;
-  white-space: nowrap;
-}
-.survey-metrics small {font-size: 15px; letter-spacing: 0}
-.progress-label {display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.survey-metrics {display:grid;grid-template-columns:1fr 1.2fr;gap:16px;margin:18px 0}
+.survey-metrics div+div {border-left:1px solid var(--rule);padding-left:16px}
+.survey-metrics strong,.survey-metrics span {display:block}
+.survey-metrics strong {font:600 32px/1.2 var(--sans);letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--leaf)}
+.survey-metrics span {font-size:13px;font-weight:600}
+.progress-label {font-size:12px}
+.progress-label {display:flex;align-items:center;justify-content:space-between}
 .progress-label b {font:500 12px var(--mono)}
-.survey-layout .report progress {height:5px;margin:5px 0;appearance:none;border-radius:3px;overflow:hidden;background:#496554}
-.survey-results progress::-webkit-progress-bar {background:#496554}
-.survey-results progress::-webkit-progress-value {background:#c4e69b}
-.survey-results progress::-moz-progress-bar {background:#c4e69b}
-.survey-results .meta {color:#d2dfd5}
-.report-switch {display:flex;gap:3px;padding:3px;background:#e6e3d9;border-radius:5px;margin:16px 0 0}
-.report-switch button {flex:1;background:transparent;border:0;border-radius:3px;padding:7px;font:600 13px var(--sans);color:#54594f}
-.report-switch button[aria-pressed=true] {background:#faf9f3;color:#244f30;box-shadow:0 1px 2px #0002}
+.survey-layout .report progress {height:5px;margin:5px 0}
+.report-switch {display:flex;gap:3px;padding:3px;background:var(--surface);border-radius:5px;margin:16px 0 0}
+.report-switch button {flex:1;background:transparent;border:0;border-radius:3px;padding:7px;font:600 13px var(--sans);color:var(--muted)}
+.report-switch button[aria-pressed=true] {background:var(--blue);color:var(--text);box-shadow:0 1px 2px #0002}
 .survey-layout .report h2 {font-size:15px;color:var(--ink);letter-spacing:-.015em}
-.ground-strip {display:flex;height:8px;overflow:hidden;background:#dedbd1;border-radius:3px;margin-bottom:12px}
+.ground-strip {display:flex;height:8px;overflow:hidden;background:var(--surface);border-radius:3px;margin-bottom:12px}
 .survey-layout .sizes th,.survey-layout .sizes td {padding-block:7px}
 .survey-layout .sizes td {white-space:nowrap}
 .report-method {margin:16px 0;color:var(--grey)}
@@ -163,14 +140,14 @@
   .survey-layout .report {border-right:0}
   .survey-layout .flight-controls button {white-space:nowrap}
 }
-.report .survey-review {border-left:3px solid var(--leaf);background:#eaf0e4;margin:16px 0;padding:12px 14px}
+.report .survey-review {border-left:3px solid var(--leaf);background:var(--panel);margin:16px 0;padding:12px 14px}
 .survey-review p+p,.survey-review button {margin-top:8px}
 
 /* Thailand start map */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chips button { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 4px; background: transparent; color: var(--ink); cursor: pointer; }
 .chips button:hover { border-color: var(--leaf); color: var(--leaf); }
-.picked { background: #e8eee3; margin: 0 -16px; padding-left: 16px !important; padding-right: 16px !important; }
+.picked { background: var(--selection); margin: 0 -16px; padding-left: 16px !important; padding-right: 16px !important; }
 .big { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
 
 /* Sponsor dashboard */
@@ -194,3 +171,79 @@
 .scan-note .primary { margin-left: 8px; padding: 3px 10px; font-size: 13px; }
 .report .send { display: block; width: 100%; margin: 12px 0 4px; padding: 8px 12px; }
 .report .send:disabled { opacity: .6; }
+
+.survey-resources {display:flex;gap:16px;font-size:13px}.survey-resources a {color:var(--leaf)}
+.photo-health {padding:16px 0;border-block-start:1px solid var(--rule)}
+.report .photo-health h2 {font:600 19px var(--sans);color:var(--ink)}
+.photo-health label {display:grid;gap:4px;font-size:13px;font-weight:600;margin:12px 0}
+.photo-health input {max-width:100%;font:inherit}
+.photo-thumb {display:block;width:auto;max-width:100%;height:96px;object-fit:contain;margin-bottom:10px}
+.photo-health .primary:disabled {opacity:.55}
+.photo-result {padding:12px;margin-top:12px;background:var(--selection);border-left:3px solid var(--leaf)}
+.photo-result p,.photo-health [role=alert] {margin-top:6px}
+
+.chips select {font:inherit;font-size:13px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:4px 8px}
+
+/* Colour groups the map controls, planting results and photo tools. */
+.planting-dashboard > header {
+  margin-inline: -16px;
+  padding-inline: 16px;
+  background: #183797;
+  border-bottom-color: #4265cf;
+}
+.planting-dashboard h1,
+.planting-dashboard .lede b { color: var(--text); }
+.planting-dashboard .chips :is(button, select) {
+  color: var(--text);
+  background: #183448;
+  border-color: #35759b;
+}
+.planting-dashboard .chips :is(button, select):hover { background: var(--surface); }
+.planting-dashboard .photo-health {
+  margin-block: 14px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.planting-dashboard .photo-health h2 { color: var(--cyan); }
+.planting-dashboard .photo-health img { max-width: 100%; }
+.planting-dashboard .plan b {
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--accent);
+  background: var(--surface);
+}
+@media (max-width: 860px) {
+  .thailand-map { grid-template-columns: minmax(0, 1fr); }
+  .thailand-map .site-tabs { width: 100%; margin-left: 0; overflow-x: auto; }
+}
+
+.road-scan select {font:inherit;max-width:100%;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:5px}
+.road-picker {display:grid;gap:4px;margin-bottom:10px}
+.road-scan .report progress {height:5px}
+@media(max-width:860px){.road-scan {grid-template-columns:minmax(0,1fr)}}
+
+/* Shared by the dashboard photo checker and the individual tree inspection. */
+.photo-health input[type=file] {display:block; width:100%; min-width:0; color:var(--grey)}
+.photo-health input::file-selector-button,.frame-preview button {
+  margin-right:8px; padding:7px 10px; border:1px solid var(--rule); border-radius:4px;
+  background:var(--surface); color:var(--ink); font:inherit; cursor:pointer;
+}
+.frame-preview {min-width:0; margin-top:14px}
+.frame-preview h3 {margin:0 0 8px; font-size:15px; line-height:1.4}
+.frame-preview figure {margin:8px 0 0}
+.frame-preview img {display:block; width:100%; max-height:260px; object-fit:contain; background:var(--base); border-radius:4px}
+.frame-preview figcaption {margin:7px 0 4px; font-weight:600}
+
+.site a:where(:not([class])) { text-underline-offset: 3px; }
+.site :where(.report,.field-body,.sponsor-body) a { color:var(--cyan); }
+.site :where(.report, .field-body, .sponsor-body) :where(button:not([class]),select,option) { background-color:var(--surface); color:var(--text); }
+.site .maplibregl-control-container,.site .maplibregl-popup { color-scheme:light; }
+.site .primary:hover:enabled { background:#c3ff33; }
+.planting-dashboard > header .meta {color:#dce6ff}
+
+@media print {
+  .site {color-scheme:light; --base:white; --text:#111722; --panel:white; --surface:#eef0f3;
+    --muted:#384453; --line:#87919e; --accent:#245000; --green:#106c35; --cyan:#005b86; --amber:#824700; --red:#a92c23}
+}

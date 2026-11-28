@@ -12,6 +12,7 @@ export interface Candidate {
   lat: number;
   kind: string;
   name?: string;
+  city?: string;
   areaM2: number;
   trees: number;
   buildingsNear: number;
@@ -104,7 +105,7 @@ export function findCandidates(map: Map, source: string, bounds: LngLatBounds): 
 import bangkok from "./candidates-bangkok.json";
 
 /** Bangkok candidates swept at full detail (zoom 14), so the city view shows every site at once. */
-export const BANGKOK_BOUNDS: [number, number, number, number] = [100.45, 13.64, 100.72, 13.88];
+
 export function bangkokCandidates(bounds: LngLatBounds): Candidate[] {
   return (bangkok.rows as [number, number, number, number, number, number | null, number, string, string | null][])
     .filter(([lng, lat]) => bounds.contains([lng, lat]))
@@ -134,4 +135,18 @@ export function nameSites(map: Map, source: string, list: Candidate[]) {
     c.name = `${label[c.kind] ?? "Open ground"}${best && best.d < 0.018 ** 2 ? ` in ${best.name}` : ""}`;
   }
   return list;
+}
+
+import regions from "./candidates-regional.json";
+
+/** Representative city sites visible before detailed vector tiles have loaded. */
+export const regionalSites: Candidate[] = regions.sites.map(s => ({
+  ...s, id: `regional-${s.lng},${s.lat}`, name: s.name ?? undefined,
+  score: impactScore(s.buildingsNear, s.trees, s.transitM),
+  outline: { type: "Polygon", coordinates: [] },
+}));
+
+export function siteLabel(c: Candidate) {
+  const kind = c.kind.replaceAll("_", " ");
+  return c.name || (c.city ? `${c.city} · ${kind}` : `${kind} at ${c.lat.toFixed(4)}°, ${c.lng.toFixed(4)}°`);
 }

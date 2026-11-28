@@ -1,0 +1,76 @@
+.site.field-page {display:flex;flex-direction:column;min-height:100dvh;height:auto}
+.field-page .site-head {min-height:48px}
+.field-body {width:min(1160px,100%);margin:0 auto;padding:clamp(18px,4vw,54px);box-sizing:border-box}
+.field-intro h1 {font-size:clamp(30px,4.2vw,54px);line-height:1.06;letter-spacing:-.045em;margin:8px 0 12px}
+.field-intro p:not(.district),.field-snippet p {max-width:68ch}
+.field-intro button,.field-snippet details {margin-top:12px}
+.field-columns {display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}
+.field-body h2 {font-size:20px;letter-spacing:-.025em;margin-bottom:8px}
+.field-body h3 {font-size:15px;margin:15px 0 5px}
+.field-columns section,.field-snippet {min-width:0;padding:18px;border:1px solid var(--rule);background:var(--panel);border-radius:4px}
+.field-body details summary,.field-body a {color:var(--leaf);cursor:pointer}
+.field-columns a,.field-columns details {display:block;margin-top:12px}
+.field-body pre {background:var(--base);color:var(--text);padding:16px;border-radius:4px;overflow:auto;max-height:400px;font:13px/1.5 var(--mono);margin:10px 0}
+.doctor-page .field-body {max-width:1180px}
+.doctor-page .field-intro .district, .doctor-detail .district {
+  color:var(--leaf); font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:12px;
+}
+.doctor-controls {
+  display:flex; flex-wrap:wrap; align-items:end; gap:14px 20px;
+  margin:24px 0; padding:16px 20px; background:#173085; border:1px solid #345ac0; border-radius:8px;
+}
+.doctor-controls label,.doctor-progress {display:grid; gap:5px; min-width:0}
+.doctor-controls label {font-size:13px; font-weight:600}
+.doctor-controls select,.doctor-controls .primary {
+  min-height:40px; border-radius:5px; padding:8px 12px; font:inherit;
+}
+.doctor-controls select {width:100%; color:var(--ink); background:var(--panel); border:1px solid var(--line)}
+.doctor-controls .primary {font-weight:600}
+.doctor-controls .primary:disabled {opacity:.75}
+.doctor-progress {margin-left:auto; align-self:center; font:500 12px/1.5 var(--mono)}
+.doctor-progress progress {width:100%; height:6px; accent-color:var(--leaf)}
+.doctor-grid {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:20px; align-items:start}
+.doctor-queue,.doctor-detail {padding:clamp(15px,2vw,24px); min-width:0; border:1px solid var(--rule); border-radius:8px; background:var(--panel)}
+.doctor-summary {display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.doctor-summary > div {padding:12px; border-radius:5px; color:var(--amber); background:#432d10}
+.doctor-summary > div + div {color:var(--green); background:#12392a}
+.doctor-summary strong {display:block; font:600 29px/1.1 var(--sans); font-variant-numeric:tabular-nums}
+.queue-head {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 12px; margin:18px 0 10px}
+.queue-head h2 {margin:0}
+.queue-head label {display:flex; align-items:center; gap:4px; font-size:13px}
+.queue-head input {accent-color:var(--leaf)}
+.doctor-list {list-style:none; padding:0; margin:0; max-height:420px; overflow:auto}
+.doctor-list button {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:10px;
+  width:100%; padding:10px; background:transparent; border:0; border-top:1px solid var(--rule);
+  color:var(--ink); font:inherit; text-align:left;
+}
+.doctor-list button b {display:block; font:500 12px/1.5 var(--mono)}
+.doctor-list button[aria-pressed=true] {background:var(--selection); box-shadow:inset 3px 0 var(--leaf)}
+.condition {display:inline-block; width:fit-content; max-width:100%; border-radius:5px; padding:3px 8px; font-size:12px; font-weight:600}
+.condition.alive {color:var(--green); background:#12392a}
+.condition.stressed,.condition.unclear {color:var(--amber); background:#432d10}
+.condition.dead {color:var(--red); background:#451d24}
+.doctor-detail h2 {margin:6px 0 10px; font-size:24px}
+.doctor-detail h2 em {display:block; color:var(--grey); font-size:16px; font-weight:400; letter-spacing:0}
+.doctor-detail .photo-health {margin-top:20px; padding-bottom:0}
+.doctor-detail .photo-health h2 {font-size:19px}
+@media(max-width:740px){
+  .doctor-grid,.field-columns {grid-template-columns:minmax(0,1fr)}
+  .doctor-list {max-height:225px}
+  .field-page .site-tabs {overflow-x:auto; margin:0; max-width:100%}
+  .doctor-controls {display:grid; grid-template-columns:minmax(0,1fr); gap:10px; padding:14px}
+  .doctor-progress {width:100%; margin:0}
+}
+@media print {.field-page .site-head,.field-intro button,.field-columns details,.field-columns a,.field-snippet details {display:none}.field-body {padding:0}.field-body pre {white-space:pre-wrap;max-height:none;color:#17281d;background:transparent;border:1px solid #aaa}.field-columns {gap:12px;margin:12px 0}.field-page {height:auto}}
+
+.warning-photo {margin:14px 0; border:1px solid var(--rule); border-radius:6px; overflow:hidden; background:var(--panel)}
+.warning-photo img {display:block; width:100%; height:clamp(170px,25vh,250px); object-fit:contain; background:var(--base)}
+.warning-photo figcaption {padding:8px 12px; font-size:13px}
+.warning-photo small {display:block; margin-top:3px; color:var(--grey)}
+
+.site-overhead {margin:14px 0; border:1px solid var(--rule); border-radius:6px; overflow:hidden; background:var(--panel)}
+.site-overhead img {display:block; width:100%; aspect-ratio:5/3; object-fit:cover}
+.site-overhead figcaption,.site-overhead > p {padding:8px 12px}
+.site-overhead small {display:block; margin-top:3px; color:var(--muted)}
+.symptom-reference {margin-top:10px}

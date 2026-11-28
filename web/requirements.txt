@@ -1,0 +1,4 @@
+-r ../pipeline/requirements.txt
+opencv-python-headless
+numpy
+pillow

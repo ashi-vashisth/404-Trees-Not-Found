@@ -38,7 +38,7 @@ export function Flight({mission=missions[0],onExit,hooks={}}:{mission?:Mission;o
   }
   return <main className="flight mapped-flight">
     <div className="flight-world" ref={host}/>
-    <header className="flight-head"><strong><span lang="th">ร่ม</span> Rom</strong><span>Ground survey</span>
+    <header className="flight-head"><strong>RootMap</strong><span>Ground survey</span>
       {onExit?<button className="return-fleet" onClick={onExit}>← Bangkok fleet</button>:
         <nav className="survey-nav" aria-label="Survey locations">{missions.map(m=><a key={m.id} href={`?site=${m.id}`} aria-current={m.id===mission.id?"page":undefined}>{m.district}</a>)}<a href="?fleet=1">City fleet ↗</a></nav>}
     </header>

@@ -5,6 +5,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import SunCalc from "suncalc";
 import type { Position, Spot } from "../../../shared/types";
 import { sizeColors, sizeNames } from "../map/demo";
+import { facades, surfaceTile } from "../flight/buildingSurfaces";
 import { DroneFleetLayer } from "./DroneFleet";
 import { addLabels, GLYPHS } from "./labels";
 import { footprints, formation, mappedSwath, pathLength, pointAlong } from "./flight";
@@ -33,8 +34,10 @@ const style: StyleSpecification = {
 
 type Layers = ReturnType<typeof treeLayers>;
 
-export function SiteMap({ route, flightPath, spots, layers, selected, date, scanning, progress, onSelect }: {
+export function SiteMap({ route, flightPath, spots, layers, selected, date, scanning, progress, onSelect, roadChecks, onMapReady }: {
   route: Position[]; flightPath: Position[]; spots: Spot[]; layers: Layers; selected: string | null; date: Date;
+  onMapReady?: (ready: boolean) => void;
+  roadChecks?: GeoJSON.FeatureCollection<GeoJSON.Point>;
   scanning: boolean; progress: number; onSelect: (id: string) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
@@ -47,39 +50,44 @@ export function SiteMap({ route, flightPath, spots, layers, selected, date, scan
   const progressRef = useRef(progress);
   progressRef.current = progress;
 
+  const initialCenter = useRef<Position>(route[0] ?? [100.6012, 13.7058]);
+
   useEffect(() => {
     if (!host.current) return;
     let m: Map;
     try {
-      m = new Map({ container: host.current, style, center: [100.6012, 13.7058], zoom: 17.2, pitch: 58, bearing: -38, maxPitch: 80, attributionControl: { compact: true } });
-    } catch { setFailed(true); return; }
+      m = new Map({ container: host.current, style, center: initialCenter.current, zoom: 17.2, pitch: 58, bearing: -38, maxPitch: 80, attributionControl: { compact: true } });
+    } catch { setFailed(true); onMapReady?.(true); return; }
     m.addControl(new NavigationControl({ visualizePitch: true }), "top-right");
     m.on("load", () => {
       const geo = (id: string) => m.addSource(id, { type: "geojson", data: empty });
-      ["route", "shadows", "crowns", "trunks", "swath", "footprints"].forEach(geo);
+      ["route", "shadows", "crowns", "trunks", "swath", "footprints", "road-checks"].forEach(geo);
       m.addLayer({ id: "swath", type: "fill", source: "swath", paint: { "fill-color": "#ffffff", "fill-opacity": 0.1 } });
       m.addLayer({ id: "route", type: "line", source: "route", layout: { "line-cap": "round" },
         paint: { "line-color": "#ffffff", "line-width": 1.5, "line-opacity": 0.55, "line-dasharray": [3, 3] } });
       m.addLayer({ id: "footprints", type: "line", source: "footprints", paint: { "line-color": "#ffffff", "line-width": 1, "line-opacity": 0.7 } });
       m.addLayer({ id: "shadows", type: "fill", source: "shadows", paint: { "fill-color": "#0b1418", "fill-opacity": 0.42 } });
-      // Buildings: facade tones vary per building (shophouse render, concrete, tile, glass towers),
-      // with a darker roof slab on top so roofs read against walls.
       const h: ExpressionSpecification = ["coalesce", ["get", "render_height"], 9];
       const base: ExpressionSpecification = ["coalesce", ["get", "render_min_height"], 0];
-      const pick: ExpressionSpecification = ["%", ["round", ["*", h, 7]], 6];
+      const pick: ExpressionSpecification = ["case", [">=", h, 35], 3,
+        ["%", ["abs", ["to-number", ["id"], ["round", h]]], 3]];
+      for (const index of facades.keys()) {
+        for (const finish of ["facade","roof"]) {
+          const tile = surfaceTile(index, finish === "roof");
+          m.addImage(`${finish}-${index}`, tile.getContext("2d")!.getImageData(0, 0, tile.width, tile.height), {pixelRatio:3});
+        }
+      }
       m.addLayer({ id: "buildings", type: "fill-extrusion", source: "osm", "source-layer": "building", minzoom: 14,
         paint: {
-          "fill-extrusion-color": ["case", [">", h, 55],
-            ["match", ["%", ["round", h], 3], 0, "#9fadb5", 1, "#b9c2c4", "#c9cdca"],
-            ["match", pick, 0, "#e4ddcf", 1, "#d8cfbf", 2, "#cfc6b8", 3, "#e8e4da", 4, "#c9bba6", "#dad4c9"]],
+          "fill-extrusion-pattern": ["match", pick, 0, "facade-0", 1, "facade-1", 2, "facade-2", "facade-3"],
           "fill-extrusion-height": h,
           "fill-extrusion-base": base,
           "fill-extrusion-opacity": 1,
           "fill-extrusion-vertical-gradient": true,
         } });
-      m.addLayer({ id: "roofs", type: "fill-extrusion", source: "osm", "source-layer": "building", minzoom: 15,
+      m.addLayer({ id: "roofs", type: "fill-extrusion", source: "osm", "source-layer": "building", minzoom: 14,
         paint: {
-          "fill-extrusion-color": ["case", [">", h, 55], "#7d8a90", ["match", pick, 0, "#8f8578", 1, "#a2988a", 2, "#7f7a72", "#9a9184"]],
+          "fill-extrusion-pattern": ["match", pick, 0, "roof-0", 1, "roof-1", 2, "roof-2", "roof-3"],
           "fill-extrusion-base": ["-", h, 0.4],
           "fill-extrusion-height": ["+", h, 0.05],
         } });
@@ -88,18 +96,22 @@ export function SiteMap({ route, flightPath, spots, layers, selected, date, scan
       m.addLayer({ id: "crowns", type: "fill-extrusion", source: "crowns",
         paint: { "fill-extrusion-color": ["get", "color"], "fill-extrusion-height": ["get", "height"],
           "fill-extrusion-base": ["get", "base"], "fill-extrusion-vertical-gradient": true } });
+      m.addLayer({ id: "road-checks", type: "circle", source: "road-checks", paint: {
+        "circle-radius": 5, "circle-color": ["match", ["get", "verdict"], "candidate", "#35dc76", "blocked", "#ff695c", "#ffb521"],
+        "circle-stroke-width": 1, "circle-stroke-color": "#fff",
+      } });
       addLabels(m);
       m.on("click", "crowns", (e) => { const id = e.features?.[0]?.properties?.spotId; if (id) select.current(String(id)); });
       m.on("mouseenter", "crowns", () => { m.getCanvas().style.cursor = "pointer"; });
       m.on("mouseleave", "crowns", () => { m.getCanvas().style.cursor = ""; });
-      setReady((v) => v + 1);
+      setReady((v) => v + 1); onMapReady?.(true);
     });
     m.on("error", (e) => { console.warn("map:", e.error?.message); if (String(e.error?.message ?? "").includes("WebGL")) setFailed(true); });
     setMap(m);
     if (import.meta.env.DEV) (window as unknown as { romMap: Map }).romMap = m;
     const live = markers.current;
     return () => { live.forEach((x) => x.remove()); live.clear(); m.remove(); setMap(null); };
-  }, []);
+  }, [onMapReady]);
 
   // Route line and camera framing.
   useEffect(() => {
@@ -115,6 +127,10 @@ export function SiteMap({ route, flightPath, spots, layers, selected, date, scan
       map.easeTo({ center: mid, zoom: Math.min(18.4, zoom), pitch: 56, bearing: bearingOf(route), duration: 1400 });
     }
   }, [map, ready, route, scanning]);
+
+  useEffect(() => {
+    if (ready) map?.getSource<GeoJSONSource>("road-checks")?.setData(roadChecks ?? empty);
+  }, [map, ready, roadChecks]);
 
   // Trees, trunks, shadows.
   useEffect(() => {
@@ -172,11 +188,11 @@ export function SiteMap({ route, flightPath, spots, layers, selected, date, scan
     const fleet = new DroneFleetLayer();
     map.addLayer(fleet, "trunks");
     const total = pathLength(flightPath);
-    let lead = 0, frame = 0, swathAt = -100;
+    let lead = progressRef.current * total, frame = 0, swathAt = -100;
     const started = performance.now();
     const tick = (now: number) => {
       const t = (now - started) / 1000;
-      const target = 30 + progressRef.current * (total - 30);
+      const target = progressRef.current * total;
       lead += (target - lead) * 0.025;
       const craft = formation(flightPath, lead, t);
       fleet.craft = craft;

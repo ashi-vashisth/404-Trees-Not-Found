@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import SunCalc from "suncalc";
 import type { Position, ScanEvent, ScanRequest, ScanStarted, Species, Spot, SpotsFile } from "../../../shared/types";
 import { missions } from "../fleet/missions";
+import { loadCustomSurvey } from "./customSite";
 import sample from "./sample-street.json";
 import { InfoCard } from "../map/InfoCard";
 import { cachedStreets, sizeColors, sizeNames, species as catalog } from "../map/demo";
@@ -22,7 +23,7 @@ function eventsFor(file: SpotsFile): ScanEvent[] {
   ];
 }
 
-const streets: Street[] = [
+const presetStreets: Street[] = [
   // Real streets scanned by the AI pipeline (data/cache), replayed offline. First, so the demo opens on real data.
   ...cachedStreets.map((file) => ({ id: file.streetId, name: `${file.streetName} (AI scan)`, events: eventsFor(file) })),
   ...missions.map(m => ({ id: m.id, name: m.title, point: m.from, events: [] })),
@@ -35,7 +36,19 @@ const clock = (h: number) => `${String(Math.floor(h)).padStart(2, "0")}:${String
 const compass = (deg: number) => ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(deg / 45) % 8];
 
 export function SiteApp() {
-  const [street, setStreet] = useState(() => streets.find(s => s.id === new URLSearchParams(location.search).get("site")) ?? streets[0]);
+  const [requested] = useState(() => new URLSearchParams(location.search).get("site"));
+  const [streets] = useState<Street[]>(() => {
+    if (import.meta.env.VITE_FREE_DEMO === "1" || new URLSearchParams(location.search).has("replay")) return presetStreets.filter(street => !street.point);
+    const custom = requested === "C" ? loadCustomSurvey() : null;
+    return custom ? [{ id: custom.id, name: custom.title, point: custom.from, events: [] }, ...presetStreets] : presetStreets;
+  });
+  const initial = streets.find(s => s.id === requested);
+  if (import.meta.env.VITE_FREE_DEMO !== "1" && requested === "C" && !initial) return <p>Select a candidate on the <a href="/">Thailand map</a> to scan its street in this tab.</p>;
+  return <StreetScan streets={streets} initial={initial ?? streets[0]} />;
+}
+
+function StreetScan({ streets, initial }: { streets: Street[]; initial: Street }) {
+  const [street, setStreet] = useState(initial);
   const [run, setRun] = useState(1);
   const [spots, setSpots] = useState<Spot[]>([]);
   const [title, setTitle] = useState(street.name);
@@ -146,7 +159,7 @@ export function SiteApp() {
 
   return <div className="site">
     <header className="site-head">
-      <p className="wordmark"><span lang="th">ร่ม</span> Rom</p>
+      <p className="wordmark">RootMap</p>
       <label className="street-pick"><span>Street</span>
         <select value={street.id} onChange={(e) => { setStreet(streets.find((s) => s.id === e.target.value)!); setRun((r) => r + 1); }}>
           {streets.map((s) => <option key={s.id} value={s.id}>{s.name} · {s.point ? "API" : "replay"}</option>)}
@@ -165,7 +178,7 @@ export function SiteApp() {
         {issue && <p role="alert">{issue}</p>}
         <p className="lede">{phase === "failed" ? "Scan incomplete." : scanning && !progress.total ? "Resolving the street…" : scanning
           ? <>Mapping point {progress.done} of {progress.total}.</>
-          : <><b>{site.trees} trees</b> fit along the {fmt(site.assessedM)} m of footpath Rom assessed. {site.plantable} of {site.assessed} points can take a tree.</>}</p>
+          : <><b>{site.trees} trees</b> fit along the {fmt(site.assessedM)} m of footpath RootMap assessed. {site.plantable} of {site.assessed} points can take a tree.</>}</p>
         <p className="meta">{fmt(site.scannedM)} m scanned · {site.assessed} points with a street photo{site.noPhoto ? `, ${site.noPhoto} without` : ""}</p>
         <progress max={Math.max(1, progress.total)} value={progress.done} aria-label="Scan progress" />
       </header>

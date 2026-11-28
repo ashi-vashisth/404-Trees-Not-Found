@@ -57,7 +57,7 @@ export function createFlight(host:HTMLElement,id:string,report:(time:number,colu
     const scan=beam.clone();scene.add(aircraft,scan);
     return {aircraft,blades,scan,dx,dz};
   });
-  const colors={candidate:"#61ff92",blocked:"#ff745e",review:"#ffd16f"};
+  const colors={candidate:"#35dc76",blocked:"#ff695c",review:"#ffb521"};
   const paint=new T.InstancedMesh(new T.PlaneGeometry(3.92,3.92),new T.MeshBasicMaterial({transparent:true,opacity:.65,depthWrite:false,side:T.DoubleSide}),1000);
   paint.count=0;paint.frustumCulled=false;scene.add(paint);
   const pose=new T.Object3D();pose.rotation.x=-Math.PI/2;
@@ -138,5 +138,5 @@ export function createFlight(host:HTMLElement,id:string,report:(time:number,colu
     Object.assign(sun.shadow.camera,{left:-120,right:120,top:120,bottom:-120,near:1,far:400});sun.shadow.camera.updateProjectionMatrix();
   }
   return {setTrees,setSun,start(){time=0;running=true;last=performance.now();},pause(){running=false;},resume(){running=true;last=performance.now();},
-    dispose(){stopTiles();renderer.domElement.removeEventListener("pointerup",pick);cancelAnimationFrame(frame);resize.disconnect();scene.traverse(obj=>{if(obj instanceof T.Mesh){obj.geometry.dispose();const mats=Array.isArray(obj.material)?obj.material:[obj.material];mats.forEach(m=>{if("map" in m)m.map?.dispose();m.dispose();});}});renderer.dispose();renderer.domElement.remove();}};
+    dispose(){stopTiles();renderer.domElement.removeEventListener("pointerup",pick);cancelAnimationFrame(frame);resize.disconnect();scene.traverse(obj=>{if(obj instanceof T.Mesh || obj instanceof T.Line){obj.geometry.dispose();const mats=Array.isArray(obj.material)?obj.material:[obj.material];mats.forEach(m=>{if("map" in m)m.map?.dispose();m.dispose();});}});renderer.dispose();renderer.domElement.remove();}};
 }

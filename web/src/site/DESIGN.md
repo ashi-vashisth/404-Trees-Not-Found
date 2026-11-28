@@ -1,4 +1,4 @@
-# Rom site view: design decisions
+# RootMap site view: design decisions
 
 - **For:** hackathon judges and district planners. **One thing:** see where trees fit on a real Bangkok street, and why.
 - **References:** printed OS/BMA planning sheets (paper ground, hairline rules, plain sans labels); FT data graphics (one accent colour, numbers in a mono face, no boxes); Google Earth (the photographic city does the visual work, not the UI).

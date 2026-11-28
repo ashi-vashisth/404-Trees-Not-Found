@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import SunCalc from "suncalc";
-import { missions } from "../fleet/missions";
+import { missions, type Mission } from "../fleet/missions";
 import { Flight } from "../flight/Flight";
 import { assessSite, sites, type Verdict } from "../flight/geography";
 import { sizeColors, sizeNames, species as catalog } from "../map/demo";
@@ -14,14 +14,19 @@ const fmt = (n: number, d = 0) => n.toLocaleString("en-GB", { maximumFractionDig
 const clock = (h: number) => `${String(Math.floor(h)).padStart(2, "0")}:${String(Math.round((h % 1) * 60)).padStart(2, "0")}`;
 const compass = (deg: number) => ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(deg / 45) % 8];
 const ground: Record<Verdict, string> = { candidate: "Open planting ground", blocked: "Mapped obstruction", review: "Needs a site visit" };
-const groundColor: Record<Verdict, string> = { candidate: "#2f6b3a", blocked: "#b0503c", review: "#c99a2e" };
+const groundColor: Record<Verdict, string> = { candidate: "var(--green)", blocked: "var(--red)", review: "var(--amber)" };
 
 /** Janav's whole-site drone survey, with the planting report and shade simulation beside it. */
 export function SurveyApp() {
   const query = new URLSearchParams(location.search);
   // Load once: a new mission object each render would restart the 3D survey.
-  const [mission] = useState(() => (query.get("site") === "C" ? loadCustomSurvey() : null)
-    ?? missions.find((m) => m.id === query.get("site")) ?? missions[0]);
+  const [mission] = useState(() => query.get("site") === "C" ? loadCustomSurvey()
+    : missions.find((m) => m.id === query.get("site")) ?? missions[0]);
+  if (!mission) return <p>Select a candidate on the <a href="/">Thailand map</a> to start a survey in this tab.</p>;
+  return <MissionSurvey mission={mission} />;
+}
+
+function MissionSurvey({ mission }: { mission: Mission }) {
   const site = sites[mission.id];
   const [columns, setColumns] = useState(0);
   const [done, setDone] = useState(false);
@@ -46,29 +51,27 @@ export function SurveyApp() {
 
   return <div className="site survey-layout">
     <header className="site-head">
-      <p className="wordmark"><span lang="th">ร่ม</span> Rom</p>
+      <p className="wordmark">RootMap</p>
       <nav className="site-tabs" aria-label="Survey sites">{missions.map((m) =>
         <a key={m.id} href={`?site=${m.id}`} aria-current={m.id === mission.id ? "page" : undefined}>{m.title}</a>)}</nav>
-      <a href={`?street&site=${mission.id}`}>Street scan API</a>
+      <a href={`?street&site=${mission.id}`}>Street scan</a>
       <a href="/">Thailand</a>
       <a href="?sponsor">Sponsor dashboard</a>
     </header>
 
     <aside className="report" aria-label="Site report">
       <header>
-        <p className="district">{mission.district} · Bangkok</p>
+        <p className="district">{mission.district}{mission.id === "C" ? "" : " · Bangkok"}</p>
         <h1>{mission.title}</h1>
-        <div className="survey-results">
-          <dl className="survey-metrics">
-            <div><dt>Planned trees</dt><dd>{columns ? fmt(summary.trees) : "—"}</dd></div>
-            <div><dt>Potential planting area</dt><dd>{columns ? fmt(area("candidate")) : "—"} <small>m²</small></dd></div>
-          </dl>
-          <div className="progress-label"><span>{done ? "Survey complete" : columns ? "Survey coverage" : "Ready to survey"}</span><b>{Math.round(columns * 2.5)}%</b></div>
-          <progress max={40} value={columns} aria-label="Survey progress" />
-          <p className="meta">{fmt(seen.length * 16)} of 16,000 m² surveyed</p>
+        <div className="survey-metrics">
+          <div><strong>{columns ? fmt(summary.trees) : "—"}</strong><span>Planned trees</span></div>
+          <div><strong>{columns ? fmt(area("candidate")) : "—"}</strong><span>Potential ground · m²</span></div>
         </div>
+        <div className="progress-label"><span>{done ? "Survey complete" : columns ? "Survey coverage" : "Ready to survey"}</span><b>{Math.round(columns * 2.5)}%</b></div>
+        <progress max={40} value={columns} aria-label="Survey progress" />
+        <p className="meta">{fmt(seen.length * 16)} of 16,000 m² surveyed</p>
       </header>
-      <SurveyReview site={mission.id} cells={cells} trees={plan} complete={done} />
+      <SurveyReview site={mission.id} center={site.center} cells={cells} trees={plan} complete={done} />
       <nav className="report-switch" aria-label="Report sections">
         <button aria-pressed={view==="ground"} onClick={()=>setView("ground")}>Ground survey</button>
         <button aria-pressed={view==="shade"} onClick={()=>setView("shade")}>Shade &amp; canopy</button>
@@ -127,8 +130,9 @@ export function SurveyApp() {
       </>}
       <details className="method report-method">
         <summary>How estimates are calculated</summary>
-        <p>Ground comes from OpenStreetMap: buildings, roads, rail and water block a cell; farmland, woodland and unmapped land need a visit. Trees go on open ground only, largest first, one crown apart (at least 6 m), with the root zone fully on open ground. Shadows use the sun over Bangkok on 15 April. CO₂ uses {CO2_KG_PER_MATURE_TREE_YEAR} kg a year per mature tree, scaled by crown size. Species sizes are approximate.</p>
+        <p>Ground comes from OpenStreetMap: buildings, roads, rail and water block a cell; farmland, woodland and unmapped land need a visit. Trees go on open ground only, largest first, one crown apart (at least 6 m), with the root zone fully on open ground. Shadows use the sun at the survey site on 15 April. CO₂ uses {CO2_KG_PER_MATURE_TREE_YEAR} kg a year per mature tree, scaled by crown size. Species sizes are approximate.</p>
       </details>
+      <nav className="survey-resources" aria-label="Field work"><a href="?doctor">Tree Doctor</a><a href="?field">Drone source code</a></nav>
     </aside>
 
     <div className="site-stage"><Flight mission={mission} hooks={hooks} /></div>

@@ -93,8 +93,8 @@ export function App({ sliders, survival, shadeHours }: {
     <div className="app">
       <header className="workspace-header">
         <div className="brand">
-          <div className="brand-mark" lang="th">ร่ม</div>
-          <div><h1>Rom</h1><p>Bangkok tree planner</p></div>
+          <div className="brand-mark" aria-hidden="true">RM</div>
+          <div><h1>RootMap</h1><p>Bangkok tree planner</p></div>
         </div>
         <div className="workspace-street">
           <span>{scan === mockScan ? "3D site simulation" : "Bangkok, Thailand"}</span>

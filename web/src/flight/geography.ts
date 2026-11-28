@@ -4,7 +4,7 @@ import r03 from "./sites/R03.json";
 import r04 from "./sites/R04.json";
 
 export type Point = number[];
-export interface Way {id:number;tags:Record<string,string|undefined>;points:Point[]}
+export interface Way {id:number;tags:Record<string,string|undefined>;points:Point[];holes?:Point[][]}
 export interface Site {id:string;center:number[];ways:Way[]}
 export const sites:Record<string,Site>={R01:r01,R02:r02,R03:r03,R04:r04};
 export type Verdict="candidate"|"blocked"|"review";
@@ -41,18 +41,18 @@ function inside(x:number,z:number,p:Point[]){
   }
   return result;
 }
-export function cellAssessor(site:Site){
+export function groundAssessor(site:Site){
   const features=site.ways.map(w=>{
     const kind=category(w),polygon=closed(w)&&!["road","rail"].includes(kind);
-    return {w,kind,polygon,margin:polygon?0:width(w)/2};
+    const rings = [w.points, ...(w.holes ?? [])];
+    return {w,kind,polygon,rings,margin:polygon?0:width(w)/2};
   }).filter(f=>f.kind!=="other");
-  return (row:number,col:number)=>{
-    const x=-78+col*4,z=-48+row*4;
+  return (x:number,z:number)=>{
     let verdict:Verdict="review",reason="No mapped evidence of plantable ground",roof=0;
-    for(const {w,kind,polygon,margin} of features){
-      const covered=polygon&&inside(x,z,w.points);
+    for(const {w,kind,polygon,rings,margin} of features){
+      const covered=polygon&&inside(x,z,w.points)&&!w.holes?.some(hole=>inside(x,z,hole));
       // A cell touching a mapped obstruction is conservatively withheld.
-      const near=w.points.some((b,i)=>i>0&&distance2(x,z,w.points[i-1],b)<=(margin+Math.SQRT2*2)**2);
+      const near=rings.some(ring=>ring.some((b,i)=>i>0&&distance2(x,z,ring[i-1],b)<=(margin+Math.SQRT2*2)**2));
       if(kind==="open"){
         if(covered&&!near&&verdict==="review"&&reason.startsWith("No mapped")){verdict="candidate";reason="Mapped open ground; verify soil, clearance and permission";}
       }else if(covered||near){
@@ -64,8 +64,12 @@ export function cellAssessor(site:Site){
         }
       }
     }
-    return {x,z,col,row,verdict,reason,roof};
+    return {x,z,verdict,reason,roof};
   }
+}
+export function cellAssessor(site:Site){
+  const assess = groundAssessor(site);
+  return (row:number,col:number) => ({ ...assess(-78+col*4,-48+row*4), row, col });
 }
 export function assessSite(site:Site){
   const classify=cellAssessor(site);

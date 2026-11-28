@@ -1,14 +1,22 @@
 :root {
   font-family: "Avenir Next", system-ui, sans-serif;
-  color: #e8f1ed;
-  background: #0e191b;
+  color: var(--text);
+  background: var(--base);
   font-synthesis: none;
   color-scheme: dark;
-  --accent: #97e8b7;
-  --muted: #a3bbb3;
-  --line: #314747;
-  --panel: #172628;
-  --surface: #1c2e30;
+  --base: #0b101a;
+  --panel: #121b29;
+  --surface: #1c293b;
+  --line: #394b63;
+  --text: #f6f8fc;
+  --muted: #b2c0d2;
+  --accent: #adf500;
+  --blue: #254bcc;
+  --cyan: #40caff;
+  --green: #35dc76;
+  --amber: #ffb521;
+  --red: #ff695c;
+  --selection: #193d46;
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -40,8 +48,8 @@ h1, h2, h3, p { margin: 0; }
 .workspace-street strong { font-size: 15px; }
 .scan-button, .cached-button { border: 1px solid transparent; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 700; text-decoration: none; }
 .scan-button { color: #10271d; background: var(--accent); width: fit-content; }
-.replay-button { background: #223936; border-color: #41655a; color: #d9ffe8; white-space: nowrap; }
-.replay-button:hover { background: #2f5146; }
+.replay-button { background: var(--surface); border-color: var(--line); color: var(--text); white-space: nowrap; }
+.replay-button:hover { background: var(--selection); }
 .cached-button { display: block; margin-top: 6px; background: var(--surface); color: inherit; }
 
 .sidebar { grid-area: results; min-height: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
@@ -58,7 +66,7 @@ h1, h2, h3, p { margin: 0; }
 .ranked ol { margin: 0; padding: 0; list-style: none; }
 .ranked li + li { margin-top: 5px; }
 .ranked li button { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; width: 100%; text-align: left; padding: 8px; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; }
-.ranked li button:hover, .ranked li button[aria-pressed="true"] { background: #29483e; border-color: #659985; }
+.ranked li button:hover, .ranked li button[aria-pressed="true"] { background: var(--selection); border-color: var(--cyan); }
 .ranked button strong { font-size: 13px; }
 .ranked small { display: block; font-size: 11px; color: var(--muted); }
 .ranked b { min-width: 24px; text-align: right; font: 650 14px ui-monospace, monospace; color: var(--accent); }
@@ -85,11 +93,11 @@ h1, h2, h3, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .map-pin { animation: none; } }
 .maplibregl-popup-content { color: #172f29; }
 .maplibregl-popup-content p { margin: 3px 12px 8px 0; }
-.info-card { position: absolute; z-index: 3; right: 14px; top: 110px; width: min(340px, calc(100% - 28px)); max-height: calc(100% - 125px); overflow: auto; background: var(--panel); border: 1px solid #476763; border-radius: 12px; box-shadow: 0 6px 24px #081214aa; }
-.info-card header { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: flex-start; padding: 13px 14px; background: #213735; border-bottom: 1px solid var(--line); }
+.info-card { position: absolute; z-index: 3; right: 14px; top: 110px; width: min(340px, calc(100% - 28px)); max-height: calc(100% - 125px); overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 24px #081214aa; }
+.info-card header { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: flex-start; padding: 13px 14px; background: var(--surface); border-bottom: 1px solid var(--line); }
 .info-card h2 { font-size: 20px; margin: 3px 0; }
 .spot-label, .info-card i { font-size: 12px; color: var(--muted); }
-.close { width: 30px; height: 30px; flex: 0 0 30px; background: transparent; border: 1px solid #587971; border-radius: 50%; color: inherit; font-size: 18px; }
+.close { width: 30px; height: 30px; flex: 0 0 30px; background: transparent; border: 1px solid var(--line); border-radius: 50%; color: inherit; font-size: 18px; }
 .card-content { padding: 14px; font-size: 13px; }
 .card-content h3 { font-size: 14px; margin: 12px 0 4px; }
 .spot-photo { display: block; width: 100%; border-radius: 8px; aspect-ratio: 16 / 8; object-fit: cover; }

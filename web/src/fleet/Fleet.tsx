@@ -41,7 +41,7 @@ function Overview({launch}:{launch:(mission:Mission)=>void}) {
     };
   },[]);
   return <main className="fleet">
-    <header><div className="fleet-brand"><b lang="th">ร่ม</b> Rom</div><div>Bangkok planting survey</div><small>SIMULATION</small></header>
+    <header><div className="fleet-brand">RootMap</div><div>Bangkok planting survey</div><small>SIMULATION</small></header>
     <aside><h1>Bangkok fleet</h1><p>Four survey teams, five drones each. Select a team to inspect its planting zones.</p>
       <div className="fleet-list">{missions.map(m=><button key={m.id} aria-pressed={selected===m} onClick={()=>select(m)}>
         <small>{m.id} · {m.terrain}</small><strong>{m.title}</strong><span>{m.district}</span></button>)}</div>

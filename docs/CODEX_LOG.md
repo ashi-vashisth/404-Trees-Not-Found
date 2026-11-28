@@ -154,3 +154,71 @@ For an honest count: these commits were written with Claude Code, not Codex, and
 | `65cc732` | Thailand impact map (1,568 Bangkok sites), sponsor dashboard (sample data), drone survey of any site | Judge feedback: scale, "why Thailand", numbers for companies |
 
 What went wrong and how we caught it: the custom-site survey restarted every frame because a new mission object was created on each render; found by checking the survey clock in the browser and fixed by creating the mission once.
+
+## Person B · Verify drone review evidence and API routes
+
+The survey server now looks up each planting coordinate in the submitted grid. OpenAI evaluates optional aerial evidence and selects a practical field check. Adjusted the Esri export to return the Lat Krabang image and exposed the street and survey routes together in the running API documentation.
+
+Chrome verified a live review of 31 candidate positions with imagery. Verified scan streaming and survival in mock mode and checked validation errors. All 20 Python and 17 frontend tests passed. Changes remain local.
+
+## Person B · Custom survey coordinates and geometry
+
+Custom site reviews and street requests now use the selected map position. The survey API validates custom coordinates and still derives the four preset centers from their local site files. Site extraction retains intersecting polygons and lines even with no vertices in the extraction window, and preserves polygon holes in both assessment and rendering.
+
+Verified a live review for a Bangkok park and checked that the street scan posted the same coordinates. The street API ran in mock mode. Production build, 19 frontend tests and 24 Python tests passed. Changes are local.
+
+## Person B · Field code pitch view and Tree Doctor
+
+Added a printable field workflow with the actual TypeScript simulation source and a downloadable Python companion-camera example. Tree Doctor replays the sponsor sample register by site, prioritizes care visits, and submits new photos to the existing survival endpoint. The UI distinguishes demo responses from photo assessments.
+
+Chrome verified a 31-tree inspection, care filtering, an upload to the mock backend, a stubbed assessment update, mobile layout and the Python download. Ran the companion script with an existing JPEG against the local mock API. No physical drone or camera was tested.
+
+## Person B · OpenCV frame inspection
+
+Added shared OpenCV processing for the companion camera example, Tree Doctor uploads and available survey aerial images. The processor measures HSV green-pixel share, brightness and Laplacian variance. The Tree Doctor preview preserves green pixels in colour. The pitch page shows the actual source.
+
+Verified the same 1.3% green-pixel result on the On Nut example through Chrome and the downloadable companion script, and tested an additional upload. The survival endpoint was in mock mode. Real camera capture remains untested. The production build, 19 frontend tests and 26 backend tests passed.
+
+## Person B · Live tree-photo check on the homepage
+
+Added photo upload, preview, live visual assessment and care advice to the Thailand homepage. Tree Doctor and the companion camera example use the same health endpoint. Verified the homepage on a phone-sized viewport with an actual model call: the map image produced an unclear verdict and a request for a closer tree photo. A corrupt upload showed the validation message. Production build and 46 tests passed. Changes remain local.
+
+## Person B · Scannable sites across Thailand
+
+Sampled 76 geographically distinct OpenStreetMap candidates at zoom 14 across 20 cities outside Bangkok. The national overview shows regional markers, city shortcuts and local candidates. At neighbourhood zoom, selecting an unmarked point dispatches the survey to its actual coordinates. The survey loads local geometry and reports when no features are available.
+
+Verified site dispatches in Chrome. The Chiang Mai, Khon Kaen and Phuket examples loaded 484, 126 and 227 mapped features respectively and produced different cell assessments. A manually selected Phuket point loaded its own 151 features. Kept changes local.
+
+## Person B · Road scans at the selected site
+
+Fixed Street scan opening a shared photo replay regardless of the selected site. The scanner now follows local OpenStreetMap road geometry, checks both roadsides roughly every 25 metres, and reports potential planting ground, obstructions and areas for inspection. The photo replay remains available separately. The public scan needs no billable API.
+
+Verified the public demo in Chrome from a Bangkok survey and a Chiang Mai map selection, including changing roads, pausing, resuming and restarting. The 411 m Bangkok route completed 18 checkpoints and the 146 m Chiang Mai route completed seven. Checked the layout at 390 px width. Production build and all 21 frontend tests passed.
+
+## Person B · Tree Doctor formatting
+
+Fixed Tree Doctor inheriting the map sidebar grid. The care queue and selected tree now sit side by side on desktop and stack on phones. Shared the photo preview styling with the homepage. Verified the public scan, care filter, record selection and OpenCV sample at 1280, 390 and 320 px, plus a homepage upload at 320 px. No page overflow at those widths. Production build and 21 frontend tests passed.
+
+## Person B · Photos for Tree Doctor warnings
+
+Added five credited symptom reference photos for the sample inspections. Locally assessed uploads stay attached to the matching tree for the current visit. Verified in Chrome that a public sample warning showed its reference and switching to a healthy tree cleared it. A simulated local API response verified that the uploaded image stayed with its tree after switching records. The public build and 21 frontend tests passed.
+
+## Person B · Buildings during simulated flights
+
+Added window bays, facade trim and roof materials to the survey and street-scan renderers. The survey also draws roof edges and skylights fitted inside the mapped footprints. These are illustrative finishes. Verified a complete Sukhumvit survey and road scan in Chrome on the public demo, with no renderer errors. Production build and 21 frontend tests passed.
+
+## Person B · Website colour palette
+
+Recoloured the interface with midnight navy surfaces, cobalt navigation, lime actions and cyan links. Updated map markers, survey overlays, the sponsor chart and Tree Doctor status colours. Verified all nine public views in Chrome, inspected the desktop homepage and the completed mobile care queue, and ran all 21 frontend tests. Production build passed.
+
+## Person B · Overhead Tree Doctor imagery
+
+Added four north-up site views from Esri World Imagery and made the selected site's view the default for Tree Doctor and its OpenCV sample. Registry entries have site names only, so captions describe site coverage. Warning reference photos open on demand, and uploaded photos keep their original perspective. Verified all four images and the overhead OpenCV sample in the public demo on a phone-sized viewport.
+
+## Person B · Root Map name
+
+Updated the website wordmarks, page copy, field example and browser title to Root Map. Verified the branding on nine live views in Chrome. The public production build and all 21 frontend tests passed.
+
+## Person B · RootMap spelling and flight-code review
+
+Corrected the public name to RootMap. Verified the browser title and wordmark on nine live views. Reviewed the Three.js flight and Python companion code and clarified the field page’s description of simulated building clearance and pilot-operated camera capture.
