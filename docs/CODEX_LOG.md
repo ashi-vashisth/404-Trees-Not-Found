@@ -18,3 +18,7 @@ A separate Chrome check verified the 3D extrusion layer, shade source updates, a
 ## Person A · Step 5 · species rules
 
 Applied the §8 rules using the existing ten species. Unknown widths and driveways receive no planting recommendation. For high flood risk, the rules prefer a flood-tolerant species, with wires limiting the choice to jik. Diversity avoids triples where the eligible species allow it. The model explains the fixed decision. All 16 rule tests passed.
+
+## Person A · Step 6 · API
+
+Added live and fixture SSE, offline cache lookup by street geometry, atomic cache file writes, CORS, and validated survival uploads. The mock API returned all 15 spot events, a no_photo event, done, and an unclear survival response without credentials. The 16 recommendation tests still pass.

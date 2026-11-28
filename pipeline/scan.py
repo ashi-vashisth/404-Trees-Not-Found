@@ -4,18 +4,18 @@ import argparse
 import asyncio
 import base64
 import json
-import os
 import sys
+from collections.abc import AsyncIterator
 from math import isfinite
 from pathlib import Path
 
 import httpx
-from dotenv import load_dotenv
+from dotenv import dotenv_values
 from openai import AsyncOpenAI, OpenAIError
 
 from .fetch import aerial_tile, distance_m, fetch_context, nearest_photo
 from .recommend import recommend, write_reason
-from .street import Coord, resolve_street
+from .street import Coord, Street, resolve_street
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DISTANCE_KEYS = ("nearBusStopM", "nearStationM")
@@ -62,7 +62,7 @@ async def scan_photo(
                 model=model,
                 messages=[{"role": "user", "content": content}],
                 response_format={"type": "json_object"},
-                timeout=25,
+                timeout=12,
             )
             conditions = validate_conditions(result.choices[0].message.content or "")
             conditions.update(distances)
@@ -82,21 +82,21 @@ def repeated_neighbors(assigned: dict[int, str | None], index: int) -> set[str]:
     return repeated
 
 
-async def scan_street(lng: float, lat: float, token: str, model: str, api_key: str) -> list[dict]:
+async def scan_events(street: Street, token: str, model: str, api_key: str) -> AsyncIterator[dict]:
     slots = asyncio.Semaphore(8)
-    async with httpx.AsyncClient() as http, AsyncOpenAI(api_key=api_key, max_retries=0) as ai:
-        street = await resolve_street(http, lng, lat)
-        context = await fetch_context(http, street)
+    total = len(street.samples)
+    yield {"type": "progress", "done": 0, "total": total, "stage": "fetching"}
+    async with httpx.AsyncClient(timeout=10) as http, AsyncOpenAI(api_key=api_key, max_retries=0) as ai:
+        context_task = asyncio.create_task(fetch_context(http, street))
 
         assigned = {}
 
-        async def scan_point(index: int, point: Coord) -> dict | None:
+        async def scan_point(index: int, point: Coord) -> dict:
             async with slots:
                 try:
                     photo = await nearest_photo(http, point, token)
                     if photo is None:
-                        print(f"Sample {index}: no Mapillary photo within 20 m", file=sys.stderr)
-                        return None
+                        return {"type": "no_photo", "lng": point[0], "lat": point[1]}
 
                     aerial = None
                     try:
@@ -109,6 +109,7 @@ async def scan_street(lng: float, lat: float, token: str, model: str, api_key: s
                     except httpx.HTTPError:
                         print(f"Sample {index}: aerial imagery unavailable", file=sys.stderr)
 
+                    context = await context_task
                     distances = {
                         key: min((distance_m(point, candidate) for candidate in candidates), default=None)
                         for key, candidates in zip(DISTANCE_KEYS, (context.bus_stops, context.stations))
@@ -126,15 +127,43 @@ async def scan_street(lng: float, lat: float, token: str, model: str, api_key: s
                         "streetPhoto": photo,
                     }
                     spot["reason"] = await write_reason(ai, model, spot)
-                    return spot
+                    return {"type": "spot", "spot": spot}
                 except RuntimeError as exc:
-                    print(f"Sample {index}: {exc}", file=sys.stderr)
-                    return None
+                    return {"type": "error", "message": f"Sample {index}: {exc}"}
 
-        results = await asyncio.gather(*(
-            scan_point(index, point) for index, point in enumerate(street.samples, start=1)
-        ))
-    return [spot for spot in results if spot is not None]
+        tasks = [
+            asyncio.create_task(scan_point(index, point))
+            for index, point in enumerate(street.samples, start=1)
+        ]
+        try:
+            for done, task in enumerate(asyncio.as_completed(tasks), start=1):
+                yield await task
+                yield {"type": "progress", "done": done, "total": total, "stage": "scanning"}
+        finally:
+            for task in [context_task, *tasks]:
+                task.cancel()
+            await asyncio.gather(context_task, *tasks, return_exceptions=True)
+
+
+def settings() -> tuple[str, str, str]:
+    env = dotenv_values(REPO_ROOT / ".env")
+    keys = ("MAPILLARY_TOKEN", "OPENAI_MODEL", "OPENAI_API_KEY")
+    missing = [key for key in keys if not (env.get(key) or "").strip()]
+    if missing:
+        raise RuntimeError("Set these variables in .env: " + ", ".join(missing))
+    return tuple(env[key].strip() for key in keys)
+
+
+async def scan_street(lng: float, lat: float, token: str, model: str, api_key: str) -> list[dict]:
+    async with httpx.AsyncClient(timeout=10) as http:
+        street = await resolve_street(http, lng, lat)
+    spots = []
+    async for event in scan_events(street, token, model, api_key):
+        if event["type"] == "spot":
+            spots.append(event["spot"])
+        elif event["type"] == "error":
+            print(event["message"], file=sys.stderr)
+    return sorted(spots, key=lambda spot: spot["id"])
 
 
 def main() -> int:
@@ -145,14 +174,8 @@ def main() -> int:
     if not (isfinite(args.lng) and isfinite(args.lat) and -180 <= args.lng <= 180 and -90 < args.lat < 90):
         parser.error("Provide a longitude in [-180, 180] and a latitude in (-90, 90)")
 
-    load_dotenv(REPO_ROOT / ".env")
-    keys = ("MAPILLARY_TOKEN", "OPENAI_MODEL", "OPENAI_API_KEY")
-    settings = [os.getenv(key, "").strip() for key in keys]
-    missing = [key for key, value in zip(keys, settings) if not value]
-    if missing:
-        parser.error("Set these variables in .env: " + ", ".join(missing))
     try:
-        spots = asyncio.run(scan_street(args.lng, args.lat, *settings))
+        spots = asyncio.run(scan_street(args.lng, args.lat, *settings()))
     except (RuntimeError, ValueError) as exc:
         print(str(exc), file=sys.stderr)
         return 1
