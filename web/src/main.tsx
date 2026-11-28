@@ -110,7 +110,7 @@ export function App({ sliders, survival, shadeHours }: {
         <div className="sidebar-content">
           <section className="scan-summary">
             <h2>Planting results</h2>
-            <p>{spots.length ? <><strong>{spots.length}</strong> locations assessed</> : "Results appear as the scan runs."}</p>
+            <p>{spots.length ? <><strong>{spots.length}</strong> {spots.length === 1 ? "location" : "locations"} assessed</> : "Results appear as the scan runs."}</p>
             <ul className="counts" aria-label="Pin legend and tree sizes">
               {sizes.map((size) => (
                 <li key={size}><i style={{ background: sizeColors[size] }} />
@@ -147,18 +147,24 @@ export function App({ sliders, survival, shadeHours }: {
       </aside>
 
       <main className="map-area" aria-label="Street scan map">
-        <Map3D scan={scan} spots={spots} selected={selectedId} flightProgress={flightProgress} scanning={scanning} onSelect={setSelectedId} onRequestScan={mockMode ? startMock : undefined} />
+        <div className="map-viewport">
+          <Map3D scan={scan} spots={spots} selected={selectedId} flightProgress={flightProgress} scanning={scanning} onSelect={setSelectedId} onRequestScan={mockMode ? startMock : undefined} />
+          {selected && <InfoCard spot={selected} species={lookup.get(selected.speciesId ?? "")} shade={shadeHours} onClose={() => setSelectedId(null)} />}
+        </div>
         {scan && <section className="map-scan-guide" aria-label="Scan status">
-          <div className="scan-status-row">
-            <span className={scanning ? "status-light scanning" : "status-light"} aria-hidden="true" />
-            <strong role="status">{title}</strong>
-            <span className="scan-tally">{progress.done} / {progress.total} checked</span>
+          <div className="scan-status">
+            <div className="scan-status-row">
+              <span className={scanning ? "status-light scanning" : "status-light"} aria-hidden="true" />
+              <strong role="status">{title}</strong>
+            </div>
+            <p>{explanation}</p>
+            {error && <p role="alert">{error}</p>}
           </div>
-          <progress aria-label="Street scan progress" max={Math.max(1, progress.total)} value={progress.done} />
-          <p>{explanation}</p>
-          {error && <p role="alert">{error}</p>}
+          <div className="scan-meter">
+            <span className="scan-tally"><strong>{progress.done}</strong> / {progress.total} locations checked</span>
+            <progress aria-label="Street scan progress" max={Math.max(1, progress.total)} value={progress.done} />
+          </div>
         </section>}
-        {selected && <InfoCard spot={selected} species={lookup.get(selected.speciesId ?? "")} shade={shadeHours} onClose={() => setSelectedId(null)} />}
       </main>
     </div>
   );

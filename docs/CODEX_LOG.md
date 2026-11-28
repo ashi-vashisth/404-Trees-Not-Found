@@ -71,3 +71,11 @@ and image generation remain blocked by the missing root .env credentials.
 **Result** Moved the street and replay control into a persistent header, consolidated the live status on the map, and put pin colors and counts beside the ranked results. Spot details now lead with the recommendation and its reason. The phone layout puts the map ahead of the results.
 
 **Verification** The strict build and simulation tests passed. Chrome verified the full replay, opening details from the map and ranked list, and the phone layout without horizontal overflow.
+
+## Person B · Dark map workspace
+
+**Prompt** Use the Hive demo as a visual reference for Rom.
+
+**Result** Made the 3D Bangkok scene the focus, with a dark basemap, bright scan route, a scan status strip, and a compact planting results panel. The phone layout puts the scan scene ahead of the results.
+
+**Verification** The strict build and four simulation tests passed. Chrome verified desktop replay, the phone layout, 3D building extrusions, route click-to-replay, and shade updates. Inspected the in-flight screenshot.

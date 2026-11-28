@@ -21,7 +21,7 @@ export function setShadeGeoJSON(featureCollection: Shade) {
 }
 
 const bangkok: [number, number] = [100.602, 13.706];
-const styleUrl = "https://tiles.openfreemap.org/styles/liberty";
+const styleUrl = "https://tiles.openfreemap.org/styles/dark";
 
 export function Map3D({ scan, spots, selected, flightProgress, scanning, onSelect, onRequestScan }: {
   scan: ScanStarted | null;
@@ -47,7 +47,7 @@ export function Map3D({ scan, spots, selected, flightProgress, scanning, onSelec
       map = new Map({
         container: container.current,
         style: { version: 8, sources: {}, layers: [
-          { id: "background", type: "background", paint: { "background-color": "#d9e7df" } },
+          { id: "background", type: "background", paint: { "background-color": "#17272c" } },
         ] },
         center: bangkok, zoom: 16, pitch: 53, bearing: -23,
       });
@@ -71,7 +71,7 @@ export function Map3D({ scan, spots, selected, flightProgress, scanning, onSelec
           id: "rom-buildings", source: building.source, "source-layer": "building",
           type: "fill-extrusion", minzoom: 14,
           paint: {
-            "fill-extrusion-color": "#aab5b1",
+            "fill-extrusion-color": "#435052",
             "fill-extrusion-height": ["to-number", ["get", "render_height"], 0],
             "fill-extrusion-base": ["to-number", ["get", "render_min_height"], 0],
             "fill-extrusion-opacity": 0.78,
@@ -87,12 +87,12 @@ export function Map3D({ scan, spots, selected, flightProgress, scanning, onSelec
       map.addLayer({
         id: "scan-glow", source: "scan-route", type: "line",
         layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": "#18a979", "line-width": 17, "line-blur": 8, "line-opacity": 0.8 },
+        paint: { "line-color": "#66e6ac", "line-width": 17, "line-blur": 8, "line-opacity": 0.8 },
       });
       map.addLayer({
         id: "scan-route", source: "scan-route", type: "line",
         layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": "#087554", "line-width": 5 },
+        paint: { "line-color": "#8cf4be", "line-width": 5 },
       });
       setStyleVersion((previous) => previous + 1);
     });
