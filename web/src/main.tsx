@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import type { ScanEvent, ScanStarted, Spot, Species, SpotsFile } from "../../shared/types";
-import { cachedStreets, mockScan, previewScan, replayMock, sizeColors, sizeNames, sizes, species } from "./map/demo";
+import { siamDemo, cachedStreets, mockScan, previewScan, replayMock, sizeColors, sizeNames, sizes, species } from "./map/demo";
 import { InfoCard } from "./map/InfoCard";
 import { Map3D } from "./map/Map3D";
 import "./style.css";
@@ -104,11 +104,21 @@ export function App({ sliders, survival, shadeHours }: {
           <strong>{streetName ?? "Explore the demo"}</strong>
         </div>
         {mockMode ? <button className="scan-button replay-button" type="button" onClick={startMock}>Replay scan</button> :
-          <a className="scan-button replay-button" href="?mock=1">Start demo</a>}
+          <a className="scan-button replay-button" href="?mock=1&street=siam">Start demo</a>}
       </header>
 
       <aside className="sidebar" aria-label="Planting results">
         <div className="sidebar-content">
+          <nav className="corridors" aria-label="Choose a demo corridor">
+            <h2>Explore Bangkok</h2>
+            <a href="?mock=1&street=siam" aria-current={mockMode && siamDemo ? "page" : undefined}>
+              <strong>Siam</strong><span>Rama I · Daylight</span>
+            </a>
+            <a href="?mock=1" aria-current={mockMode && !siamDemo ? "page" : undefined}>
+              <strong>On Nut</strong><span>Sukhumvit · Night</span>
+            </a>
+            <small className="preview-credit">Map previews · OpenFreeMap / OpenMapTiles · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></small>
+          </nav>
           <section className="scan-summary">
             <h2>Planting results</h2>
             <p>{spots.length ? <><strong>{spots.length}</strong> {spots.length === 1 ? "location" : "locations"} assessed</> : "Results appear as the scan runs."}</p>

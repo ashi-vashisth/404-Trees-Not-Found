@@ -4,7 +4,7 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { FeatureCollection, MultiPolygon, Polygon } from "geojson";
 import type { ScanStarted, Spot } from "../../../shared/types";
-import { mockScan, sizeColors, sizeNames } from "./demo";
+import { siamDemo, mockScan, sizeColors, sizeNames } from "./demo";
 import { useDroneFlight } from "./DroneFlight";
 
 setWorkerUrl(workerUrl);
@@ -21,7 +21,7 @@ export function setShadeGeoJSON(featureCollection: Shade) {
 }
 
 const bangkok: [number, number] = [100.602, 13.706];
-const styleUrl = "https://tiles.openfreemap.org/styles/dark";
+const styleUrl = siamDemo ? "https://tiles.openfreemap.org/styles/liberty" : "https://tiles.openfreemap.org/styles/dark";
 
 export function Map3D({ scan, spots, selected, flightProgress, scanning, onSelect, onRequestScan }: {
   scan: ScanStarted | null;
@@ -72,7 +72,7 @@ export function Map3D({ scan, spots, selected, flightProgress, scanning, onSelec
           id: "rom-buildings", source: building.source, "source-layer": "building",
           type: "fill-extrusion", minzoom: 14,
           paint: {
-            "fill-extrusion-color": "#435052",
+            "fill-extrusion-color": siamDemo ? "#b3bfb6" : "#435052",
             "fill-extrusion-height": ["to-number", ["get", "render_height"], 0],
             "fill-extrusion-base": ["to-number", ["get", "render_min_height"], 0],
             "fill-extrusion-opacity": 0.78,
@@ -93,7 +93,7 @@ export function Map3D({ scan, spots, selected, flightProgress, scanning, onSelec
       map.addLayer({
         id: "scan-route", source: "scan-route", type: "line",
         layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": "#8cf4be", "line-width": 5 },
+        paint: { "line-color": siamDemo ? "#006850" : "#8cf4be", "line-width": 5 },
       });
       setStyleVersion((previous) => previous + 1);
     });

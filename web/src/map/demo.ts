@@ -11,8 +11,31 @@ export const sizeColors: Record<SpotSize, string> = {
   large: "#168451", medium: "#f7d44b", small: "#ed8439", none: "#78838c",
 };
 
-const events: ScanEvent[] = mockEvents.trim().split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line));
-const fixture = mockFile as SpotsFile;
+const onNutEvents: ScanEvent[] = mockEvents.trim().split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line));
+export const siamDemo = new URLSearchParams(location.search).get("street") === "siam";
+
+// A second illustrative corridor along Rama I, west of Siam BTS.
+// Conditions and species recommendations are fictional demo scenarios.
+const siamSites = [
+  { lng: 100.53075, lat: 13.74584, size: "large", speciesId: "pradu", priority: 89, width: 4.2, wires: false, reason: "In this scenario, a wide footpath near the station has space for a broad canopy." },
+  { lng: 100.53143, lat: 13.74569, size: "small", speciesId: "jik", priority: 62, width: 2.2, wires: true, reason: "Simulated overhead wires limit the planting height at this spot." },
+  { lng: 100.53215, lat: 13.74554, size: "none", speciesId: null, priority: 0, width: 1.1, wires: false, reason: "The simulated pavement is too narrow to plant a tree and keep the path clear." },
+] as const;
+const siamFile: SpotsFile = {
+  ...mockFile as SpotsFile, streetId: "demo-rama-i", streetName: "Rama I Road near Siam BTS",
+  spots: siamSites.map((site, i) => ({
+    id: `siam-00${i + 1}`, lng: site.lng, lat: site.lat, size: site.size,
+    speciesId: site.speciesId, priority: site.priority, reason: site.reason, streetPhoto: "",
+    conditions: { pavementWidthM: site.width, overheadWires: site.wires, driveway: false,
+      floodRisk: "low", nearStationM: 180 - i * 55, nearBusStopM: null },
+  })),
+};
+const siamEvents: ScanEvent[] = [{ type: "progress", stage: "scanning", done: 0, total: siamSites.length }];
+siamFile.spots.forEach((spot, index) => siamEvents.push({ type: "spot", spot },
+  { type: "progress", stage: "scanning", done: index + 1, total: siamSites.length }));
+siamEvents.push({ type: "done", file: siamFile });
+const events = siamDemo ? siamEvents : onNutEvents;
+const fixture = siamDemo ? siamFile : mockFile as SpotsFile;
 export const mockStreet = fixture.streetName;
 export const species = new Map((speciesFile as Species[]).map((entry) => [entry.id, entry]));
 

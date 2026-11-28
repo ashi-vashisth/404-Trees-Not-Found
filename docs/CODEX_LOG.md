@@ -87,3 +87,7 @@ and image generation remain blocked by the missing root .env credentials.
 **Result** The quadcopter, scan cone, and ground footprint render in MapLibre's 3D scene. The aircraft is enlarged for visibility at corridor zoom. Added a low-angle camera control, clickable findings during replay, and a Google Street View link for each spot's coordinates. The panorama opens separately, and the scan findings still come from the mock fixture.
 
 **Verification** The strict build and all four simulation tests passed. Chrome verified the 3D layer, low-angle control, nearby Street View URL, full replay, and phone layout. Inspected the in-flight render.
+
+## Person B · Two Bangkok demo corridors
+
+Added an illustrated corridor selector and a second, explicitly simulated scan on Rama I near Siam BTS. Siam uses a daylight map and three illustrative conditions. On Nut retains the night map and original fixture. Chrome verified Siam completion and switching to On Nut. Build and simulation tests passed.
