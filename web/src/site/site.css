@@ -165,3 +165,32 @@
 }
 .report .survey-review {border-left:3px solid var(--leaf);background:#eaf0e4;margin:16px 0;padding:12px 14px}
 .survey-review p+p,.survey-review button {margin-top:8px}
+
+/* Thailand start map */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 4px; background: transparent; color: var(--ink); cursor: pointer; }
+.chips button:hover { border-color: var(--leaf); color: var(--leaf); }
+.picked { background: #e8eee3; margin: 0 -16px; padding-left: 16px !important; padding-right: 16px !important; }
+.big { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+
+/* Sponsor dashboard */
+.sponsor { grid-template: "head" 48px "body" minmax(0, 1fr) / 1fr; }
+.sponsor-body { grid-area: body; overflow: auto; padding: 24px 24px 64px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; align-content: start; max-width: 1200px; }
+.sponsor-body > section { padding: 16px 0; border-top: 1px solid var(--rule); }
+.sponsor-title { grid-column: 1 / -1; padding-bottom: 16px; border-bottom: 1px solid var(--ink); margin-bottom: 8px; }
+.sponsor-title h1 { font-size: 28px; line-height: 1.2; font-weight: 400; max-width: 30ch; margin-top: 4px; }
+.sponsor-title b { font-weight: 600; }
+.sponsor h2 { font-size: 12px; font-weight: 600; color: var(--grey); margin-bottom: 8px; }
+.sponsor-figures input { width: 90px; font: 500 13px var(--mono); text-align: right; border: 1px solid var(--rule); border-radius: 4px; background: transparent; padding: 2px 4px; }
+.sponsor-chart svg { width: 100%; height: auto; display: block; }
+.history, .method { grid-column: 1 / -1; }
+.history select { font: inherit; font-size: 12px; margin-left: 6px; border: 1px solid var(--rule); border-radius: 4px; background: transparent; }
+.timeline { list-style: none; padding: 0; columns: 2; column-gap: 40px; }
+.timeline li { display: grid; grid-template-columns: 56px 110px 1fr; gap: 8px; padding: 4px 0; border-top: 1px solid var(--rule); break-inside: avoid; font-size: 13px; }
+.timeline .when { font: 500 12px var(--mono); color: var(--grey); }
+.timeline .status { font-weight: 600; }
+@media (max-width: 860px) { .sponsor-body { grid-template-columns: 1fr; } .timeline { columns: 1; } }
+@media print { .site-head nav, .site-head .primary, .history select { display: none; } .sponsor { height: auto; display: block; } .sponsor-body { overflow: visible; } }
+.scan-note .primary { margin-left: 8px; padding: 3px 10px; font-size: 13px; }
+.report .send { display: block; width: 100%; margin: 12px 0 4px; padding: 8px 12px; }
+.report .send:disabled { opacity: .6; }

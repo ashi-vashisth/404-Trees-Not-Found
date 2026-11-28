@@ -7,6 +7,7 @@ import { sizeColors, sizeNames, species as catalog } from "../map/demo";
 import { CO2_KG_PER_MATURE_TREE_YEAR, SHADE_DATE } from "./analysis";
 import { planSurvey, summarise } from "./surveyPlan";
 import { SurveyReview } from "./SurveyReview";
+import { loadCustomSurvey } from "./customSite";
 import "./site.css";
 
 const fmt = (n: number, d = 0) => n.toLocaleString("en-GB", { maximumFractionDigits: d, minimumFractionDigits: d });
@@ -18,7 +19,9 @@ const groundColor: Record<Verdict, string> = { candidate: "#2f6b3a", blocked: "#
 /** Janav's whole-site drone survey, with the planting report and shade simulation beside it. */
 export function SurveyApp() {
   const query = new URLSearchParams(location.search);
-  const mission = missions.find((m) => m.id === query.get("site")) ?? missions[0];
+  // Load once: a new mission object each render would restart the 3D survey.
+  const [mission] = useState(() => (query.get("site") === "C" ? loadCustomSurvey() : null)
+    ?? missions.find((m) => m.id === query.get("site")) ?? missions[0]);
   const site = sites[mission.id];
   const [columns, setColumns] = useState(0);
   const [done, setDone] = useState(false);
@@ -47,7 +50,8 @@ export function SurveyApp() {
       <nav className="site-tabs" aria-label="Survey sites">{missions.map((m) =>
         <a key={m.id} href={`?site=${m.id}`} aria-current={m.id === mission.id ? "page" : undefined}>{m.title}</a>)}</nav>
       <a href={`?street&site=${mission.id}`}>Street scan API</a>
-      <a href="?fleet">Fleet view</a>
+      <a href="/">Thailand</a>
+      <a href="?sponsor">Sponsor dashboard</a>
     </header>
 
     <aside className="report" aria-label="Site report">

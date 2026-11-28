@@ -66,6 +66,7 @@ export function createFlight(host:HTMLElement,id:string,report:(time:number,colu
   scene.add(bound);
   const resize=new ResizeObserver(()=>{const {width,height}=host.getBoundingClientRect();renderer.setSize(width,height);camera.aspect=width/Math.max(1,height);camera.updateProjectionMatrix();});resize.observe(host);
   let time=0,last=performance.now(),running=false,frame=0,columns=-1;
+  const born=performance.now(); // camera starts high and descends, so arriving from the city map isn't a jump cut
   const ceiling=Math.max(14,...site.ways.filter(w=>w.tags.building).map(w=>(parseFloat(w.tags.height??"")||3*(parseFloat(w.tags["building:levels"]??"")||3))+8));
   const group=[{aircraft:drone,blades:rotors,scan:beam},...followers];
   const ray=new T.Raycaster();
@@ -102,8 +103,9 @@ export function createFlight(host:HTMLElement,id:string,report:(time:number,colu
       scan.scale.set(1,ceiling/5,5);
     });
     ring.visible=false;
-    const dist=Math.max(150,138/camera.aspect);
-    camera.position.set(-18,dist+ceiling*.4,dist*.55);camera.lookAt(0,0,0);camera.far=Math.max(500,dist*4);camera.updateProjectionMatrix();
+    const settle=Math.min(1,(now-born)/2600),intro=1.45+1.8*(1-settle)**3; // rest 1.45x further out so the streets around the site stay in view
+    const dist=Math.max(150,138/camera.aspect)*intro;
+    camera.position.set(-18,dist+ceiling*.4,dist*.55);camera.lookAt(0,0,0);camera.far=Math.max(500,dist*5);camera.updateProjectionMatrix();
     renderer.render(scene,camera);report(Math.floor(time),columns,areas);
     frame=requestAnimationFrame(render);
   }

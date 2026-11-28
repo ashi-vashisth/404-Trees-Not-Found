@@ -153,8 +153,9 @@ export function SiteApp() {
         </select>
       </label>
       <button type="button" className="primary" onClick={() => setRun((r) => r + 1)}>Restart scan</button>
-      <a href="/">Site survey</a>
-      <a href="?fleet">Fleet view</a>
+      <a href="/">Thailand</a>
+      <a href="?site=R01">Drone surveys</a>
+      <a href="?sponsor">Sponsor dashboard</a>
     </header>
 
     <aside className="report" aria-label="Site analysis">
