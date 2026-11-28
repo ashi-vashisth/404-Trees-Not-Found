@@ -133,3 +133,7 @@ Verified the Lat Krabang survey and shade slider in Chrome. At 390 px both views
 Added a combined FastAPI entry point under web/ that preserves the street pipeline and reviews a completed whole-site plan using a server-side OpenAI model. It submits the north-up classification grid, proposed positions and optional Esri aerial image, then displays the model's assessment and field check. The UI handles missing credentials and supports retry. Setup is in web/README.md.
 
 Chrome verified that a Lat Krabang flight sent 1,000 cells and 31 positions to the running server. Checked the missing-key response, retry UI and review validation with a stub model. The production build and 17 frontend tests passed. No live OpenAI inference was run.
+
+## Person B · Report layout balance
+
+Widened the desktop report by up to 36 px and increased the size of the planting totals. On phones the map gives a little more vertical room to the first findings. Verified the split at 1440 px and 1152 px and that both headline metrics fit in the first screen on a 390 × 844 px phone. The production build passed.
