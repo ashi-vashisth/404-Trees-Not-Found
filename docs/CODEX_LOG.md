@@ -48,3 +48,11 @@ mock fixture. Updated cache replay to preserve skipped samples as no_photo event
 Verified that a temporary cached fixture emits 15 spot events, one no_photo,
 and done with the street resolver disabled. The three candidate coverage checks
 and image generation remain blocked by the missing root .env credentials.
+
+## Person B · Drone animation and scan guidance
+
+**Prompt** Show the drone flying and scanning, and make the demo easier to follow.
+
+**Result** The mock drone follows scan progress along the sampled route, with four animated rotors, a scan beam, and a pulsing footprint. The sidebar highlights the active step, and the map explains when to inspect the pins.
+
+**Verification** The strict build passed. Chrome verified the drone moved, the active stage advanced to review, all 15 pins appeared, and replay reset the scan.

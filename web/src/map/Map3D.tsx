@@ -5,6 +5,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import type { FeatureCollection, MultiPolygon, Polygon } from "geojson";
 import type { ScanStarted, Spot } from "../../../shared/types";
 import { mockScan, sizeColors, sizeNames } from "./demo";
+import { useDroneFlight } from "./DroneFlight";
 
 setWorkerUrl(workerUrl);
 
@@ -22,10 +23,12 @@ export function setShadeGeoJSON(featureCollection: Shade) {
 const bangkok: [number, number] = [100.602, 13.706];
 const styleUrl = "https://tiles.openfreemap.org/styles/liberty";
 
-export function Map3D({ scan, spots, selected, onSelect, onRequestScan }: {
+export function Map3D({ scan, spots, selected, flightProgress, scanning, onSelect, onRequestScan }: {
   scan: ScanStarted | null;
   spots: Spot[];
   selected: string | null;
+  flightProgress: number;
+  scanning: boolean;
   onSelect: (id: string) => void;
   onRequestScan?: () => void;
 }) {
@@ -193,6 +196,8 @@ export function Map3D({ scan, spots, selected, onSelect, onRequestScan }: {
       marker.getElement().style.zIndex = selected === spot.id ? "2" : "";
     }
   }, [spots, selected]);
+
+  useDroneFlight(styleVersion ? mapRef.current : null, scanning ? scan?.line : undefined, flightProgress, scanning);
 
   return <><div className="map" ref={container} aria-label="Bangkok planting map" />
     {baseUnavailable && <p className="map-message" role="status">Bangkok basemap unavailable. You can still explore the scan results.</p>}</>;
