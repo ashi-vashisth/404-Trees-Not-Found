@@ -17,7 +17,7 @@ from fastapi.staticfiles import StaticFiles
 from openai import AsyncOpenAI, OpenAIError
 from pydantic import BaseModel, Field
 
-from .cache import CACHE, cache_at_click, read_cache, save_cache, spots_file
+from .cache import CACHE, cache_at_click, read_cache, replay_cache, save_cache, spots_file
 from .scan import REPO_ROOT, scan_events, settings
 from .street import Street, resolve_street
 
@@ -65,7 +65,7 @@ async def run_scan(scan: Scan, street: Street) -> None:
         file = spots_file(street, spots)
         scan.append({"type": "done", "file": file})
         await asyncio.sleep(0)
-        if spots and not failed:
+        if not failed:
             await asyncio.to_thread(save_cache, street, file)
     except Exception:
         logger.warning("Scan failed for street %s", street.id)
@@ -83,7 +83,11 @@ async def start_scan(request: ScanRequest) -> dict:
     if os.getenv("MOCK") == "1":
         events = [json.loads(line) for line in (REPO_ROOT / "data/mock/events.jsonl").read_text().splitlines()]
         file = events[-1]["file"]
-        points = [(spot["lng"], spot["lat"]) for spot in file["spots"]]
+        points = [
+            (sample["lng"], sample["lat"])
+            for event in events if event["type"] in {"spot", "no_photo"}
+            for sample in (event.get("spot", event),)
+        ]
         street = Street(file["streetId"], file["streetName"], points, points)
         total = events[0]["total"]
         scan.events = events
@@ -92,9 +96,9 @@ async def start_scan(request: ScanRequest) -> dict:
         match = await asyncio.to_thread(cache_at_click, request.lng, request.lat)
         if match is None:
             try:
-                async with httpx.AsyncClient(timeout=10) as http:
+                async with httpx.AsyncClient(timeout=8) as http, asyncio.timeout(8):
                     street = await resolve_street(http, request.lng, request.lat, request.maxLengthM)
-            except (RuntimeError, ValueError):
+            except (RuntimeError, ValueError, TimeoutError):
                 # The contract has no unresolved-street variant. Keep the SSE endpoint
                 # usable and use an empty identifier and degenerate line for this case.
                 click = (request.lng, request.lat)
@@ -107,8 +111,7 @@ async def start_scan(request: ScanRequest) -> dict:
         if match is not None:
             street, file = match
             cached = True
-            scan.events = [{"type": "spot", "spot": spot} for spot in file["spots"]]
-            scan.append({"type": "done", "file": file})
+            scan.events = list(replay_cache(street, file))
             scan.finished = True
         elif not scan.finished:
             scan.task = asyncio.create_task(run_scan(scan, street))

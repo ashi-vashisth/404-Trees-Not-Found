@@ -146,7 +146,7 @@ async def scan_events(street: Street, token: str, model: str, api_key: str) -> A
 
 
 def settings(*keys: str) -> tuple[str, ...]:
-    env = dotenv_values(REPO_ROOT / ".env")
+    env = dotenv_values(REPO_ROOT / ".env", interpolate=False)
     keys = keys or ("MAPILLARY_TOKEN", "OPENAI_MODEL", "OPENAI_API_KEY")
     missing = [key for key in keys if not (env.get(key) or "").strip()]
     if missing:

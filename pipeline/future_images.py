@@ -8,11 +8,10 @@ import sys
 from pathlib import Path
 
 import httpx
-from dotenv import dotenv_values
 from openai import AsyncOpenAI, OpenAIError
 
 from .cache import CACHE, write_json
-from .scan import REPO_ROOT
+from .scan import REPO_ROOT, settings
 
 
 async def illustrate(path: Path, http: httpx.AsyncClient, ai: AsyncOpenAI, model: str) -> bool:
@@ -69,9 +68,7 @@ async def illustrate(path: Path, http: httpx.AsyncClient, ai: AsyncOpenAI, model
 
 
 async def generate(street_ids: list[str], model: str) -> int:
-    key = dotenv_values(REPO_ROOT / ".env").get("OPENAI_API_KEY")
-    if not key or not key.strip():
-        raise RuntimeError("Set OPENAI_API_KEY in .env")
+    (key,) = settings("OPENAI_API_KEY")
     paths = sorted(CACHE.glob("*.json"))
     if street_ids:
         paths = [path for path in paths if path.stem in street_ids]

@@ -40,3 +40,11 @@ Measured local Uvicorn over loopback on ten requests per path. Scan timings star
 | Live survival | — | Unmeasured |
 
 The real first-pin, 800 m and survival targets remain unverified because the root .env is absent. Coverage checks now need only the Mapillary token. Survival checks need only the OpenAI key and vision model. All 16 rule tests passed in the available Python 3.14 environment.
+
+## Person A · API and cache follow-up
+
+Verified all 16 rule tests and checked the FastAPI responses against the exact
+mock fixture. Updated cache replay to preserve skipped samples as no_photo events.
+Verified that a temporary cached fixture emits 15 spot events, one no_photo,
+and done with the street resolver disabled. The three candidate coverage checks
+and image generation remain blocked by the missing root .env credentials.
