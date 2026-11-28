@@ -63,3 +63,11 @@ and image generation remain blocked by the missing root .env credentials.
 - Result — Added a saturating growth curve, SunCalc/Turf canopy shadows, an hourly Bangkok footpath shade estimate, a typed species catalog, and tests using `data/mock/spots.json`.
 - What we changed — Shade hours use eight hourly samples from 09:00 through 16:00 Bangkok time; each checks overlap with a 15 m circle around the planting point as the footpath approximation.
 - Verification — Test execution is pending: dependencies are not installed, the npm registry connection stalled, and the offline npm cache does not contain Turf. `npm install` could not complete in this environment.
+
+## Person B · Make the scan interface easier to read
+
+**Prompt** Rework the mock UI so viewers can understand the scan and results at a glance.
+
+**Result** Moved the street and replay control into a persistent header, consolidated the live status on the map, and put pin colors and counts beside the ranked results. Spot details now lead with the recommendation and its reason. The phone layout puts the map ahead of the results.
+
+**Verification** The strict build and simulation tests passed. Chrome verified the full replay, opening details from the map and ranked list, and the phone layout without horizontal overflow.

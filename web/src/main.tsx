@@ -8,11 +8,6 @@ import "./style.css";
 
 const mockMode = new URLSearchParams(window.location.search).get("mock") === "1";
 type ScanPhase = "prepare" | "scan" | "review";
-const scanSteps = [
-  ["prepare", "Find photos"],
-  ["scan", "Scan street"],
-  ["review", "Review spots"],
-] as const;
 
 const emptyCounts = { large: 0, medium: 0, small: 0, none: 0 };
 
@@ -23,7 +18,7 @@ export function App({ sliders, survival, shadeHours }: {
   const [replay, setReplay] = useState(0);
   const [spots, setSpots] = useState<Spot[]>([]);
   const [scanSpecies, setScanSpecies] = useState<Species[]>([]);
-  const [progress, setProgress] = useState({ done: 0, total: mockMode ? mockScan.totalPoints : 0, status: "Preparing scan" });
+  const [progress, setProgress] = useState({ done: 0, total: mockMode ? mockScan.totalPoints : 0 });
   const [phase, setPhase] = useState<ScanPhase>("prepare");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -33,7 +28,7 @@ export function App({ sliders, survival, shadeHours }: {
     setSelectedId(null);
     setScanSpecies([]);
     setError(null);
-    setProgress({ done: 0, total: mockScan.totalPoints, status: "Preparing scan" });
+    setProgress({ done: 0, total: mockScan.totalPoints });
     setPhase("prepare");
     setScan(mockScan);
     setReplay((previous) => previous + 1);
@@ -46,7 +41,7 @@ export function App({ sliders, survival, shadeHours }: {
     setError(null);
     setSpots(file.spots);
     setScanSpecies(file.species);
-    setProgress({ done: file.spots.length, total: file.spots.length, status: "Scan complete" });
+    setProgress({ done: file.spots.length, total: file.spots.length });
   }
 
   useEffect(() => {
@@ -56,24 +51,22 @@ export function App({ sliders, survival, shadeHours }: {
       switch (event.type) {
         case "progress":
           setPhase(event.stage === "fetching" ? "prepare" : "scan");
-          setProgress({ done: event.done, total: event.total, status: event.stage === "fetching" ? "Finding street photos" : "Scanning planting spots" });
+          setProgress({ done: event.done, total: event.total });
           break;
         case "spot":
           setSpots((previous) => [...previous.filter((spot) => spot.id !== event.spot.id), event.spot]);
           break;
         case "no_photo":
-          setProgress((previous) => ({ ...previous, status: "Skipped a point with no street photo" }));
           break;
         case "done":
           setPhase("review");
           setSpots(event.file.spots);
           setScanSpecies(event.file.species);
-          setProgress((previous) => ({ ...previous, done: previous.total, status: "Scan complete" }));
+          setProgress((previous) => ({ ...previous, done: previous.total }));
           stop?.();
           break;
         case "error":
           setError(event.message);
-          setProgress((previous) => ({ ...previous, status: "Scan stopped" }));
           stop?.();
           break;
       }
@@ -91,65 +84,80 @@ export function App({ sliders, survival, shadeHours }: {
   const lookup = new Map(species);
   scanSpecies.forEach((entry) => lookup.set(entry.id, entry));
 
+  const streetName = scan?.streetName.replace(/\s*\(MOCK\)$/i, "");
+  const title = error ? "Scan stopped" : phase === "review" ? "Scan complete" :
+    scanning ? "Scanning the street" : "Preparing the scan";
+  const explanation = error ? "Replay the scan to try again." : phase === "review" ?
+    "Select a map pin or a result to see what can be planted there." :
+    "Follow the drone. Each new pin marks an assessed location.";
+
   return (
     <div className="app">
-      <aside className="sidebar" aria-label="Street scan">
-        <header className="brand"><div className="brand-mark" lang="th">ร่ม</div><div><h1>Rom</h1><p>Bangkok tree planner</p></div></header>
+      <header className="workspace-header">
+        <div className="brand">
+          <div className="brand-mark" lang="th">ร่ม</div>
+          <div><h1>Rom</h1><p>Bangkok tree planner</p></div>
+        </div>
+        <div className="workspace-street">
+          <span>{scan === mockScan ? "Simulated street scan" : "Bangkok, Thailand"}</span>
+          <strong>{streetName ?? "Explore the demo"}</strong>
+        </div>
+        {mockMode ? <button className="scan-button replay-button" type="button" onClick={startMock}>Replay scan</button> :
+          <a className="scan-button replay-button" href="?mock=1">Start demo</a>}
+      </header>
+
+      <aside className="sidebar" aria-label="Planting results">
         <div className="sidebar-content">
           <section className="scan-summary">
-            <span className="section-label">Street scan</span>
-            <h2>{scan?.streetName ?? "Choose a demo street"}</h2>
-            {scan && <div className="scan-progress">
-              <ol className="scan-steps" aria-label="Scan steps">
-                {scanSteps.map(([id, label], index) => (
-                  <li key={id} aria-current={phase === id ? "step" : undefined}>
-                    <span>{index + 1}</span>{label}
-                  </li>
-                ))}
-              </ol>
-              <div><span role="status">{progress.status}</span><span>{progress.done} / {progress.total}</span></div>
-              <progress aria-label="Street scan progress" max={Math.max(1, progress.total)} value={progress.done} />
-            </div>}
-            {error && <p role="alert">{error}</p>}
-            <div className="counts">
-              {sizes.map((size) => <div key={size}><strong>{counts[size]}</strong><span><i style={{ background: sizeColors[size] }} />{sizeNames[size]}</span></div>)}
-            </div>
-          </section>
-          <section className="demo-streets">
-            <h3>Demo streets</h3>
-            {mockMode ? <button className="scan-button" type="button" onClick={startMock}>Replay mock scan</button> :
-              <a className="scan-button" href="?mock=1">Open mock demo</a>}
-            {cachedStreets.map((file) => <button type="button" className="cached-button" key={file.streetId} onClick={() => showCached(file)}>{file.streetName}</button>)}
+            <h2>Planting results</h2>
+            <p>{spots.length ? <><strong>{spots.length}</strong> locations assessed</> : "Results appear as the scan runs."}</p>
+            <ul className="counts" aria-label="Pin legend and tree sizes">
+              {sizes.map((size) => (
+                <li key={size}><i style={{ background: sizeColors[size] }} />
+                  <span>{size === "none" ? "Unsuitable" : `${sizeNames[size]} tree`}</span><strong>{counts[size]}</strong>
+                </li>
+              ))}
+            </ul>
           </section>
           <div id="sliders-slot">{sliders}</div>
           <section className="ranked">
-            <h3>Ranked planting spots <span>{spots.length}</span></h3>
-            <p>{ranked.length ? "Choose a spot here or select a map pin to see why it ranked." : "Spots appear here as the scan runs."}</p>
+            <h3>Ranked spots</h3>
+            <p>{ranked.length ? "Highest planting priority first · Score out of 100" : "The highest-priority locations will appear first."}</p>
             <ol>
-              {ranked.map((spot) => <li key={spot.id}>
-                <button type="button" aria-pressed={selectedId === spot.id} onClick={() => setSelectedId(spot.id)}>
-                  <i style={{ background: sizeColors[spot.size] }} />
-                  <span><strong>{spot.speciesId ? lookup.get(spot.speciesId)?.thaiName ?? spot.speciesId : "No tree recommended"}</strong>
-                    <small>{spot.id} · {sizeNames[spot.size]}</small></span>
-                  <b>{spot.priority}</b>
-                </button>
-              </li>)}
+              {ranked.map((spot) => {
+                const entry = spot.speciesId ? lookup.get(spot.speciesId) : undefined;
+                return <li key={spot.id}>
+                  <button type="button" aria-pressed={selectedId === spot.id} onClick={() => setSelectedId(spot.id)}>
+                    <i style={{ background: sizeColors[spot.size] }} />
+                    <span><strong>{spot.size === "none" ? "Unsuitable for a tree" : `${sizeNames[spot.size]} tree`}</strong>
+                      <small>{entry ? <span lang="th">{entry.thaiName}</span> : spot.id}</small></span>
+                    <b aria-label={`Priority ${spot.priority} out of 100`}>{spot.priority}</b>
+                    <span className="result-chevron" aria-hidden="true">›</span>
+                  </button>
+                </li>;
+              })}
             </ol>
           </section>
           <div id="survival-slot">{survival}</div>
+          {cachedStreets.length > 0 && <section className="demo-streets">
+            <h3>Saved scans</h3>
+            {cachedStreets.map((file) => <button type="button" className="cached-button" key={file.streetId} onClick={() => showCached(file)}>{file.streetName}</button>)}
+          </section>}
         </div>
       </aside>
-      <main className="map-area">
+
+      <main className="map-area" aria-label="Street scan map">
         <Map3D scan={scan} spots={spots} selected={selectedId} flightProgress={flightProgress} scanning={scanning} onSelect={setSelectedId} onRequestScan={mockMode ? startMock : undefined} />
-        <div className="map-caption">
-          <span /> Bangkok, Thailand{scan === mockScan && <small>Simulated drone</small>}
-        </div>
-        {scan === mockScan && !selected && (
-          <div className="map-scan-guide">
-            <strong>{error ? "Scan stopped" : phase === "review" ? "Scan complete" : scanning ? "Drone scanning the street" : "Preparing the flight"}</strong>
-            <span>{error ? "Replay the scan to try again." : phase === "review" ? "Select a pin to inspect the planting recommendation." : scanning ? "New pins mark assessed spots along the route." : "The scan starts when the street photos are ready."}</span>
+        {scan && <section className="map-scan-guide" aria-label="Scan status">
+          <div className="scan-status-row">
+            <span className={scanning ? "status-light scanning" : "status-light"} aria-hidden="true" />
+            <strong role="status">{title}</strong>
+            <span className="scan-tally">{progress.done} / {progress.total} checked</span>
           </div>
-        )}
+          <progress aria-label="Street scan progress" max={Math.max(1, progress.total)} value={progress.done} />
+          <p>{explanation}</p>
+          {error && <p role="alert">{error}</p>}
+        </section>}
         {selected && <InfoCard spot={selected} species={lookup.get(selected.speciesId ?? "")} shade={shadeHours} onClose={() => setSelectedId(null)} />}
       </main>
     </div>

@@ -25,9 +25,10 @@ export function InfoCard({ spot, species, shade, onClose }: {
         <button type="button" className="close" aria-label="Close spot details" onClick={onClose}>×</button>
       </header>
       <div className="card-content">
-        <SpotPhoto key={spot.streetPhoto} path={spot.streetPhoto} label="Street photo" />
-        <p className="priority"><strong>{spot.priority}</strong> / 100 priority</p>
-        <p>{spot.reason}</p>
+        <p className="priority"><strong>{spot.priority}</strong> / 100 planting priority</p>
+        <h3>Why this recommendation?</h3>
+        <p>{spot.reason.replace(/^\[MOCK\]\s*/, "")}</p>
+        <h3>Site conditions</h3>
         <dl>
           <dt>Pavement width</dt><dd>{distance(conditions.pavementWidthM)}</dd>
           <dt>Overhead wires</dt><dd>{conditions.overheadWires ? "Yes" : "No"}</dd>
@@ -36,6 +37,7 @@ export function InfoCard({ spot, species, shade, onClose }: {
           <dt>Nearest bus stop</dt><dd>{distance(conditions.nearBusStopM)}</dd>
           <dt>Nearest station</dt><dd>{distance(conditions.nearStationM)}</dd>
         </dl>
+        <SpotPhoto key={spot.streetPhoto} path={spot.streetPhoto} label="Street photo" />
         {spot.futureImage && <SpotPhoto key={spot.futureImage} path={spot.futureImage} label="Future illustration" />}
         <div id="shade-hours-slot">{shade}</div>
       </div>
