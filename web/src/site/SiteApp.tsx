@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import SunCalc from "suncalc";
-import type { Position, ScanEvent, Species, Spot, SpotsFile } from "../../../shared/types";
+import type { Position, ScanEvent, ScanRequest, ScanStarted, Species, Spot, SpotsFile } from "../../../shared/types";
+import { missions } from "../fleet/missions";
 import sample from "./sample-street.json";
 import { InfoCard } from "../map/InfoCard";
 import { cachedStreets, sizeColors, sizeNames, species as catalog } from "../map/demo";
@@ -10,7 +11,7 @@ import { SiteMap } from "./SiteMap";
 import "./site.css";
 
 
-interface Street { id: string; name: string; sample: boolean; events: ScanEvent[]; flightPath?: Position[] }
+interface Street { id: string; name: string; point?: Position; events: ScanEvent[]; flightPath?: Position[] }
 
 function eventsFor(file: SpotsFile): ScanEvent[] {
   const total = file.spots.length;
@@ -22,9 +23,11 @@ function eventsFor(file: SpotsFile): ScanEvent[] {
 }
 
 const streets: Street[] = [
-  ...cachedStreets.map((file) => ({ id: file.streetId, name: file.streetName, sample: false, events: eventsFor(file) })),
+  ...missions.map(m => ({ id: m.id, name: m.title, point: m.from, events: [] })),
+
+  ...cachedStreets.map((file) => ({ id: file.streetId, name: file.streetName, events: eventsFor(file) })),
   // A's mock spots, placed on the real Sukhumvit footpath (OSM geometry) so the 3D scene lines up.
-  { id: "sample", name: "Sukhumvit Road near BTS On Nut", sample: true, events: sample.events as ScanEvent[], flightPath: sample.flightPath as Position[] },
+  { id: "sample", name: "Sukhumvit Road near BTS On Nut", events: sample.events as ScanEvent[], flightPath: sample.flightPath as Position[] },
 ];
 
 const fmt = (n: number, digits = 0) => n.toLocaleString("en-GB", { maximumFractionDigits: digits, minimumFractionDigits: digits });
@@ -32,40 +35,91 @@ const clock = (h: number) => `${String(Math.floor(h)).padStart(2, "0")}:${String
 const compass = (deg: number) => ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(deg / 45) % 8];
 
 export function SiteApp() {
-  const [street, setStreet] = useState(streets[0]);
-  const [run, setRun] = useState(0);
+  const [street, setStreet] = useState(() => streets.find(s => s.id === new URLSearchParams(location.search).get("site")) ?? streets[0]);
+  const [run, setRun] = useState(1);
   const [spots, setSpots] = useState<Spot[]>([]);
+  const [title, setTitle] = useState(street.name);
+  const [source, setSource] = useState("");
+  const [issue, setIssue] = useState("");
   const [route, setRoute] = useState<Position[]>([]);
   const [noPhoto, setNoPhoto] = useState(0);
   const [progress, setProgress] = useState({ done: 0, total: 1 });
-  const [phase, setPhase] = useState<"idle" | "scan" | "done">("idle");
+  const [phase, setPhase] = useState<"idle" | "scan" | "done" | "failed">("idle");
   const [selected, setSelected] = useState<string | null>(null);
   const [hour, setHour] = useState(15);
   const [years, setYears] = useState(10);
   const [fileSpecies, setFileSpecies] = useState<Species[]>([]);
 
-  // Replay the scan event stream: pins appear one by one as the drone flies.
   useEffect(() => {
-    if (!run) return;
-    setSpots([]); setNoPhoto(0); setSelected(null); setPhase("scan");
-    const points = street.events.flatMap((e): Position[] => e.type === "spot" ? [[e.spot.lng, e.spot.lat]] : e.type === "no_photo" ? [[e.lng, e.lat]] : []);
-    setRoute(points);
-    let i = 0, timer = 0;
-    const next = () => {
-      const e = street.events[i++];
-      if (!e) return;
-      if (e.type === "spot") setSpots((s) => [...s.filter((x) => x.id !== e.spot.id), e.spot]);
-      if (e.type === "no_photo") setNoPhoto((n) => n + 1);
-      if (e.type === "progress") setProgress({ done: e.done, total: e.total });
-      if (e.type === "done") { setSpots(e.file.spots); setFileSpecies(e.file.species); setPhase("done"); return; }
-      timer = window.setTimeout(next, e.type === "spot" ? 900 : 60);
+    setSpots([]); setNoPhoto(0); setFileSpecies([]); setSelected(null);
+    setProgress({ done: 0, total: 0 }); setRoute([]); setIssue("");
+    setTitle(street.name); setPhase("scan");
+    const apply = (event: ScanEvent) => {
+      switch (event.type) {
+        case "spot": setSpots(previous => [...previous.filter(s => s.id !== event.spot.id), event.spot]); break;
+        case "no_photo": setNoPhoto(n => n + 1); break;
+        case "progress": setProgress({ done: event.done, total: event.total }); break;
+        case "error": setIssue(event.message); break;
+        case "done":
+          setSpots(event.file.spots); setFileSpecies(event.file.species);
+          setProgress(previous => ({ ...previous, done: previous.total }));
+          setPhase("done"); break;
+      }
     };
-    next();
-    return () => window.clearTimeout(timer);
-  }, [run, street]);
 
-  // Start the first scan automatically.
-  useEffect(() => { setRun(1); }, []);
+    if (!street.point) {
+      setSource(street.id === "sample" ? "Offline sample" : "Saved survey");
+      setRoute(street.events.flatMap((e): Position[] => e.type === "spot" ? [[e.spot.lng, e.spot.lat]] : e.type === "no_photo" ? [[e.lng, e.lat]] : []));
+      let index = 0, timer = 0;
+      const next = () => {
+        const event = street.events[index++];
+        if (!event) return;
+        apply(event);
+        if (event.type !== "done") timer = window.setTimeout(next, event.type === "spot" ? 900 : 60);
+      };
+      next();
+      return () => window.clearTimeout(timer);
+    }
+
+    const [lng, lat] = street.point;
+    const request: ScanRequest = { lng, lat, maxLengthM: 800 };
+    const controller = new AbortController();
+    let stream: EventSource | undefined;
+    setSource("Connecting to scan API");
+    async function connect() {
+      const response = await fetch("/api/scan", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(request), signal: controller.signal });
+      if (!response.ok) throw new Error("Scan API unavailable. Start the Python server or select the offline sample.");
+      const result: ScanStarted = await response.json();
+      if (controller.signal.aborted) return;
+      setTitle(result.streetName || street.name); setRoute(result.line.coordinates);
+      setProgress({ done: 0, total: result.totalPoints });
+      setSource(result.cached ? "Saved survey from API" : "Scan API");
+      stream = new EventSource(`/api/scan/${encodeURIComponent(result.scanId)}/events`);
+      const receive = (message: Event) => {
+        if (controller.signal.aborted) return;
+        if (message instanceof MessageEvent) {
+          try {
+            const event: ScanEvent = JSON.parse(message.data);
+            apply(event);
+            if (event.type === "done") stream?.close();
+            return;
+          } catch { setIssue("The scan API sent an unreadable result."); }
+        } else {
+          setIssue(previous => previous || "The scan stream ended early. Retry this street.");
+        }
+        stream?.close(); setPhase("failed");
+      };
+      for (const type of ["progress", "spot", "no_photo", "done", "error"]) stream.addEventListener(type, receive);
+    }
+    connect().catch(() => {
+      if (!controller.signal.aborted) {
+        setSource("Scan API unavailable"); setPhase("failed");
+        setIssue("Start the Python API and retry, or select the offline sample.");
+      }
+    });
+    return () => { controller.abort(); stream?.close(); };
+  }, [run, street]);
 
   const lookup = useMemo(() => {
     const m = new Map(catalog);
@@ -95,22 +149,23 @@ export function SiteApp() {
       <p className="wordmark"><span lang="th">ร่ม</span> Rom</p>
       <label className="street-pick"><span>Street</span>
         <select value={street.id} onChange={(e) => { setStreet(streets.find((s) => s.id === e.target.value)!); setRun((r) => r + 1); }}>
-          {streets.map((s) => <option key={s.id} value={s.id}>{s.name}{s.sample ? " (sample data)" : ""}</option>)}
+          {streets.map((s) => <option key={s.id} value={s.id}>{s.name} · {s.point ? "API" : "replay"}</option>)}
         </select>
       </label>
-      <button type="button" className="primary" onClick={() => setRun((r) => r + 1)}>Scan this street again</button>
+      <button type="button" className="primary" onClick={() => setRun((r) => r + 1)}>Restart scan</button>
       <a href="/">Site survey</a>
       <a href="?fleet">Fleet view</a>
     </header>
 
     <aside className="report" aria-label="Site analysis">
       <header>
-        <h1>{street.name}</h1>
-        <p className="lede">{scanning
+        <p className="district">{source}</p>
+        <h1>{title}</h1>
+        {issue && <p role="alert">{issue}</p>}
+        <p className="lede">{phase === "failed" ? "Scan incomplete." : scanning && !progress.total ? "Resolving the street…" : scanning
           ? <>Mapping point {progress.done} of {progress.total}.</>
           : <><b>{site.trees} trees</b> fit along the {fmt(site.assessedM)} m of footpath Rom assessed. {site.plantable} of {site.assessed} points can take a tree.</>}</p>
         <p className="meta">{fmt(site.scannedM)} m scanned · {site.assessed} points with a street photo{site.noPhoto ? `, ${site.noPhoto} without` : ""}</p>
-        {street.sample && <p className="meta">Sample values. A live scan reads them from street photos.</p>}
         <progress max={Math.max(1, progress.total)} value={progress.done} aria-label="Scan progress" />
       </header>
 
@@ -174,7 +229,7 @@ export function SiteApp() {
       <SiteMap route={route} flightPath={street.flightPath ?? route} spots={spots} layers={layers} selected={selected} date={date}
         scanning={scanning} progress={progress.done / Math.max(1, progress.total)} onSelect={setSelected} />
 
-      {scanning && <p className="scan-note" role="status">4 drones mapping · point {progress.done} of {progress.total}
+      {scanning && progress.total > 0 && <p className="scan-note" role="status">4 drones mapping · point {progress.done} of {progress.total}
         {latest && <> · last point: {latest.size === "none" ? "no tree" : `${sizeNames[latest.size].toLowerCase()} tree`}, {latest.conditions.pavementWidthM ?? "unknown"} m pavement</>}</p>}
 
       <div className="sim" aria-label="Shade simulation">

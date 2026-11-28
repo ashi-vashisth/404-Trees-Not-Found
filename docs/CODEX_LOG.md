@@ -121,3 +121,9 @@ Made the open-parcel survey the entry point and added street and city navigation
 Replaced repeated procedural terrain in the primary flight demo with four local OSM extracts and georeferenced Esri imagery. The eastern field now uses a mapped Lat Krabang meadow. Five parallel swaths cover a 160 × 100 m boundary, evaluating each 4 m cell as it is reached. Conservative map-based rules distinguish potential planting ground, mapped obstructions, and land needing inspection.
 
 Verified all four complete surveys and per-cell explanations in Chrome. Candidate areas for R01 through R04 were 96, 0, 4512 and 96 square metres respectively. Production build and 12 tests passed. No live drone or image diagnosis was involved.
+
+## Person B · Survey layout and street API connection
+
+Moved flight controls below the map, grouped the site report into ground and shade views, and made site navigation scroll on small screens. The whole-site survey uses local mapped geometry. Street scan now submits the selected site's coordinates to FastAPI and renders its named SSE events, including skipped photos and errors. An offline replay remains selectable.
+
+Verified the Lat Krabang survey and shade slider in Chrome. At 390 px both views fit without horizontal page overflow. With the real FastAPI server in mock mode, the browser received 15 assessed points and one skipped photo. Also exercised API failure and offline replay. The production build and 17 frontend tests passed.

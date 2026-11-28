@@ -91,3 +91,52 @@
 .survey-layout .flight-controls button { background: var(--leaf); color: var(--paper); border-radius: 4px; padding: 6px 12px; font-weight: 600; }
 .survey-layout .flight-panel progress { height: 2px; accent-color: var(--leaf); }
 .survey-layout .mapcredits { background: var(--paper); color: var(--grey); }
+
+/* Survey workspace: keep the canvas clear and the primary action in one place. */
+.survey-layout {grid-template-rows:58px minmax(0,1fr)}
+.survey-layout .site-head {gap:14px;background:#faf8f2}
+.survey-layout .wordmark {display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:21px;letter-spacing:-.04em}
+.survey-layout .wordmark span {color:var(--paper);background:var(--leaf);font-size:16px;padding:3px 7px;border-radius:4px}
+.site-tabs {min-width:0;overflow-x:auto;scrollbar-width:thin}
+.site-tabs a {white-space:nowrap;padding:7px 9px;font-size:13px}
+.site-tabs a[aria-current="page"] {background:#dfebda;color:#284e2a;font-weight:600}
+.survey-layout .report {padding:0 20px 28px}
+.survey-layout .report > header {padding:20px 0 16px;border-bottom:1px solid var(--rule)}
+.district {font:500 11px var(--mono);color:var(--grey);margin-bottom:6px}
+.survey-layout .report h1 {font-size:clamp(24px,2.4vw,32px);letter-spacing:-.045em}
+.survey-metrics {display:grid;grid-template-columns:1fr 1.2fr;gap:16px;margin:18px 0}
+.survey-metrics div+div {border-left:1px solid var(--rule);padding-left:16px}
+.survey-metrics strong,.survey-metrics span {display:block}
+.survey-metrics strong {font:600 29px/1.2 var(--sans);letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--leaf)}
+.survey-metrics span,.progress-label {font-size:12px}
+.progress-label {display:flex;align-items:center;justify-content:space-between}
+.progress-label b {font:500 12px var(--mono)}
+.survey-layout .report progress {height:5px;margin:5px 0}
+.report-switch {display:flex;gap:3px;padding:3px;background:#e6e3d9;border-radius:5px;margin:16px 0 0}
+.report-switch button {flex:1;background:transparent;border:0;border-radius:3px;padding:7px;font:600 13px var(--sans);color:#54594f}
+.report-switch button[aria-pressed=true] {background:#faf9f3;color:#244f30;box-shadow:0 1px 2px #0002}
+.survey-layout .report h2 {font-size:15px;color:var(--ink);letter-spacing:-.015em}
+.ground-strip {display:flex;height:8px;overflow:hidden;background:#dedbd1;border-radius:3px;margin-bottom:12px}
+.survey-layout .sizes th,.survey-layout .sizes td {padding-block:7px}
+.survey-layout .sizes td {white-space:nowrap}
+.report-method {margin:16px 0;color:var(--grey)}
+.report-method summary {cursor:pointer;font-weight:600;font-size:13px}
+.report-method p {margin-top:8px}
+.survey-layout .flight {display:grid;grid-template-rows:minmax(0,1fr) auto auto}
+.survey-layout .flight-world {position:relative;inset:auto;min-height:0}
+.survey-layout .flight-panel {position:static;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 18px;width:100%;border:none;border-top:1px solid var(--rule);border-radius:0;box-shadow:none;padding:12px 18px}
+.survey-layout .scan-state {font-size:16px;letter-spacing:-.025em}
+.survey-layout .flight-panel p {grid-column:1;margin:0}
+.survey-layout .flight-controls {grid-column:2;grid-row:1/3;display:grid;justify-items:center;gap:2px;margin:0}
+.survey-layout .flight-controls button {padding:8px 14px}
+.survey-layout .flight-panel progress {display:none}
+.survey-layout .mapcredits {position:static;text-align:right;font-size:9px;padding:2px 8px}
+@media(max-width:860px){
+  .survey-layout {grid-template-rows:auto minmax(375px,60dvh) auto}
+  .survey-layout .site-head {display:grid;grid-template-columns:1fr auto auto;gap:4px 8px;padding:8px 12px 4px}
+  .survey-layout .site-tabs {grid-row:2;grid-column:1/-1;max-width:100%;width:100%;margin:0}
+  .survey-layout .site-head>a {white-space:nowrap}
+  .survey-layout .flight-panel {padding:9px 12px;gap:2px 8px}
+  .survey-layout .report {border-right:0}
+  .survey-layout .flight-controls button {white-space:nowrap}
+}

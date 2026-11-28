@@ -21,6 +21,7 @@ export function SurveyApp() {
   const site = sites[mission.id];
   const [columns, setColumns] = useState(0);
   const [done, setDone] = useState(false);
+  const [view, setView] = useState<"ground" | "shade">("ground");
   const [hour, setHour] = useState(15);
   const [years, setYears] = useState(10);
 
@@ -44,26 +45,56 @@ export function SurveyApp() {
       <p className="wordmark"><span lang="th">ร่ม</span> Rom</p>
       <nav className="site-tabs" aria-label="Survey sites">{missions.map((m) =>
         <a key={m.id} href={`?site=${m.id}`} aria-current={m.id === mission.id ? "page" : undefined}>{m.title}</a>)}</nav>
-      <a href="?street">Street scan</a>
+      <a href={`?street&site=${mission.id}`}>Street scan API</a>
       <a href="?fleet">Fleet view</a>
     </header>
 
     <aside className="report" aria-label="Site report">
       <header>
-        <h1>{mission.title}, {mission.district}</h1>
-        <p className="lede">{done || columns
-          ? <><b>{summary.trees} trees</b> fit on the {fmt(area("candidate"))} m² of open ground{done ? " on this site" : " surveyed so far"}.</>
-          : <>Press Start survey. Five drones map the 160 × 100 m site in 4 m cells.</>}</p>
-        <p className="meta">{fmt(seen.length * 16)} of 16,000 m² surveyed · {seen.length} of 1,000 cells</p>
+        <p className="district">{mission.district} · Bangkok</p>
+        <h1>{mission.title}</h1>
+        <div className="survey-metrics">
+          <div><strong>{columns ? fmt(summary.trees) : "—"}</strong><span>Planned trees</span></div>
+          <div><strong>{columns ? fmt(area("candidate")) : "—"}</strong><span>Potential ground · m²</span></div>
+        </div>
+        <div className="progress-label"><span>{done ? "Survey complete" : columns ? "Survey coverage" : "Ready to survey"}</span><b>{Math.round(columns * 2.5)}%</b></div>
         <progress max={40} value={columns} aria-label="Survey progress" />
+        <p className="meta">{fmt(seen.length * 16)} of 16,000 m² surveyed</p>
       </header>
-
+      <nav className="report-switch" aria-label="Report sections">
+        <button aria-pressed={view==="ground"} onClick={()=>setView("ground")}>Ground survey</button>
+        <button aria-pressed={view==="shade"} onClick={()=>setView("shade")}>Shade &amp; canopy</button>
+      </nav>
+      {view==="ground" && <>
       <section>
-        <h2>Ground found</h2>
+        <h2>Ground assessment</h2>
+        <div className="ground-strip" aria-hidden="true">{(Object.keys(ground) as Verdict[]).map(v=><i key={v} style={{width:`${area(v)/160}%`,background:groundColor[v]}}/>)}</div>
         <table className="sizes"><tbody>{(Object.keys(ground) as Verdict[]).map((v) =>
           <tr key={v}><th><i style={{ background: groundColor[v] }} />{ground[v]}</th><td>{fmt(area(v))} m²</td></tr>)}</tbody></table>
       </section>
 
+      <section>
+        <h2>Tree size</h2>
+        <table className="sizes"><tbody>{(["large", "medium", "small"] as const).map((s) =>
+          <tr key={s}><th><i style={{ background: sizeColors[s] }} />{sizeNames[s]}</th><td>{summary.bySize[s]}</td></tr>)}</tbody></table>
+      </section>
+
+      <section>
+        <h2>Ground constraints</h2>
+        {!reasons.size && <p className="meta">{columns ? "No constraints recorded in the surveyed cells." : "Mapped constraints appear as the drones advance."}</p>}
+        <table className="sizes"><tbody>{[...reasons].sort((a, b) => b[1] - a[1]).map(([r, m2]) =>
+          <tr key={r}><th>{r}</th><td>{fmt(m2)} m²</td></tr>)}</tbody></table>
+      </section>
+
+      <section>
+        <h2>Species mix</h2>
+        {!trees.length && <p className="meta">{done ? "No planting positions fit this site." : "Species appear when a planting position fits."}</p>}
+        <table className="sizes"><tbody>{summary.speciesMix.map(({ species: s, trees: n }) =>
+          <tr key={s.id}><th><span lang="th">{s.thaiName}</span> <em>{s.latin}</em>{!s.native && " (non-native)"}</th><td>{n}</td></tr>)}</tbody></table>
+      </section>
+
+      </>}
+      {view==="shade" && <>
       <section>
         <h2>Shade simulation</h2>
         <div className="sim inline">
@@ -85,30 +116,13 @@ export function SurveyApp() {
         </dl>
       </section>
 
-      <section>
-        <h2>Tree size</h2>
-        <table className="sizes"><tbody>{(["large", "medium", "small"] as const).map((s) =>
-          <tr key={s}><th><i style={{ background: sizeColors[s] }} />{sizeNames[s]}</th><td>{summary.bySize[s]}</td></tr>)}</tbody></table>
-      </section>
-
-      <section>
-        <h2>What stops planting</h2>
-        <table className="sizes"><tbody>{[...reasons].sort((a, b) => b[1] - a[1]).map(([r, m2]) =>
-          <tr key={r}><th>{r}</th><td>{fmt(m2)} m²</td></tr>)}</tbody></table>
-      </section>
-
-      <section>
-        <h2>Species</h2>
-        <table className="sizes"><tbody>{summary.speciesMix.map(({ species: s, trees: n }) =>
-          <tr key={s.id}><th><span lang="th">{s.thaiName}</span> <em>{s.latin}</em>{!s.native && " (non-native)"}</th><td>{n}</td></tr>)}</tbody></table>
-      </section>
-
-      <section className="method">
-        <h2>Method</h2>
+      </>}
+      <details className="method report-method">
+        <summary>How estimates are calculated</summary>
         <p>Ground comes from OpenStreetMap: buildings, roads, rail and water block a cell; farmland, woodland and unmapped land need a visit. Trees go on open ground only, largest first, one crown apart (at least 6 m), with the root zone fully on open ground. Shadows use the sun over Bangkok on 15 April. CO₂ uses {CO2_KG_PER_MATURE_TREE_YEAR} kg a year per mature tree, scaled by crown size. Species sizes are approximate.</p>
-      </section>
+      </details>
     </aside>
 
-    <main className="site-stage"><Flight mission={mission} hooks={hooks} /></main>
+    <div className="site-stage"><Flight mission={mission} hooks={hooks} /></div>
   </div>;
 }

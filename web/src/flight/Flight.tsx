@@ -43,9 +43,9 @@ export function Flight({mission=missions[0],onExit,hooks={}}:{mission?:Mission;o
         <nav className="survey-nav" aria-label="Survey locations">{missions.map(m=><a key={m.id} href={`?site=${m.id}`} aria-current={m.id===mission.id?"page":undefined}>{m.district}</a>)}<a href="?fleet=1">City fleet ↗</a></nav>}
     </header>
     <section className="flight-panel">
-      <div className="flight-place">{mission.district.toUpperCase()} · MAPPED SITE</div>
-      <h1>{mission.title}</h1>
-      <p>{error?"3D rendering is unavailable.":picked?picked.reason:mode==="ready"?"Five drones sweep the entire 160 × 100 m boundary. Each 4 m cell is screened against mapped ground features.":"Select a colored cell to inspect the evidence behind its rating."}</p>
+      {!hooks.onProgress && <div className="flight-place">{mission.district.toUpperCase()} · MAPPED SITE</div>}
+      {hooks.onProgress ? <h2 className="scan-state">{mode==="ready"?"Ready for takeoff":mode==="running"?"Scanning the site":mode==="paused"?"Survey paused":"Survey complete"}</h2> : <h1>{mission.title}</h1>}
+      <p>{error?"3D rendering is unavailable.":picked?picked.reason:mode==="ready"?"Simulate five drones surveying 1,000 cells of mapped ground.":"Select a colored cell to inspect the evidence behind its rating."}</p>
       <div className="flight-controls"><button disabled={error} onClick={control}>{mode==="ready"?"Start survey":mode==="running"?"Pause survey":mode==="paused"?"Resume survey":"Replay survey"}</button><span>{elapsed} / {duration} s</span></div>
       <progress value={columns} max={40} aria-label="Coverage"/>
     </section>
