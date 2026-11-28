@@ -6,6 +6,7 @@ import { assessSite, sites, type Verdict } from "../flight/geography";
 import { sizeColors, sizeNames, species as catalog } from "../map/demo";
 import { CO2_KG_PER_MATURE_TREE_YEAR, SHADE_DATE } from "./analysis";
 import { planSurvey, summarise } from "./surveyPlan";
+import { SurveyReview } from "./SurveyReview";
 import "./site.css";
 
 const fmt = (n: number, d = 0) => n.toLocaleString("en-GB", { maximumFractionDigits: d, minimumFractionDigits: d });
@@ -61,6 +62,7 @@ export function SurveyApp() {
         <progress max={40} value={columns} aria-label="Survey progress" />
         <p className="meta">{fmt(seen.length * 16)} of 16,000 m² surveyed</p>
       </header>
+      <SurveyReview site={mission.id} cells={cells} trees={plan} complete={done} />
       <nav className="report-switch" aria-label="Report sections">
         <button aria-pressed={view==="ground"} onClick={()=>setView("ground")}>Ground survey</button>
         <button aria-pressed={view==="shade"} onClick={()=>setView("shade")}>Shade &amp; canopy</button>

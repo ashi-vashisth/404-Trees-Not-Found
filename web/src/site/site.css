@@ -140,3 +140,5 @@
   .survey-layout .report {border-right:0}
   .survey-layout .flight-controls button {white-space:nowrap}
 }
+.survey-review {border-left:3px solid var(--leaf);background:#eaf0e4;margin:16px 0;padding:12px 14px}
+.survey-review p+p,.survey-review button {margin-top:8px}

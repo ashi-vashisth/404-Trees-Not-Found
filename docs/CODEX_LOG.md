@@ -127,3 +127,9 @@ Verified all four complete surveys and per-cell explanations in Chrome. Candidat
 Moved flight controls below the map, grouped the site report into ground and shade views, and made site navigation scroll on small screens. The whole-site survey uses local mapped geometry. Street scan now submits the selected site's coordinates to FastAPI and renders its named SSE events, including skipped photos and errors. An offline replay remains selectable.
 
 Verified the Lat Krabang survey and shade slider in Chrome. At 390 px both views fit without horizontal page overflow. With the real FastAPI server in mock mode, the browser received 15 assessed points and one skipped photo. Also exercised API failure and offline replay. The production build and 17 frontend tests passed.
+
+## Person B · AI review of completed drone surveys
+
+Added a combined FastAPI entry point under web/ that preserves the street pipeline and reviews a completed whole-site plan using a server-side OpenAI model. It submits the north-up classification grid, proposed positions and optional Esri aerial image, then displays the model's assessment and field check. The UI handles missing credentials and supports retry. Setup is in web/README.md.
+
+Chrome verified that a Lat Krabang flight sent 1,000 cells and 31 positions to the running server. Checked the missing-key response, retry UI and review validation with a stub model. The production build and 17 frontend tests passed. No live OpenAI inference was run.
