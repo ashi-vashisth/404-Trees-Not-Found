@@ -79,3 +79,11 @@ and image generation remain blocked by the missing root .env credentials.
 **Result** Made the 3D Bangkok scene the focus, with a dark basemap, bright scan route, a scan status strip, and a compact planting results panel. The phone layout puts the scan scene ahead of the results.
 
 **Verification** The strict build and four simulation tests passed. Chrome verified desktop replay, the phone layout, 3D building extrusions, route click-to-replay, and shade updates. Inspected the in-flight screenshot.
+
+## Person B · 3D aircraft and street-level context
+
+**Prompt** Replace the flat drone graphic with a 3D scan demo and show Street View for specific locations.
+
+**Result** The quadcopter, scan cone, and ground footprint render in MapLibre's 3D scene. The aircraft is enlarged for visibility at corridor zoom. Added a low-angle camera control, clickable findings during replay, and a Google Street View link for each spot's coordinates. The panorama opens separately, and the scan findings still come from the mock fixture.
+
+**Verification** The strict build and all four simulation tests passed. Chrome verified the 3D layer, low-angle control, nearby Street View URL, full replay, and phone layout. Inspected the in-flight render.

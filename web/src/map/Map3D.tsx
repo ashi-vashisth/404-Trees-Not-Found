@@ -38,6 +38,7 @@ export function Map3D({ scan, spots, selected, flightProgress, scanning, onSelec
   const callbacks = useRef({ onSelect, onRequestScan });
   callbacks.current = { onSelect, onRequestScan };
   const [styleVersion, setStyleVersion] = useState(0);
+  const [lowCamera, setLowCamera] = useState(false);
   const [baseUnavailable, setBaseUnavailable] = useState(false);
 
   useEffect(() => {
@@ -49,7 +50,7 @@ export function Map3D({ scan, spots, selected, flightProgress, scanning, onSelec
         style: { version: 8, sources: {}, layers: [
           { id: "background", type: "background", paint: { "background-color": "#17272c" } },
         ] },
-        center: bangkok, zoom: 16, pitch: 53, bearing: -23,
+        center: bangkok, zoom: 16, pitch: 53, maxPitch: 75, bearing: -23,
       });
     } catch {
       setBaseUnavailable(true);
@@ -197,8 +198,16 @@ export function Map3D({ scan, spots, selected, flightProgress, scanning, onSelec
     }
   }, [spots, selected]);
 
-  useDroneFlight(styleVersion ? mapRef.current : null, scanning ? scan?.line : undefined, flightProgress, scanning);
+  useDroneFlight(mapRef.current, styleVersion, scanning ? scan?.line : undefined, flightProgress);
+
+  function switchCamera() {
+    const map = mapRef.current;
+    if (!map) return;
+    setLowCamera(!lowCamera);
+    map.easeTo({ pitch: lowCamera ? 53 : 72 });
+  }
 
   return <><div className="map" ref={container} aria-label="Bangkok planting map" />
+    {styleVersion > 0 && <button type="button" className="camera-button" onClick={switchCamera} aria-pressed={lowCamera}>Low-angle view</button>}
     {baseUnavailable && <p className="map-message" role="status">Bangkok basemap unavailable. You can still explore the scan results.</p>}</>;
 }

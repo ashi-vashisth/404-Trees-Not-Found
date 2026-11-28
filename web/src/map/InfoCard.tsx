@@ -15,6 +15,10 @@ export function InfoCard({ spot, species, shade, onClose }: {
   spot: Spot; species?: Species; shade?: ReactNode; onClose: () => void;
 }) {
   const { conditions } = spot;
+  const streetView = new URL("https://www.google.com/maps/@");
+  streetView.search = new URLSearchParams({
+    api: "1", map_action: "pano", viewpoint: `${spot.lat},${spot.lng}`,
+  }).toString();
   return (
     <article className="info-card" aria-label="Planting spot details">
       <header>
@@ -38,6 +42,7 @@ export function InfoCard({ spot, species, shade, onClose }: {
           <dt>Nearest station</dt><dd>{distance(conditions.nearStationM)}</dd>
         </dl>
         <SpotPhoto key={spot.streetPhoto} path={spot.streetPhoto} label="Street photo" />
+        <a className="street-view-link" href={streetView.href} target="_blank" rel="noopener noreferrer">Open nearby Google Street View ↗</a>
         {spot.futureImage && <SpotPhoto key={spot.futureImage} path={spot.futureImage} label="Future illustration" />}
         <div id="shade-hours-slot">{shade}</div>
       </div>

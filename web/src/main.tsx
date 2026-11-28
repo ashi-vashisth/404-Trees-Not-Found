@@ -80,6 +80,7 @@ export function App({ sliders, survival, shadeHours }: {
   const ranked = [...spots].sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id));
   const counts = { ...emptyCounts };
   spots.forEach((spot) => counts[spot.size]++);
+  const newestSpot = spots.at(-1);
   const selected = spots.find((spot) => spot.id === selectedId);
   const lookup = new Map(species);
   scanSpecies.forEach((entry) => lookup.set(entry.id, entry));
@@ -157,7 +158,17 @@ export function App({ sliders, survival, shadeHours }: {
               <span className={scanning ? "status-light scanning" : "status-light"} aria-hidden="true" />
               <strong role="status">{title}</strong>
             </div>
-            <p>{explanation}</p>
+            {scanning && newestSpot ? (
+              <button type="button" className="latest-finding" onClick={() => setSelectedId(newestSpot.id)}>
+                <span style={{ background: sizeColors[newestSpot.size] }} aria-hidden="true" />
+                <strong>{newestSpot.size === "none" ? "Unsuitable for a tree" : `${sizeNames[newestSpot.size]} tree recommended`}</strong>
+                <span className="finding-condition">
+                  {newestSpot.conditions.pavementWidthM === null ? "Pavement width unknown" :
+                    `${newestSpot.conditions.pavementWidthM} m pavement`}
+                </span>
+                <span aria-hidden="true">›</span>
+              </button>
+            ) : <p>{explanation}</p>}
             {error && <p role="alert">{error}</p>}
           </div>
           <div className="scan-meter">
