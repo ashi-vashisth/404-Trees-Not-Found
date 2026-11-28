@@ -3,3 +3,14 @@
 - Prompt — Implement Person A steps 2–4 and a CLI that prints Spots.
 - Result — Added street resolution and sampling, imagery and OSM context fetching, and bounded asynchronous vision analysis. Compilation and mocked scan checks passed.
 - What we changed — The CLI emits provisional Spots with neutral planting fields pending step 5. Live verification remains pending because dependencies could not be installed. GitHub DNS resolution blocked the push of 47b3366.
+
+## Person B · Bangkok 3D map and mock replay
+
+**Prompt** Build §5 steps 1, 3, 5, 6, 7, and 8 in mock mode using the shared TypeScript contract.
+
+**Result** Added the Vite app, OpenFreeMap buildings, click-to-replay and progress, priority-sized pins, the InfoCard, and the ranked sidebar. The sidebar discovers committed cache files for demo shortcuts. Person C can call `setShadeGeoJSON` in `web/src/map/Map3D.tsx` and use the slider, survival, and shade-hours slots.
+
+**What we changed** The event fixture supplies sample points, so the mock corridor follows those points. The InfoCard uses a placeholder for missing or failed photos.
+
+**Verification** `npm run build` passed. Headless Chrome loaded the OpenFreeMap style and replayed all 34 events to 16/16 progress, displayed 15 pins, opened a species card with the photo placeholder, verified priority ordering, and restarted the replay.
+A separate Chrome check verified the 3D extrusion layer, shade source updates, and the route click-to-replay popup.
