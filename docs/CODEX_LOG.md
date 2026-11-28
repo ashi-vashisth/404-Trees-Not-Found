@@ -95,3 +95,9 @@ Added an illustrated corridor selector and a second, explicitly simulated scan o
 ## Person B · Standalone Siam diorama
 
 Replaced live map styles and tiles with a bundled, illustrative Rama I streetscape. Three local fixtures drive the flight and findings. Chrome completed all three assessments and replayed the scene with external HTTP blocked. Production build and simulation tests passed.
+
+## Person B · Street-level flight simulator
+
+Built a new Three.js scene and chase camera for the default entry point. A simulated quadcopter inspects three planting sites over a 21-second flight. Textured shophouses, elevated rail, traffic, utilities, and the aircraft render locally. Scene-anchored findings, pause/resume, replay, and a final report are included. The map overview remains available at `?overview=1`.
+
+Verified the rendered scene in desktop Chrome, including the controls and all three findings. The production build and four simulation tests passed.

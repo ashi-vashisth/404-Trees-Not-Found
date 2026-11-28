@@ -16,7 +16,7 @@ const siamSites = [
   { lng: 100.53143, lat: 13.74569, size: "small", speciesId: "jik", priority: 62, width: 2.2, wires: true, reason: "Simulated overhead wires limit the planting height at this spot." },
   { lng: 100.53215, lat: 13.74554, size: "none", speciesId: null, priority: 0, width: 1.1, wires: false, reason: "The simulated pavement is too narrow to plant a tree and keep the path clear." },
 ] as const;
-const siamFile: SpotsFile = {
+export const siamFile: SpotsFile = {
   ...mockFile as SpotsFile, streetId: "demo-rama-i", streetName: "Rama I Road near Siam BTS",
   spots: siamSites.map((site, i) => ({
     id: `siam-00${i + 1}`, lng: site.lng, lat: site.lat, size: site.size,
