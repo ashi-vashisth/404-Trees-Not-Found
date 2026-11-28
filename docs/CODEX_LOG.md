@@ -56,3 +56,10 @@ and image generation remain blocked by the missing root .env credentials.
 **Result** The mock drone follows scan progress along the sampled route, with four animated rotors, a scan beam, and a pulsing footprint. The sidebar highlights the active step, and the map explains when to inspect the pins.
 
 **Verification** The strict build passed. Chrome verified the drone moved, the active stage advanced to review, all 15 pins appeared, and replay reset the scan.
+
+## 28 Nov 2026 · C · growth and shade simulation
+
+- Prompt — Implement Person C §5 steps 1–2 under `web/src/sim`, with growth and shade-hour helpers plus fixture-based Vitest checks.
+- Result — Added a saturating growth curve, SunCalc/Turf canopy shadows, an hourly Bangkok footpath shade estimate, a typed species catalog, and tests using `data/mock/spots.json`.
+- What we changed — Shade hours use eight hourly samples from 09:00 through 16:00 Bangkok time; each checks overlap with a 15 m circle around the planting point as the footpath approximation.
+- Verification — Test execution is pending: dependencies are not installed, the npm registry connection stalled, and the offline npm cache does not contain Turf. `npm install` could not complete in this environment.
