@@ -4,7 +4,8 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { FeatureCollection, MultiPolygon, Polygon } from "geojson";
 import type { ScanStarted, Spot } from "../../../shared/types";
-import { siamDemo, mockScan, sizeColors, sizeNames } from "./demo";
+import { siamStyle } from "./SiamScene";
+import { mockScan, sizeColors, sizeNames } from "./demo";
 import { useDroneFlight } from "./DroneFlight";
 
 setWorkerUrl(workerUrl);
@@ -19,9 +20,6 @@ export function setShadeGeoJSON(featureCollection: Shade) {
   shadeData = featureCollection;
   shadeListeners.forEach((listener) => listener(featureCollection));
 }
-
-const bangkok: [number, number] = [100.602, 13.706];
-const styleUrl = siamDemo ? "https://tiles.openfreemap.org/styles/liberty" : "https://tiles.openfreemap.org/styles/dark";
 
 export function Map3D({ scan, spots, selected, flightProgress, scanning, onSelect, onRequestScan }: {
   scan: ScanStarted | null;
@@ -47,10 +45,8 @@ export function Map3D({ scan, spots, selected, flightProgress, scanning, onSelec
     try {
       map = new Map({
         container: container.current,
-        style: { version: 8, sources: {}, layers: [
-          { id: "background", type: "background", paint: { "background-color": "#17272c" } },
-        ] },
-        center: bangkok, zoom: 16, pitch: 53, maxPitch: 75, bearing: -23,
+        style: siamStyle, attributionControl: false,
+        center: [100.53143,13.74569], zoom: 17.6, pitch: 52, maxPitch: 75, bearing: 8,
       });
     } catch {
       setBaseUnavailable(true);
@@ -58,27 +54,11 @@ export function Map3D({ scan, spots, selected, flightProgress, scanning, onSelec
     }
     mapRef.current = map;
     map.addControl(new NavigationControl({ visualizePitch: true }), "top-right");
-    const request = new AbortController();
-    let mounted = true;
     let popup: Popup | undefined;
     const updateShade = (data: Shade) => map.getSource<import("maplibre-gl").GeoJSONSource>("shade")?.setData(data);
     shadeListeners.add(updateShade);
 
     map.on("style.load", () => {
-      const layers = map.getStyle().layers;
-      const building = layers.find((layer) => layer.type === "fill" && layer["source-layer"] === "building");
-      if (building?.type === "fill" && !layers.some((layer) => layer.type === "fill-extrusion" && layer["source-layer"] === "building")) {
-        map.addLayer({
-          id: "rom-buildings", source: building.source, "source-layer": "building",
-          type: "fill-extrusion", minzoom: 14,
-          paint: {
-            "fill-extrusion-color": siamDemo ? "#b3bfb6" : "#435052",
-            "fill-extrusion-height": ["to-number", ["get", "render_height"], 0],
-            "fill-extrusion-base": ["to-number", ["get", "render_min_height"], 0],
-            "fill-extrusion-opacity": 0.78,
-          },
-        }, layers.find((layer) => layer.type === "symbol")?.id);
-      }
       map.addSource("shade", { type: "geojson", data: shadeData });
       map.addLayer({
         id: "rom-shade", source: "shade", type: "fill",
@@ -93,20 +73,10 @@ export function Map3D({ scan, spots, selected, flightProgress, scanning, onSelec
       map.addLayer({
         id: "scan-route", source: "scan-route", type: "line",
         layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": siamDemo ? "#006850" : "#8cf4be", "line-width": 5 },
+        paint: { "line-color": "#75f3ad", "line-width": 5 },
       });
       setStyleVersion((previous) => previous + 1);
     });
-
-    const timeout = window.setTimeout(() => request.abort(), 7000);
-    fetch(styleUrl, { signal: request.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error("Could not load OpenFreeMap");
-        return response.json();
-      })
-      .then((style) => { if (mounted) map.setStyle(style, { diff: false }); })
-      .catch(() => { if (mounted) setBaseUnavailable(true); })
-      .finally(() => window.clearTimeout(timeout));
 
     function roadAt(point: import("maplibre-gl").Point) {
       return map.queryRenderedFeatures([[point.x - 6, point.y - 6], [point.x + 6, point.y + 6]])
@@ -136,9 +106,6 @@ export function Map3D({ scan, spots, selected, flightProgress, scanning, onSelec
 
     const activeMarkers = markers.current;
     return () => {
-      mounted = false;
-      request.abort();
-      window.clearTimeout(timeout);
       shadeListeners.delete(updateShade);
       activeMarkers.forEach((marker) => marker.remove());
       activeMarkers.clear();
@@ -159,7 +126,7 @@ export function Map3D({ scan, spots, selected, flightProgress, scanning, onSelec
     } else if (coordinates.length > 1) {
       const bounds = new LngLatBounds();
       coordinates.forEach((coordinate) => bounds.extend(coordinate));
-      map.fitBounds(bounds, { padding: 65, bearing: -23, maxZoom: 17, duration: 0 });
+      map.fitBounds(bounds, { padding: 70, bearing: 8, maxZoom: 18.4, duration: 0 });
     }
   }, [scan, styleVersion]);
 

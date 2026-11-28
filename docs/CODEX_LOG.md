@@ -91,3 +91,7 @@ and image generation remain blocked by the missing root .env credentials.
 ## Person B · Two Bangkok demo corridors
 
 Added an illustrated corridor selector and a second, explicitly simulated scan on Rama I near Siam BTS. Siam uses a daylight map and three illustrative conditions. On Nut retains the night map and original fixture. Chrome verified Siam completion and switching to On Nut. Build and simulation tests passed.
+
+## Person B · Standalone Siam diorama
+
+Replaced live map styles and tiles with a bundled, illustrative Rama I streetscape. Three local fixtures drive the flight and findings. Chrome completed all three assessments and replayed the scene with external HTTP blocked. Production build and simulation tests passed.

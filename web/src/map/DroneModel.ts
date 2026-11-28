@@ -5,8 +5,8 @@ type Point3D = readonly [number, number, number];
 type Color = readonly [number, number, number, number];
 
 // The demo enlarges the aircraft so its silhouette reads at corridor zoom.
-const altitude = 92;
-const aircraftScale = 2.2;
+const altitude = 24;
+const aircraftScale = .65;
 const hull: Color = [0.69, 0.92, 0.82, 1];
 const frame: Color = [0.15, 0.35, 0.36, 1];
 const light: Color = [0.34, 1, 0.62, 1];
@@ -26,7 +26,8 @@ function droneMesh() {
     y *= aircraftScale;
     width *= aircraftScale;
     length *= aircraftScale;
-    height *= 1.5;
+    z = altitude + (z - altitude) * aircraftScale;
+    height *= aircraftScale;
     const a: Point3D = [x - width / 2, y - length / 2, z];
     const b: Point3D = [x + width / 2, y - length / 2, z];
     const c: Point3D = [x + width / 2, y + length / 2, z];
@@ -59,8 +60,8 @@ function droneMesh() {
     const next = (step + 1) / steps * 2 * Math.PI;
     const ground = (radius: number, theta: number): Point3D =>
       [radius * Math.cos(theta), radius * Math.sin(theta), 0.5];
-    triangle([0, 0, altitude - 2], ground(25, angle), ground(25, next), [0.23, 0.95, 0.53, 0.19]);
-    quad(ground(25, angle), ground(25, next), ground(23.2, next), ground(23.2, angle), [0.38, 1, 0.65, 0.85]);
+    triangle([0, 0, altitude - 2], ground(6, angle), ground(6, next), [0.23, 0.95, 0.53, 0.19]);
+    quad(ground(6, angle), ground(6, next), ground(5.5, next), ground(5.5, angle), [0.38, 1, 0.65, 0.85]);
   }
   return { vertices: new Float32Array(vertices), solidCount };
 }

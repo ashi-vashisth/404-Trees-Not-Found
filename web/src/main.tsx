@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import type { ScanEvent, ScanStarted, Spot, Species, SpotsFile } from "../../shared/types";
-import { siamDemo, cachedStreets, mockScan, previewScan, replayMock, sizeColors, sizeNames, sizes, species } from "./map/demo";
+import { cachedStreets, mockScan, previewScan, replayMock, sizeColors, sizeNames, sizes, species } from "./map/demo";
 import { InfoCard } from "./map/InfoCard";
 import { Map3D } from "./map/Map3D";
 import "./style.css";
 
-const mockMode = new URLSearchParams(window.location.search).get("mock") === "1";
 type ScanPhase = "prepare" | "scan" | "review";
 
 const emptyCounts = { large: 0, medium: 0, small: 0, none: 0 };
@@ -14,11 +13,11 @@ const emptyCounts = { large: 0, medium: 0, small: 0, none: 0 };
 export function App({ sliders, survival, shadeHours }: {
   sliders?: ReactNode; survival?: ReactNode; shadeHours?: ReactNode;
 }) {
-  const [scan, setScan] = useState<ScanStarted | null>(mockMode ? mockScan : null);
+  const [scan, setScan] = useState<ScanStarted | null>(mockScan);
   const [replay, setReplay] = useState(0);
   const [spots, setSpots] = useState<Spot[]>([]);
   const [scanSpecies, setScanSpecies] = useState<Species[]>([]);
-  const [progress, setProgress] = useState({ done: 0, total: mockMode ? mockScan.totalPoints : 0 });
+  const [progress, setProgress] = useState({ done: 0, total: mockScan.totalPoints });
   const [phase, setPhase] = useState<ScanPhase>("prepare");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -76,7 +75,7 @@ export function App({ sliders, survival, shadeHours }: {
   }, [scan, replay]);
 
   const scanning = scan === mockScan && phase === "scan" && !error;
-  const flightProgress = progress.total ? progress.done / progress.total : 0;
+  const flightProgress = spots.length / Math.max(1, progress.total - 1);
   const ranked = [...spots].sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id));
   const counts = { ...emptyCounts };
   spots.forEach((spot) => counts[spot.size]++);
@@ -100,25 +99,14 @@ export function App({ sliders, survival, shadeHours }: {
           <div><h1>Rom</h1><p>Bangkok tree planner</p></div>
         </div>
         <div className="workspace-street">
-          <span>{scan === mockScan ? "Simulated street scan" : "Bangkok, Thailand"}</span>
+          <span>{scan === mockScan ? "3D site simulation" : "Bangkok, Thailand"}</span>
           <strong>{streetName ?? "Explore the demo"}</strong>
         </div>
-        {mockMode ? <button className="scan-button replay-button" type="button" onClick={startMock}>Replay scan</button> :
-          <a className="scan-button replay-button" href="?mock=1&street=siam">Start demo</a>}
+        {<button className="scan-button replay-button" type="button" onClick={startMock}>Replay scan</button>}
       </header>
 
       <aside className="sidebar" aria-label="Planting results">
         <div className="sidebar-content">
-          <nav className="corridors" aria-label="Choose a demo corridor">
-            <h2>Explore Bangkok</h2>
-            <a href="?mock=1&street=siam" aria-current={mockMode && siamDemo ? "page" : undefined}>
-              <strong>Siam</strong><span>Rama I · Daylight</span>
-            </a>
-            <a href="?mock=1" aria-current={mockMode && !siamDemo ? "page" : undefined}>
-              <strong>On Nut</strong><span>Sukhumvit · Night</span>
-            </a>
-            <small className="preview-credit">Map previews · OpenFreeMap / OpenMapTiles · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></small>
-          </nav>
           <section className="scan-summary">
             <h2>Planting results</h2>
             <p>{spots.length ? <><strong>{spots.length}</strong> {spots.length === 1 ? "location" : "locations"} assessed</> : "Results appear as the scan runs."}</p>
@@ -159,7 +147,7 @@ export function App({ sliders, survival, shadeHours }: {
 
       <main className="map-area" aria-label="Street scan map">
         <div className="map-viewport">
-          <Map3D scan={scan} spots={spots} selected={selectedId} flightProgress={flightProgress} scanning={scanning} onSelect={setSelectedId} onRequestScan={mockMode ? startMock : undefined} />
+          <Map3D scan={scan} spots={spots} selected={selectedId} flightProgress={flightProgress} scanning={scanning} onSelect={setSelectedId} onRequestScan={startMock} />
           {selected && <InfoCard spot={selected} species={lookup.get(selected.speciesId ?? "")} shade={shadeHours} onClose={() => setSelectedId(null)} />}
         </div>
         {scan && <section className="map-scan-guide" aria-label="Scan status">
@@ -182,7 +170,7 @@ export function App({ sliders, survival, shadeHours }: {
             {error && <p role="alert">{error}</p>}
           </div>
           <div className="scan-meter">
-            <span className="scan-tally"><strong>{progress.done}</strong> / {progress.total} locations checked</span>
+            <span className="scan-tally"><strong>{Math.max(progress.done, spots.length)}</strong> / {progress.total} locations checked</span>
             <progress aria-label="Street scan progress" max={Math.max(1, progress.total)} value={progress.done} />
           </div>
         </section>}
