@@ -107,3 +107,7 @@ Verified the rendered scene in desktop Chrome, including the controls and all th
 Added four selectable simulated patrols across Bangkok. Select a marker to zoom to its route, then follow it into a street or open-land survey. The city view uses Google Maps hybrid imagery when Vite receives VITE_GOOGLE_MAPS_API_KEY for the Maps JavaScript API. Without that key it uses Esri World Imagery. Survey terrain and findings are illustrative.
 
 Verified the Esri imagery, four markers, both flight types, findings and return-to-fleet in Chrome. Build and simulation tests passed. Google rendering remains unverified without a configured key.
+
+## Person B · Formation surveys and planting zones
+
+Replaced single-aircraft species recommendations in the flight demo with a five-drone formation, color-coded zone footprints and modeled planting capacities. Candidate totals assume 4–6 m spacing; review and exclusion zones have no counted capacity. Verified field and street estimates in Chrome, production build and simulation tests.

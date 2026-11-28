@@ -1,4 +1,5 @@
 import * as T from "three";
+import {surveyZones} from "./zones";
 
 const stops = [0, -38, -76];
 const leg = 7;
@@ -180,6 +181,20 @@ export function createFlight(host: HTMLElement, report: (site: number, elapsed: 
   const beam=new T.Mesh(new T.ConeGeometry(2,5,48,1,true),new T.MeshBasicMaterial({color:0x7dffbb,transparent:true,opacity:.16,side:T.DoubleSide,depthWrite:false}));
   const ring=new T.Mesh(new T.RingGeometry(1.85,2,48),new T.MeshBasicMaterial({color:0x63f5a8,side:T.DoubleSide}));
   ring.rotation.x=-Math.PI/2;scene.add(beam,ring);
+  const followers=[[-2.5,2.5],[2.5,2.5],[-3.5,6],[3.5,6]].map(([dx,dz])=>{
+    const aircraft=drone.clone();
+    const blades=rotors.map(rotor=>aircraft.children[drone.children.indexOf(rotor)]);
+    const scan=beam.clone();scene.add(aircraft,scan);
+    return {aircraft,blades,scan,dx,dz};
+  });
+  const zones=surveyZones(terrain).map((zone,i)=>{
+    const color=zone.status==="candidate"?0x57f3a4:zone.status==="review"?0xffbb62:0xfd877a;
+    const overlay=new T.Mesh(new T.PlaneGeometry(zone.width,zone.length),new T.MeshBasicMaterial({color,transparent:true,opacity:.32,depthWrite:false}));
+    overlay.rotation.x=-Math.PI/2;
+    overlay.position.set(terrain==="Street"?6.75:5,terrain==="Street"?.37:.14,stops[i]);
+    const border=new T.LineSegments(new T.EdgesGeometry(overlay.geometry),new T.LineBasicMaterial({color}));
+    overlay.add(border);scene.add(overlay);return overlay;
+  });
   const resize=new ResizeObserver(()=>{const {width,height}=host.getBoundingClientRect();renderer.setSize(width,height);camera.aspect=width/Math.max(1,height);camera.updateProjectionMatrix();});resize.observe(host);
   let time=0,last=performance.now(),running=false,frame=0;
   const target=new T.Vector3(),anchor=new T.Vector3();
@@ -188,13 +203,22 @@ export function createFlight(host: HTMLElement, report: (site: number, elapsed: 
     const site=Math.min(2,Math.floor(time/leg)), phase=time-site*leg;
     const t=T.MathUtils.smoothstep(phase,0,3.8),from=site?stops[site-1]:15;
     const z=T.MathUtils.lerp(from,stops[site],t);
-    drone.position.set(5,5.7+.1*Math.sin(time*2),z);drone.rotation.z=.05*Math.sin(time*1.6);
+    drone.position.set(4,8.7+.1*Math.sin(time*2),z);drone.rotation.z=.05*Math.sin(time*1.6);
     rotors.forEach((r,i)=>r.rotation.y=time*31*(i%2?1:-1));
-    beam.position.set(5,3,z);ring.position.set(5,.33,z);
+    beam.scale.y=1.64;beam.position.set(4,4.55,z);ring.position.set(4,.33,z);
     beam.visible=ring.visible=time>0 && phase>=3.4 && time<21;
     ring.scale.setScalar(.88+.12*Math.sin(time*5));
-    camera.position.set(-1.6+Math.sin(time*.27)*1.6,6.85,z+8.2);
-    target.set(5.3,4.15,z-3);camera.lookAt(target);
+    followers.forEach(({aircraft,blades,scan,dx,dz},i)=>{
+      const sweep=Math.sin(time*1.3+i)*.38;
+      aircraft.position.set(4+dx+sweep,8.7+i*.15,z+dz);
+      aircraft.rotation.z=sweep*.08;
+      blades.forEach((blade,j)=>blade.rotation.y=time*31*(j%2?1:-1));
+      scan.visible=beam.visible;scan.scale.y=1.64;
+      scan.position.set(aircraft.position.x,4.55,z+dz);
+    });
+    zones.forEach((overlay,i)=>overlay.visible=i<site||(i===site&&phase>=3.4));
+    camera.position.set(-6.5+Math.sin(time*.27)*1.6,12.4,z+17.4);
+    target.set(4,5.6,z);camera.lookAt(target);
     renderer.render(scene,camera);
     anchor.set(5,.9,z).project(camera);
     tag.style.left=((anchor.x+1)*50)+"%";tag.style.top=((1-anchor.y)*50)+"%";

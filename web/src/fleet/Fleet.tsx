@@ -42,16 +42,16 @@ function Overview({launch}:{launch:(mission:Mission)=>void}) {
   },[]);
   return <main className="fleet">
     <header><div className="fleet-brand"><b lang="th">ร่ม</b> Rom</div><div>Bangkok planting survey</div><small>SIMULATION</small></header>
-    <aside><h1>Bangkok fleet</h1><p>Four simulated aircraft. Select one to move from the city view to its survey area.</p>
+    <aside><h1>Bangkok fleet</h1><p>Four survey teams, five drones each. Select a team to inspect its planting zones.</p>
       <div className="fleet-list">{missions.map(m=><button key={m.id} aria-pressed={selected===m} onClick={()=>select(m)}>
         <small>{m.id} · {m.terrain}</small><strong>{m.title}</strong><span>{m.district}</span></button>)}</div>
     </aside>
     <section className="fleet-stage" aria-label="Bangkok satellite overview"><div ref={host} className="fleet-map"/>
       <div className="fleet-source">{provider}</div>
-      {selected&&<article className="fleet-detail"><button className="fleet-back" onClick={()=>select(null)}>← All aircraft</button>
+      {selected&&<article className="fleet-detail"><button className="fleet-back" onClick={()=>select(null)}>← All teams</button>
         <small>{selected.id} · {selected.district}</small><h2>{selected.title}</h2>
-        <p>Illustrative {selected.terrain.toLowerCase()} scan · 3 assessment sites</p>
-        <button className="fleet-launch" onClick={()=>launch(selected)}>Follow drone →</button>
+        <p>Illustrative {selected.terrain.toLowerCase()} scan · 5 drones · 3 zones</p>
+        <button className="fleet-launch" onClick={()=>launch(selected)}>Follow team →</button>
         <a target="_blank" rel="noreferrer" href={`https://www.google.com/maps/@?api=1&map_action=map&basemap=satellite&center=${selected.from[1]},${selected.from[0]}&zoom=17`}>Google Maps ↗</a></article>}
     </section>
   </main>;
