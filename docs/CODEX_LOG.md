@@ -115,3 +115,9 @@ Replaced single-aircraft species recommendations in the flight demo with a five-
 ## Person B · Visible swarm coverage
 
 Made the open-parcel survey the entry point and added street and city navigation. Five simulated aircraft sweep assigned lanes. Their footprints reveal survey cells once, and candidate area is accumulated from those cells. Findings use the modeled zone dimensions and classifications. Chrome verified pause, resume, 432 m² completion and replay. Six tests passed, including street and parcel coverage and reset checks.
+
+## Person B · Real site geometry and full-boundary screening
+
+Replaced repeated procedural terrain in the primary flight demo with four local OSM extracts and georeferenced Esri imagery. The eastern field now uses a mapped Lat Krabang meadow. Five parallel swaths cover a 160 × 100 m boundary, evaluating each 4 m cell as it is reached. Conservative map-based rules distinguish potential planting ground, mapped obstructions, and land needing inspection.
+
+Verified all four complete surveys and per-cell explanations in Chrome. Candidate areas for R01 through R04 were 96, 0, 4512 and 96 square metres respectively. Production build and 12 tests passed. No live drone or image diagnosis was involved.

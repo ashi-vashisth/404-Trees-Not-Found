@@ -50,7 +50,7 @@ function Overview({launch}:{launch:(mission:Mission)=>void}) {
       <div className="fleet-source">{provider}</div>
       {selected&&<article className="fleet-detail"><button className="fleet-back" onClick={()=>select(null)}>← All teams</button>
         <small>{selected.id} · {selected.district}</small><h2>{selected.title}</h2>
-        <p>Illustrative {selected.terrain.toLowerCase()} scan · 5 drones · 3 zones</p>
+        <p>Mapped {selected.terrain.toLowerCase()} site · 5 drones · 1,000 cells</p>
         <button className="fleet-launch" onClick={()=>launch(selected)}>Follow team →</button>
         <a target="_blank" rel="noreferrer" href={`https://www.google.com/maps/@?api=1&map_action=map&basemap=satellite&center=${selected.from[1]},${selected.from[0]}&zoom=17`}>Google Maps ↗</a></article>}
     </section>

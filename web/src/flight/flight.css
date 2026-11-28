@@ -20,3 +20,14 @@
 .coverage-readout strong {display:block;color:#b4f0a9;font:600 42px/1.2 ui-monospace,monospace;letter-spacing:-.08em}
 .coverage-readout strong span {font-size:20px;letter-spacing:0}
 @media(max-width:700px){.coverage-readout{top:72px;bottom:auto;padding:8px 11px}.coverage-readout strong{font-size:24px}.coverage-readout div{display:none}.survey-nav a{padding:6px;font-size:11px}.flight-head>span{display:none}}
+.coverage-readout ul {padding:0;margin:8px 0;list-style:none;font-size:12px;}
+.coverage-readout li {display:flex;gap:6px;align-items:center;margin:4px 0}
+.coverage-readout li b {margin-left:auto}
+.coverage-readout i {width:8px;height:8px;border-radius:2px}
+.candidate {background:#61ff92}.blocked {background:#ff745e}.review {background:#ffd16f}
+.mapcredits {position:absolute;bottom:0;right:0;background:#12221eee;color:white;padding:2px 5px;font-size:9px}.mapcredits a {color:inherit}
+.mapped-flight .flight-panel,.mapped-flight .coverage-readout {bottom:28px}
+@media(max-width:700px){
+.mapped-flight .flight-head {flex-wrap:wrap;gap:4px}.mapped-flight .survey-nav {width:100%;overflow-x:auto}.mapped-flight .survey-nav a {white-space:nowrap}
+.mapped-flight .coverage-readout {bottom:auto;top:90px}.mapped-flight .flight-panel {bottom:24px}
+}
