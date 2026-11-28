@@ -137,3 +137,7 @@ Chrome verified that a Lat Krabang flight sent 1,000 cells and 31 positions to t
 ## Person B · Report layout balance
 
 Widened the desktop report by up to 36 px and increased the size of the planting totals. On phones the map gives a little more vertical room to the first findings. Verified the split at 1440 px and 1152 px and that both headline metrics fit in the first screen on a 390 × 844 px phone. The production build passed.
+
+## Person B · Highlight live planting findings
+
+Grouped planned trees, potential planting area and scan progress in a dark green results panel. The larger live totals use pale green numerals with aligned digits. Checked desktop and phone layouts in Chrome and verified the production build.

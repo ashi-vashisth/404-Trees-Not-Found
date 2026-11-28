@@ -54,13 +54,15 @@ export function SurveyApp() {
       <header>
         <p className="district">{mission.district} · Bangkok</p>
         <h1>{mission.title}</h1>
-        <div className="survey-metrics">
-          <div><strong>{columns ? fmt(summary.trees) : "—"}</strong><span>Planned trees</span></div>
-          <div><strong>{columns ? fmt(area("candidate")) : "—"}</strong><span>Potential ground · m²</span></div>
+        <div className="survey-results">
+          <dl className="survey-metrics">
+            <div><dt>Planned trees</dt><dd>{columns ? fmt(summary.trees) : "—"}</dd></div>
+            <div><dt>Potential planting area</dt><dd>{columns ? fmt(area("candidate")) : "—"} <small>m²</small></dd></div>
+          </dl>
+          <div className="progress-label"><span>{done ? "Survey complete" : columns ? "Survey coverage" : "Ready to survey"}</span><b>{Math.round(columns * 2.5)}%</b></div>
+          <progress max={40} value={columns} aria-label="Survey progress" />
+          <p className="meta">{fmt(seen.length * 16)} of 16,000 m² surveyed</p>
         </div>
-        <div className="progress-label"><span>{done ? "Survey complete" : columns ? "Survey coverage" : "Ready to survey"}</span><b>{Math.round(columns * 2.5)}%</b></div>
-        <progress max={40} value={columns} aria-label="Survey progress" />
-        <p className="meta">{fmt(seen.length * 16)} of 16,000 m² surveyed</p>
       </header>
       <SurveyReview site={mission.id} cells={cells} trees={plan} complete={done} />
       <nav className="report-switch" aria-label="Report sections">
