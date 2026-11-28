@@ -101,3 +101,9 @@ Replaced live map styles and tiles with a bundled, illustrative Rama I streetsca
 Built a new Three.js scene and chase camera for the default entry point. A simulated quadcopter inspects three planting sites over a 21-second flight. Textured shophouses, elevated rail, traffic, utilities, and the aircraft render locally. Scene-anchored findings, pause/resume, replay, and a final report are included. The map overview remains available at `?overview=1`.
 
 Verified the rendered scene in desktop Chrome, including the controls and all three findings. The production build and four simulation tests passed.
+
+## Person B · Bangkok fleet and satellite overview
+
+Added four selectable simulated patrols across Bangkok. Select a marker to zoom to its route, then follow it into a street or open-land survey. The city view uses Google Maps hybrid imagery when Vite receives VITE_GOOGLE_MAPS_API_KEY for the Maps JavaScript API. Without that key it uses Esri World Imagery. Survey terrain and findings are illustrative.
+
+Verified the Esri imagery, four markers, both flight types, findings and return-to-fleet in Chrome. Build and simulation tests passed. Google rendering remains unverified without a configured key.

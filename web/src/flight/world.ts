@@ -2,7 +2,7 @@ import * as T from "three";
 
 const stops = [0, -38, -76];
 const leg = 7;
-export function createFlight(host: HTMLElement, report: (site: number, elapsed: number) => void, tag: HTMLElement) {
+export function createFlight(host: HTMLElement, report: (site: number, elapsed: number) => void, tag: HTMLElement, terrain: "Street" | "Open land" = "Street", seed = 602) {
   const renderer = new T.WebGLRenderer({antialias: true, powerPreference: "high-performance"});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
   renderer.shadowMap.enabled = true;
@@ -31,7 +31,7 @@ export function createFlight(host: HTMLElement, report: (site: number, elapsed: 
     batches.get(g)!.push({matrix:pose.matrix.clone(),color:new T.Color(color)});
   }
   function box(x:number,y:number,z:number,w:number,h:number,d:number,c:string) {shape(cube,x,y,z,w,h,d,c);}
-  let seed=602;
+
   function random(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;}
   // Tileable, seeded material textures keep the flight self-contained.
   function surface(draw:(ctx:CanvasRenderingContext2D)=>void){
@@ -67,6 +67,7 @@ export function createFlight(host: HTMLElement, report: (site: number, elapsed: 
     const panel=new T.Mesh(new T.PlaneGeometry(width,1.05),new T.MeshStandardMaterial({map:texture}));
     panel.rotation.y=-Math.PI/2;panel.position.set(9.43,3.55,z);scene.add(panel);
   }
+  if(terrain==="Street"){
   box(0,-.26,-45,220,.5,300,"#aeaa91");
   shape(asphalt,-6,.02,-48,18,.12,250,"#4f5152");
   box(6.2,.15,-48,6.3,.3,250,"#b7afa1");
@@ -132,6 +133,28 @@ export function createFlight(host: HTMLElement, report: (site: number, elapsed: 
     scene.add(new T.Mesh(new T.TubeGeometry(curve,14,.035,5,false),new T.MeshStandardMaterial({color:"#292d2c"})));
   }
   box(6.9,1.03,-76,2.3,1.55,3.8,"#877a6b");box(6.9,2,-76,2.8,.2,4.4,"#b46f4e");
+  } else {
+    // Illustrative undeveloped land with scrub, a drainage depression and an access lane.
+    box(0,-.24,-45,300,.5,330,"#b8a57d");
+    box(-12,.045,-45,4,.06,220,"#ae9472");
+    box(3,.05,-76,42,.07,4,"#ac926d");
+    const water=new T.Mesh(new T.CircleGeometry(1,42),new T.MeshStandardMaterial({color:"#778c82",roughness:.23}));
+    water.rotation.x=-Math.PI/2;water.scale.set(5,9,1);water.position.set(6,.09,-38);scene.add(water);
+    for(let i=0;i<1300;i++){
+      const x=random()*175-85,z=random()*200-140;
+      if(Math.abs(x+12)<3||Math.abs(z+76)<3||(Math.abs(x-6)<6&&Math.abs(z+38)<10))continue;
+      const height=.14+random()*.7;
+      shape(ball,x,height*.42,z,.25+random()*.65,height,.3+random()*.6,i%4?"#8f9365":"#afa27b");
+    }
+    for(let i=0;i<38;i++){
+      const x=(i%2?1:-1)*(25+random()*45),z=random()*165-125,h=3+random()*5;
+      shape(column,x,h/2,z,.25,h,.25,"#72664d");
+      for(let j=0;j<7;j++)shape(ball,x+random()*2-1,h+random()*1.6,z+random()*2-1,1.7,1.5,1.8,"#70835a");
+    }
+    for(let i=0;i<16;i++)box(-49,1.1,30-i*8,.18,2.2,.18,"#7d7564");
+    for(const y of [.65,1.4])box(-49,y,-30,.04,.05,120,"#716b5f");
+    for(let i=0;i<14;i++)box(-76+random()*150,3,-145-random()*26,8+random()*12,6+random()*8,10,"#aaafa7");
+  }
   for(const [geometry,items] of batches){
     const mesh=new T.InstancedMesh(geometry,new T.MeshStandardMaterial({roughness:geometry===glass?.3:.82,map:geometry===glass?glazing:geometry===asphalt?roadGrain:grain}),items.length);
     items.forEach((it,i)=>{mesh.setMatrixAt(i,it.matrix);mesh.setColorAt(i,it.color);});mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);

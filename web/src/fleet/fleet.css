@@ -1,0 +1,23 @@
+.fleet {height:100dvh;display:grid;grid-template:"head head" 65px "roster map" minmax(0,1fr)/ minmax(255px,290px) 1fr;background:#152124;color:#eff5f0}
+.fleet header {grid-area:head;display:flex;align-items:center;gap:18px;padding:0 20px;border-bottom:1px solid #36504c;font-size:13px}
+.fleet header small {margin-left:auto;letter-spacing:.12em;color:#bad4c3;font:11px ui-monospace,monospace}
+.fleet-brand {font-size:23px;font-weight:700}.fleet-brand b {font-size:19px;color:#bcefb5}
+.fleet aside {grid-area:roster;padding:22px 15px;overflow:auto;border-right:1px solid #39514a}
+.fleet h1 {font-size:27px;letter-spacing:-.05em}.fleet aside p,.fleet-detail p {font-size:13px;line-height:1.5;color:#bfcdc7;margin:6px 0 16px}
+.fleet-list {display:grid;gap:8px}.fleet-list button {text-align:left;display:grid;gap:3px;padding:12px;background:#203332;color:inherit;border:1px solid #3a4e49;border-radius:9px}
+.fleet-list button[aria-pressed=true] {border-color:#a8e5ab;background:#28423a}
+.fleet-list small,.fleet-detail small {color:#a5d9bc;font:11px ui-monospace,monospace}.fleet-list span {font-size:12px;color:#b7c6c1}
+.fleet-stage {grid-area:map;position:relative;min-height:0}.fleet-map {position:absolute;inset:0;background:#263b42}
+.fleet-source,.fleet-detail {position:absolute;left:14px;background:#172724f0;border:1px solid #698276;color:#edf7ec;border-radius:9px}
+.fleet-source {top:14px;padding:6px 10px;font-size:12px;pointer-events:none}
+.fleet-detail {bottom:32px;padding:14px 16px;max-width:calc(100% - 28px)}
+.fleet-detail h2 {font-size:22px;margin:4px 0}.fleet-back {display:block;margin:0 0 9px;background:transparent;border:0;color:#c6d6cc;padding:0}
+.fleet-launch,.return-fleet {padding:9px 13px;border:0;border-radius:6px;color:#19302a;background:#bcf1b0;font-weight:700}
+.fleet-detail a {margin-left:12px;color:#d6efd8;font-size:12px}
+.fleet-marker {border:2px solid #c9ffce;border-radius:15px;background:#173e33;color:white;padding:5px 9px;font:bold 12px ui-monospace,monospace;box-shadow:0 0 0 5px #7fffad33}
+.return-fleet {margin-left:auto;pointer-events:auto}
+@media(max-width:680px){.fleet {height:auto;min-height:100dvh;grid-template:"head" 54px "map" 55dvh "roster" auto / 1fr}.fleet aside {padding:15px}.fleet-list {grid-template-columns:1fr 1fr}.fleet-detail {bottom:24px}.fleet header{gap:10px}}
+.fleet-marker {display:flex;align-items:center;gap:5px}
+.fleet-aircraft {position:relative;display:block;width:16px;height:16px;background:radial-gradient(circle at 3px 3px,#c9ffce 2px,transparent 3px),radial-gradient(circle at 13px 3px,#c9ffce 2px,transparent 3px),radial-gradient(circle at 3px 13px,#c9ffce 2px,transparent 3px),radial-gradient(circle at 13px 13px,#c9ffce 2px,transparent 3px)}
+.fleet-aircraft::before,.fleet-aircraft::after {content:"";position:absolute;left:1px;top:7px;width:14px;height:2px;background:#c9ffce;transform:rotate(45deg)}
+.fleet-aircraft::after {transform:rotate(-45deg)}
