@@ -1,9 +1,8 @@
 import * as T from "three";
-import {surveyZones} from "./zones";
+import {createSweep} from "./sweep";
 
-const stops = [0, -38, -76];
-const leg = 7;
-export function createFlight(host: HTMLElement, report: (site: number, elapsed: number) => void, tag: HTMLElement, terrain: "Street" | "Open land" = "Street", seed = 602) {
+
+export function createFlight(host: HTMLElement, report: (site: number, elapsed: number, area: number) => void, tag: HTMLElement, terrain: "Street" | "Open land" = "Street", seed = 602) {
   const renderer = new T.WebGLRenderer({antialias: true, powerPreference: "high-performance"});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
   renderer.shadowMap.enabled = true;
@@ -187,42 +186,40 @@ export function createFlight(host: HTMLElement, report: (site: number, elapsed: 
     const scan=beam.clone();scene.add(aircraft,scan);
     return {aircraft,blades,scan,dx,dz};
   });
-  const zones=surveyZones(terrain).map((zone,i)=>{
-    const color=zone.status==="candidate"?0x57f3a4:zone.status==="review"?0xffbb62:0xfd877a;
-    const overlay=new T.Mesh(new T.PlaneGeometry(zone.width,zone.length),new T.MeshBasicMaterial({color,transparent:true,opacity:.32,depthWrite:false}));
-    overlay.rotation.x=-Math.PI/2;
-    overlay.position.set(terrain==="Street"?6.75:5,terrain==="Street"?.37:.14,stops[i]);
-    const border=new T.LineSegments(new T.EdgesGeometry(overlay.geometry),new T.LineBasicMaterial({color}));
-    overlay.add(border);scene.add(overlay);return overlay;
-  });
+  const survey=createSweep(terrain);
+  const paint=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({transparent:true,opacity:.55,depthWrite:false}),survey.cells.length);
+  paint.frustumCulled=false;scene.add(paint);
+  const cellPose=new T.Object3D();cellPose.rotation.x=-Math.PI/2;
+  survey.cells.forEach((cell,i)=>paint.setColorAt(i,new T.Color(["#5bff96","#ffd568","#fc857a"][cell.site])));
   const resize=new ResizeObserver(()=>{const {width,height}=host.getBoundingClientRect();renderer.setSize(width,height);camera.aspect=width/Math.max(1,height);camera.updateProjectionMatrix();});resize.observe(host);
   let time=0,last=performance.now(),running=false,frame=0;
   const target=new T.Vector3(),anchor=new T.Vector3();
   function render(now:number){
-    if(running)time=Math.min(21,time+Math.min(.2,(now-last)/1000));last=now;
-    const site=Math.min(2,Math.floor(time/leg)), phase=time-site*leg;
-    const t=T.MathUtils.smoothstep(phase,0,3.8),from=site?stops[site-1]:15;
-    const z=T.MathUtils.lerp(from,stops[site],t);
-    drone.position.set(4,8.7+.1*Math.sin(time*2),z);drone.rotation.z=.05*Math.sin(time*1.6);
-    rotors.forEach((r,i)=>r.rotation.y=time*31*(i%2?1:-1));
-    beam.scale.y=1.64;beam.position.set(4,4.55,z);ring.position.set(4,.33,z);
-    beam.visible=ring.visible=time>0 && phase>=3.4 && time<21;
-    ring.scale.setScalar(.88+.12*Math.sin(time*5));
-    followers.forEach(({aircraft,blades,scan,dx,dz},i)=>{
-      const sweep=Math.sin(time*1.3+i)*.38;
-      aircraft.position.set(4+dx+sweep,8.7+i*.15,z+dz);
-      aircraft.rotation.z=sweep*.08;
+    if(running)time=Math.min(21,time+Math.max(0,(now-last)/1000));last=now;
+    const area=survey.update(time), lead=survey.position(time,0),site=lead.site;
+    const group=[{aircraft:drone,blades:rotors,scan:beam},...followers];
+    for(const [i,{aircraft,blades,scan}] of group.entries()){
+      const p=survey.position(time,i);
+      aircraft.scale.setScalar(terrain==="Street"?.66:1);
+      aircraft.position.set(p.x,8.7+.22*i,p.z);
       blades.forEach((blade,j)=>blade.rotation.y=time*31*(j%2?1:-1));
-      scan.visible=beam.visible;scan.scale.y=1.64;
-      scan.position.set(aircraft.position.x,4.55,z+dz);
+      scan.visible=p.active;scan.scale.set(.72,1.65,.72);scan.position.set(p.x,4.55,p.z);
+    }
+    ring.visible=false;
+    survey.cells.forEach((cell,i)=>{
+      cellPose.position.set(cell.x,terrain==="Street"?.37:.14,cell.z);
+      cellPose.scale.set(cell.seen?cell.width*.97:0,cell.seen?cell.length*.97:0,1);
+      cellPose.updateMatrix();paint.setMatrixAt(i,cellPose.matrix);
     });
-    zones.forEach((overlay,i)=>overlay.visible=i<site||(i===site&&phase>=3.4));
-    camera.position.set(-6.5+Math.sin(time*.27)*1.6,12.4,z+17.4);
-    target.set(4,5.6,z);camera.lookAt(target);
+    paint.instanceMatrix.needsUpdate=true;
+    const end=Math.max(1-T.MathUtils.smoothstep(time,0,2),T.MathUtils.smoothstep(time,19,21));
+    const z=lead.z+( -38-lead.z)*end;
+    camera.position.set(-8-22*end,26+55*end,z+20+20*end);
+    target.set(5,2,z);camera.lookAt(target);
     renderer.render(scene,camera);
     anchor.set(5,.9,z).project(camera);
     tag.style.left=((anchor.x+1)*50)+"%";tag.style.top=((1-anchor.y)*50)+"%";
-    report(phase>=3.4?site:-1,Math.floor(time));
+    report(survey.cells.every(c=>c.site!==site||c.seen)?site:-1,Math.floor(time),area);
     frame=requestAnimationFrame(render);
   }
   frame=requestAnimationFrame(render);

@@ -111,3 +111,7 @@ Verified the Esri imagery, four markers, both flight types, findings and return-
 ## Person B · Formation surveys and planting zones
 
 Replaced single-aircraft species recommendations in the flight demo with a five-drone formation, color-coded zone footprints and modeled planting capacities. Candidate totals assume 4–6 m spacing; review and exclusion zones have no counted capacity. Verified field and street estimates in Chrome, production build and simulation tests.
+
+## Person B · Visible swarm coverage
+
+Made the open-parcel survey the entry point and added street and city navigation. Five simulated aircraft sweep assigned lanes. Their footprints reveal survey cells once, and candidate area is accumulated from those cells. Findings use the modeled zone dimensions and classifications. Chrome verified pause, resume, 432 m² completion and replay. Six tests passed, including street and parcel coverage and reset checks.
