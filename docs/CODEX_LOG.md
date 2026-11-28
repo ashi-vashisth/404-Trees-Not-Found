@@ -14,3 +14,7 @@
 
 **Verification** `npm run build` passed. Headless Chrome loaded the OpenFreeMap style and replayed all 34 events to 16/16 progress, displayed 15 pins, opened a species card with the photo placeholder, verified priority ordering, and restarted the replay.
 A separate Chrome check verified the 3D extrusion layer, shade source updates, and the route click-to-replay popup.
+
+## Person A · Step 5 · species rules
+
+Applied the §8 rules using the existing ten species. Unknown widths and driveways receive no planting recommendation. For high flood risk, the rules prefer a flood-tolerant species, with wires limiting the choice to jik. Diversity avoids triples where the eligible species allow it. The model explains the fixed decision. All 16 rule tests passed.

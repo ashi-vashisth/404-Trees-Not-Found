@@ -14,6 +14,7 @@ from dotenv import load_dotenv
 from openai import AsyncOpenAI, OpenAIError
 
 from .fetch import aerial_tile, distance_m, fetch_context, nearest_photo
+from .recommend import recommend, write_reason
 from .street import Coord, resolve_street
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -72,11 +73,22 @@ async def scan_photo(
     raise AssertionError("Unreachable")
 
 
+def repeated_neighbors(assigned: dict[int, str | None], index: int) -> set[str]:
+    repeated = set()
+    for left, right in ((-2, -1), (-1, 1), (1, 2)):
+        species = assigned.get(index + left)
+        if species is not None and species == assigned.get(index + right):
+            repeated.add(species)
+    return repeated
+
+
 async def scan_street(lng: float, lat: float, token: str, model: str, api_key: str) -> list[dict]:
     slots = asyncio.Semaphore(8)
     async with httpx.AsyncClient() as http, AsyncOpenAI(api_key=api_key, max_retries=0) as ai:
         street = await resolve_street(http, lng, lat)
         context = await fetch_context(http, street)
+
+        assigned = {}
 
         async def scan_point(index: int, point: Coord) -> dict | None:
             async with slots:
@@ -102,17 +114,19 @@ async def scan_street(lng: float, lat: float, token: str, model: str, api_key: s
                         for key, candidates in zip(DISTANCE_KEYS, (context.bus_stops, context.stations))
                     }
                     conditions = await scan_photo(ai, model, photo, aerial, distances)
-                    return {
+                    avoid = repeated_neighbors(assigned, index)
+                    decision = recommend(conditions, avoid)
+                    assigned[index] = decision["speciesId"]
+                    spot = {
                         "id": f"spot-{index:03d}",
                         "lng": point[0],
                         "lat": point[1],
-                        "size": "none",
+                        **decision,
                         "conditions": conditions,
-                        "speciesId": None,
-                        "reason": "Conditions scanned. Planting suitability has yet to be evaluated.",
-                        "priority": 0,
                         "streetPhoto": photo,
                     }
+                    spot["reason"] = await write_reason(ai, model, spot)
+                    return spot
                 except RuntimeError as exc:
                     print(f"Sample {index}: {exc}", file=sys.stderr)
                     return None
