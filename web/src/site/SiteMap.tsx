@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { LngLat, Map, Marker, NavigationControl, setWorkerUrl, type GeoJSONSource, type StyleSpecification } from "maplibre-gl";
+import { LngLat, Map, type ExpressionSpecification, Marker, NavigationControl, setWorkerUrl, type GeoJSONSource, type StyleSpecification } from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import SunCalc from "suncalc";
 import type { Position, Spot } from "../../../shared/types";
 import { sizeColors, sizeNames } from "../map/demo";
 import { DroneFleetLayer } from "./DroneFleet";
+import { addLabels, GLYPHS } from "./labels";
 import { footprints, formation, mappedSwath, pathLength, pointAlong } from "./flight";
 import type { treeLayers } from "./trees";
 
@@ -16,6 +17,7 @@ const empty = { type: "FeatureCollection" as const, features: [] };
 // Real Bangkok: Esri satellite imagery under OpenStreetMap building footprints (OpenFreeMap).
 const style: StyleSpecification = {
   version: 8,
+  glyphs: GLYPHS,
   sources: {
     imagery: { type: "raster", tileSize: 256, maxzoom: 19,
       tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
@@ -60,20 +62,33 @@ export function SiteMap({ route, flightPath, spots, layers, selected, date, scan
         paint: { "line-color": "#ffffff", "line-width": 1.5, "line-opacity": 0.55, "line-dasharray": [3, 3] } });
       m.addLayer({ id: "footprints", type: "line", source: "footprints", paint: { "line-color": "#ffffff", "line-width": 1, "line-opacity": 0.7 } });
       m.addLayer({ id: "shadows", type: "fill", source: "shadows", paint: { "fill-color": "#0b1418", "fill-opacity": 0.42 } });
+      // Buildings: facade tones vary per building (shophouse render, concrete, tile, glass towers),
+      // with a darker roof slab on top so roofs read against walls.
+      const h: ExpressionSpecification = ["coalesce", ["get", "render_height"], 9];
+      const base: ExpressionSpecification = ["coalesce", ["get", "render_min_height"], 0];
+      const pick: ExpressionSpecification = ["%", ["round", ["*", h, 7]], 6];
       m.addLayer({ id: "buildings", type: "fill-extrusion", source: "osm", "source-layer": "building", minzoom: 14,
         paint: {
-          // Concrete and render tones, darker for low shophouses, paler for towers.
-          "fill-extrusion-color": ["interpolate", ["linear"], ["coalesce", ["get", "render_height"], 9], 0, "#b9b2a6", 20, "#cdc7bc", 80, "#dcd9d2"],
-          "fill-extrusion-height": ["coalesce", ["get", "render_height"], 9],
-          "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+          "fill-extrusion-color": ["case", [">", h, 55],
+            ["match", ["%", ["round", h], 3], 0, "#9fadb5", 1, "#b9c2c4", "#c9cdca"],
+            ["match", pick, 0, "#e4ddcf", 1, "#d8cfbf", 2, "#cfc6b8", 3, "#e8e4da", 4, "#c9bba6", "#dad4c9"]],
+          "fill-extrusion-height": h,
+          "fill-extrusion-base": base,
           "fill-extrusion-opacity": 1,
           "fill-extrusion-vertical-gradient": true,
+        } });
+      m.addLayer({ id: "roofs", type: "fill-extrusion", source: "osm", "source-layer": "building", minzoom: 15,
+        paint: {
+          "fill-extrusion-color": ["case", [">", h, 55], "#7d8a90", ["match", pick, 0, "#8f8578", 1, "#a2988a", 2, "#7f7a72", "#9a9184"]],
+          "fill-extrusion-base": ["-", h, 0.4],
+          "fill-extrusion-height": ["+", h, 0.05],
         } });
       m.addLayer({ id: "trunks", type: "fill-extrusion", source: "trunks",
         paint: { "fill-extrusion-color": ["get", "color"], "fill-extrusion-height": ["get", "height"], "fill-extrusion-base": ["get", "base"] } });
       m.addLayer({ id: "crowns", type: "fill-extrusion", source: "crowns",
         paint: { "fill-extrusion-color": ["get", "color"], "fill-extrusion-height": ["get", "height"],
           "fill-extrusion-base": ["get", "base"], "fill-extrusion-vertical-gradient": true } });
+      addLabels(m);
       m.on("click", "crowns", (e) => { const id = e.features?.[0]?.properties?.spotId; if (id) select.current(String(id)); });
       m.on("mouseenter", "crowns", () => { m.getCanvas().style.cursor = "pointer"; });
       m.on("mouseleave", "crowns", () => { m.getCanvas().style.cursor = ""; });
@@ -116,7 +131,7 @@ export function SiteMap({ route, flightPath, spots, layers, selected, date, scan
     const sun = SunCalc.getPosition(date, c.lat, c.lng);
     const azimuth = ((sun.azimuth * 180) / Math.PI + 180 + 360) % 360;
     const altitude = Math.max(2, (sun.altitude * 180) / Math.PI);
-    map.setLight({ anchor: "map", position: [1.4, azimuth, 90 - altitude], intensity: sun.altitude > 0 ? 0.55 : 0.15,
+    map.setLight({ anchor: "map", position: [1.4, azimuth, 90 - altitude], intensity: sun.altitude > 0 ? 0.42 : 0.12,
       color: altitude < 15 ? "#ffd2a0" : "#fff7ea" });
   }, [map, ready, date]);
 

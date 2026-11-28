@@ -2,13 +2,14 @@ import {Map as LibreMap, Marker, LngLatBounds, setWorkerUrl} from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import {missions,locationAt,type Mission} from "./missions";
+import {addLabels,GLYPHS} from "../site/labels";
 setWorkerUrl(workerUrl);
 
 export interface FleetMap { focus(m:Mission|null):void; dispose():void; }
 export function esriMap(host:HTMLElement, select:(m:Mission)=>void, offline:()=>void):FleetMap {
   const tileUrl="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
   const map=new LibreMap({container:host,center:[100.58,13.70],zoom:9.8,style:{
-    version:8,sources:{imagery:{type:"raster",tiles:[tileUrl],tileSize:256,maxzoom:19,
+    version:8,glyphs:GLYPHS,sources:{imagery:{type:"raster",tiles:[tileUrl],tileSize:256,maxzoom:19,
       attribution:'Imagery © <a href="https://www.esri.com/">Esri</a>, Vantor, Earthstar Geographics and the GIS User Community'}},
     layers:[{id:"base",type:"background",paint:{"background-color":"#263b42"}},
       {id:"imagery",type:"raster",source:"imagery",paint:{"raster-saturation":-.32,"raster-brightness-max":.9}}]
@@ -16,7 +17,7 @@ export function esriMap(host:HTMLElement, select:(m:Mission)=>void, offline:()=>
   const bounds=new LngLatBounds();
   missions.forEach(m=>bounds.extend(m.from).extend(m.to));
   function overview(){map.fitBounds(bounds,{padding:{left:64,right:64,top:64,bottom:80},maxZoom:11,duration:600});}
-  map.on("load",()=>{map.addSource("routes",{type:"geojson",data:{type:"FeatureCollection",features:missions.map(m=>({
+  map.on("load",()=>{addLabels(map);map.addSource("routes",{type:"geojson",data:{type:"FeatureCollection",features:missions.map(m=>({
     type:"Feature",properties:{},geometry:{type:"LineString",coordinates:[m.from,m.to]}
   }))}});map.addLayer({id:"routes",type:"line",source:"routes",paint:{"line-color":"#aff0bc","line-width":3}});});
   map.on("error",e=>{if(e.error)offline();});
