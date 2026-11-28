@@ -1,0 +1,150 @@
+"""Scan one street and print a JSON array of provisional Spots."""
+
+import argparse
+import asyncio
+import base64
+import json
+import os
+import sys
+from math import isfinite
+from pathlib import Path
+
+import httpx
+from dotenv import load_dotenv
+from openai import AsyncOpenAI, OpenAIError
+
+from .fetch import aerial_tile, distance_m, fetch_context, nearest_photo
+from .street import Coord, resolve_street
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+DISTANCE_KEYS = ("nearBusStopM", "nearStationM")
+CONDITION_KEYS = {
+    "pavementWidthM", "overheadWires", "driveway", "floodRisk", *DISTANCE_KEYS,
+}
+
+
+def validate_conditions(raw: str) -> dict:
+    conditions = json.loads(raw)
+    if not isinstance(conditions, dict) or conditions.keys() != CONDITION_KEYS:
+        raise ValueError("Expected the six SpotConditions fields")
+    for key in ("pavementWidthM", *DISTANCE_KEYS):
+        value = conditions[key]
+        if value is not None and (type(value) not in (int, float) or not 0 <= value < float("inf")):
+            raise ValueError(f"Invalid {key}")
+    for key in ("overheadWires", "driveway"):
+        if type(conditions[key]) is not bool:
+            raise ValueError(f"Invalid {key}")
+    if conditions["floodRisk"] not in ("low", "medium", "high"):
+        raise ValueError("Invalid floodRisk")
+    return conditions
+
+
+async def scan_photo(
+    client: AsyncOpenAI, model: str, photo: str, aerial: str | None, distances: dict
+) -> dict:
+    prompt = (
+        "Return only one JSON object with exactly these fields: "
+        "pavementWidthM (estimated sidewalk width in metres or null if uncertain), "
+        "overheadWires (boolean), driveway (boolean), "
+        "floodRisk ('low', 'medium', or 'high', a rough visual estimate only). "
+        "Assess the roadside visible in the first image. The second image, if supplied, "
+        "is aerial context. Copy these OSM distance fields verbatim into the object: "
+        + json.dumps(distances)
+    )
+    content = [{"type": "text", "text": prompt}]
+    for url in filter(None, (photo, aerial)):
+        content.append({"type": "image_url", "image_url": {"url": url}})
+
+    for attempt in range(2):
+        try:
+            result = await client.chat.completions.create(
+                model=model,
+                messages=[{"role": "user", "content": content}],
+                response_format={"type": "json_object"},
+                timeout=25,
+            )
+            conditions = validate_conditions(result.choices[0].message.content or "")
+            conditions.update(distances)
+            return conditions
+        except (OpenAIError, ValueError, IndexError) as exc:
+            if attempt == 1:
+                raise RuntimeError("Vision scan failed after two attempts") from exc
+    raise AssertionError("Unreachable")
+
+
+async def scan_street(lng: float, lat: float, token: str, model: str, api_key: str) -> list[dict]:
+    slots = asyncio.Semaphore(8)
+    async with httpx.AsyncClient() as http, AsyncOpenAI(api_key=api_key, max_retries=0) as ai:
+        street = await resolve_street(http, lng, lat)
+        context = await fetch_context(http, street)
+
+        async def scan_point(index: int, point: Coord) -> dict | None:
+            async with slots:
+                try:
+                    photo = await nearest_photo(http, point, token)
+                    if photo is None:
+                        print(f"Sample {index}: no Mapillary photo within 20 m", file=sys.stderr)
+                        return None
+
+                    aerial = None
+                    try:
+                        response = await http.get(aerial_tile(point), timeout=6)
+                        response.raise_for_status()
+                        media_type = response.headers.get("content-type", "").split(";")[0]
+                        if media_type in ("image/jpeg", "image/png", "image/webp"):
+                            encoded = base64.b64encode(response.content).decode("ascii")
+                            aerial = f"data:{media_type};base64,{encoded}"
+                    except httpx.HTTPError:
+                        print(f"Sample {index}: aerial imagery unavailable", file=sys.stderr)
+
+                    distances = {
+                        key: min((distance_m(point, candidate) for candidate in candidates), default=None)
+                        for key, candidates in zip(DISTANCE_KEYS, (context.bus_stops, context.stations))
+                    }
+                    conditions = await scan_photo(ai, model, photo, aerial, distances)
+                    return {
+                        "id": f"spot-{index:03d}",
+                        "lng": point[0],
+                        "lat": point[1],
+                        "size": "none",
+                        "conditions": conditions,
+                        "speciesId": None,
+                        "reason": "Conditions scanned. Planting suitability has yet to be evaluated.",
+                        "priority": 0,
+                        "streetPhoto": photo,
+                    }
+                except RuntimeError as exc:
+                    print(f"Sample {index}: {exc}", file=sys.stderr)
+                    return None
+
+        results = await asyncio.gather(*(
+            scan_point(index, point) for index, point in enumerate(street.samples, start=1)
+        ))
+    return [spot for spot in results if spot is not None]
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lng", required=True, type=float)
+    parser.add_argument("--lat", required=True, type=float)
+    args = parser.parse_args()
+    if not (isfinite(args.lng) and isfinite(args.lat) and -180 <= args.lng <= 180 and -90 < args.lat < 90):
+        parser.error("Provide a longitude in [-180, 180] and a latitude in (-90, 90)")
+
+    load_dotenv(REPO_ROOT / ".env")
+    keys = ("MAPILLARY_TOKEN", "OPENAI_MODEL", "OPENAI_API_KEY")
+    settings = [os.getenv(key, "").strip() for key in keys]
+    missing = [key for key, value in zip(keys, settings) if not value]
+    if missing:
+        parser.error("Set these variables in .env: " + ", ".join(missing))
+    try:
+        spots = asyncio.run(scan_street(args.lng, args.lat, *settings))
+    except (RuntimeError, ValueError) as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    print(json.dumps(spots, ensure_ascii=False, allow_nan=False, indent=2))
+    return 0 if spots else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
