@@ -5,7 +5,7 @@ from math import asinh, hypot, isfinite, pi, radians, tan
 
 import httpx
 
-from .street import Coord, METRES_PER_DEGREE, Street, longitude_scale, overpass
+from .street import osm_map, Coord, METRES_PER_DEGREE, Street, longitude_scale, overpass
 
 MAPILLARY = "https://graph.mapillary.com/images"
 PHOTO_RADIUS_M = 20
@@ -87,18 +87,37 @@ def building_height(tags: dict) -> float | None:
     return None
 
 
+async def context_from_osm_api(client: httpx.AsyncClient, street: Street) -> list[dict]:
+    """Overpass fallback: bus stops, BTS/MRT stations and buildings from the main OSM API."""
+    pad = CONTEXT_RADIUS_M / 111_000
+    lngs = [lng for lng, _ in street.line]
+    lats = [lat for _, lat in street.line]
+    found = []
+    for e in await osm_map(client, min(lngs) - pad, min(lats) - pad, max(lngs) + pad, max(lats) + pad):
+        t = e.get("tags", {})
+        station = t.get("railway") == "station" and (
+            t.get("station") in ("subway", "light_rail", "monorail") or any(n in t.get("network", "").upper() for n in ("BTS", "MRT")))
+        if (e["type"] == "node" and (t.get("highway") == "bus_stop" or (t.get("public_transport") == "platform" and t.get("bus") == "yes")
+                or t.get("railway") == "subway_entrance")) or station or (e["type"] == "way" and "building" in t):
+            found.append(e)
+    return found
+
+
 async def fetch_context(client: httpx.AsyncClient, street: Street) -> StreetContext:
     path = ",".join(f"{lat},{lng}" for lng, lat in street.line)
     nearby = f"(around:{CONTEXT_RADIUS_M},{path})"
-    elements = await overpass(
-        client,
-        f'(node{nearby}["highway"="bus_stop"];'
-        f'node{nearby}["public_transport"="platform"]["bus"="yes"];'
-        f'node{nearby}["railway"="subway_entrance"];'
-        f'nwr{nearby}["railway"="station"]["station"~"^(subway|light_rail|monorail)$"];'
-        f'nwr{nearby}["railway"="station"]["network"~"BTS|MRT",i];'
-        f'way{nearby}["building"];);out geom;',
-    )
+    try:
+        elements = await overpass(
+            client,
+            f'(node{nearby}["highway"="bus_stop"];'
+            f'node{nearby}["public_transport"="platform"]["bus"="yes"];'
+            f'node{nearby}["railway"="subway_entrance"];'
+            f'nwr{nearby}["railway"="station"]["station"~"^(subway|light_rail|monorail)$"];'
+            f'nwr{nearby}["railway"="station"]["network"~"BTS|MRT",i];'
+            f'way{nearby}["building"];);out geom;',
+        )
+    except RuntimeError:
+        elements = await context_from_osm_api(client, street)
     stops, stations, buildings = [], [], []
     for element in elements:
         tags = element.get("tags", {})

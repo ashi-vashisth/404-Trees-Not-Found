@@ -3,7 +3,7 @@ import { Map, NavigationControl, setWorkerUrl, type GeoJSONSource, type StyleSpe
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { missions } from "../fleet/missions";
-import { BANGKOK_BOUNDS, bangkokCandidates, findCandidates, M2_PER_TREE, type Candidate } from "./candidates";
+import { BANGKOK_BOUNDS, bangkokCandidates, findCandidates, M2_PER_TREE, nameSites, type Candidate } from "./candidates";
 import { addLabels, GLYPHS, OSM_TILES } from "./labels";
 import { extractSite, saveCustomSurvey } from "./customSite";
 import "./site.css";
@@ -66,9 +66,18 @@ export function ThailandApp() {
       const [w, s2, e, n] = BANGKOK_BOUNDS;
       const overBangkok = b.getEast() > w && b.getWest() < e && b.getNorth() > s2 && b.getSouth() < n;
       // Below street zoom the live tiles lack small parks and buildings, so use the full-detail Bangkok sweep there.
-      const list = map.getZoom() < 14 && overBangkok
+      let list = map.getZoom() < 14 && overBangkok
         ? bangkokCandidates(b).sort((a, z) => z.score - a.score)
         : findCandidates(map, "osm", b);
+      if (overBangkok && map.getZoom() >= 14) {
+        // Keep a site's numbers the same at every zoom: reuse the Bangkok sweep's figures, keep the live outline.
+        const swept = bangkokCandidates(b);
+        list = list.map((c) => {
+          const m = swept.find((x) => Math.abs(x.lng - c.lng) < 0.0004 && Math.abs(x.lat - c.lat) < 0.0004);
+          return m ? { ...m, outline: c.outline, name: c.name } : c;
+        }).sort((a, z) => z.score - a.score);
+      }
+      nameSites(map, "osm", list);
       setFound(list);
       (map.getSource("cands") as GeoJSONSource | undefined)?.setData({ type: "FeatureCollection", features: list.map((c) => ({
         type: "Feature", properties: { id: c.id, score: c.score, trees: c.trees }, geometry: { type: "Point", coordinates: [c.lng, c.lat] } })) });
@@ -204,7 +213,9 @@ export function ThailandApp() {
           <dt>Trees that could fit</dt><dd>≈ {fmt(picked.trees)}</dd>
           <dt>Buildings within 300 m{picked.estimated ? " (estimated; zoom in to count)" : ""}</dt><dd>{picked.estimated ? "≈" : ""}{fmt(picked.buildingsNear)}</dd>
           <dt>Nearest station or bus stop</dt><dd>{picked.transitM === null ? "none mapped" : `${fmt(picked.transitM)} m`}</dd>
+          <dt>Heat exposure</dt><dd>next input</dd>
         </dl>
+        <p className="meta">Heat is not in the score yet: the next input is satellite land-surface temperature, so the hottest blocks rank first.</p>
         <button type="button" className="primary send" disabled={sending} onClick={() => surveyCandidate(picked)}>
           {sending ? "Sending drones…" : "Send drones to survey this site"}</button>
         <p className="meta">Five drones map the 160 × 100 m block around it, then Rom plans the trees.</p>

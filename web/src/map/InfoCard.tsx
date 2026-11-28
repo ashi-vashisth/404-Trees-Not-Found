@@ -9,7 +9,7 @@ function SpotPhoto({ path, label }: { path: string; label: string }) {
     <div className="photo-placeholder">{label} unavailable</div>;
 }
 
-const distance = (value: number | null) => value === null ? "Unknown" : `${value} m`;
+const distance = (value: number | null) => value === null ? "Unknown" : `${Math.round(value)} m`;
 
 export function InfoCard({ spot, species, shade, onClose }: {
   spot: Spot; species?: Species; shade?: ReactNode; onClose: () => void;

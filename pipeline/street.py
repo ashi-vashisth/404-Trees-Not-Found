@@ -10,6 +10,7 @@ from shapely.ops import substring
 Coord = tuple[float, float]
 METRES_PER_DEGREE = 111_195
 OVERPASS = "https://overpass-api.de/api/interpreter"
+OSM_API = "https://api.openstreetmap.org/api/0.6/map.json"
 MAX_LENGTH_M = 800
 SAMPLE_INTERVAL_M = 25
 
@@ -29,7 +30,7 @@ def longitude_scale(lat: float) -> float:
 async def overpass(client: httpx.AsyncClient, query: str) -> list[dict]:
     try:
         response = await client.post(
-            OVERPASS, data={"data": f"[out:json][timeout:15];{query}"}, timeout=20
+            OVERPASS, data={"data": f"[out:json][timeout:15];{query}"}, timeout=8
         )
         response.raise_for_status()
         payload = response.json()
@@ -40,13 +41,44 @@ async def overpass(client: httpx.AsyncClient, query: str) -> list[dict]:
         raise RuntimeError("Overpass request failed") from exc
 
 
+async def osm_map(client: httpx.AsyncClient, west: float, south: float, east: float, north: float) -> list[dict]:
+    """Fallback when Overpass is down: the main OSM API's map call for a small bbox,
+    returned in Overpass's shape (ways carry `geometry` as [{lat, lon}], nodes keep tags)."""
+    try:
+        response = await client.get(
+            OSM_API, params={"bbox": f"{west},{south},{east},{north}"},
+            headers={"User-Agent": "rom-hackathon-demo"}, timeout=25,
+        )
+        response.raise_for_status()
+        raw = response.json()["elements"]
+    except (httpx.HTTPError, ValueError, KeyError) as exc:
+        raise RuntimeError("OSM API request failed") from exc
+    nodes = {e["id"]: e for e in raw if e["type"] == "node"}
+    out = [e for e in raw if e["type"] == "node" and e.get("tags")]
+    for e in raw:
+        if e["type"] != "way":
+            continue
+        geometry = [{"lat": nodes[n]["lat"], "lon": nodes[n]["lon"]} for n in e.get("nodes", []) if n in nodes]
+        out.append({**e, "geometry": geometry})
+    return out
+
+
 async def resolve_street(
     client: httpx.AsyncClient, lng: float, lat: float, max_length_m: float = MAX_LENGTH_M
 ) -> Street:
     if not (-180 <= lng <= 180 and -90 < lat < 90 and 0 < max_length_m <= MAX_LENGTH_M):
         raise ValueError("Expected valid coordinates and a scan length of 1–800 m")
-    ways = await overpass(client, f'way(around:20,{lat},{lng})["highway"];out geom;')
     x_scale = longitude_scale(lat)
+    try:
+        ways = await overpass(client, f'way(around:20,{lat},{lng})["highway"];out geom;')
+    except RuntimeError:
+        d = 0.003
+        ways = [w for w in await osm_map(client, lng - d, lat - d, lng + d, lat + d)
+                if w["type"] == "way" and "highway" in w.get("tags", {})]
+        click = Point(0, 0)
+        ways = [w for w in ways if len(w["geometry"]) > 1 and LineString([
+            ((n["lon"] - lng) * x_scale, (n["lat"] - lat) * METRES_PER_DEGREE) for n in w["geometry"]
+        ]).distance(click) <= 20]
 
     def unproject(x: float, y: float) -> Coord:
         return lng + x / x_scale, lat + y / METRES_PER_DEGREE

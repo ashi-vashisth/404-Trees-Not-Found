@@ -1,0 +1,415 @@
+{
+  "streetId": "506906070",
+  "streetName": "Unnamed street",
+  "generatedAt": "2026-11-28T16:03:07.167857+00:00",
+  "spots": [
+    {
+      "id": "spot-001",
+      "lng": 100.5935575,
+      "lat": 13.7137101,
+      "size": "none",
+      "speciesId": null,
+      "priority": 0,
+      "conditions": {
+        "pavementWidthM": 1.2,
+        "overheadWires": true,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 170.19377697493053,
+        "nearStationM": 235.99704713644962
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQPI3PkS6mOsnqybycILAS1q5TJCvYjm1L-Danm5sw1ut6GwrCx1RmLlI0EePULB8hyiPIbTfo2a3rTtGsi1IHs6kKTDY4cq8Mz2bdtMLjG8syR6nZq5zprw3vXfeJaxR3DfbJeZmo5L2NaRYp7czfl0qJm62cDlZ_0w0ycpn_rzcQ?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=4DzmA_QR-lSRJrYn54UDqA&_nc_oc=AdokmBPooOywliAKOB0v98n90rSXps9qoGuvXGBkYG_FWJKGAfNUfmaxbX0TH-Q9WnwJXASugW0UDi-adDt3lmg_&ccb=10-5&oh=00_AQUFf04PBxhjPuMkx5ywqmkzZjUkPa70M63N5NhP-vTYcQ&oe=6B325A47&_nc_sid=201bca",
+      "reason": "The pavement width of 1.2 meters is insufficient for planting in the ground without obstructing pedestrians, so a planter or climbing plant is recommended to keep the path clear while accommodating the presence of overhead wires and avoiding any driveway blockage."
+    },
+    {
+      "id": "spot-002",
+      "lng": 100.59336839159101,
+      "lat": 13.713839600032308,
+      "size": "none",
+      "speciesId": null,
+      "priority": 0,
+      "conditions": {
+        "pavementWidthM": 1.0,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 150.33641177721276,
+        "nearStationM": 211.007090154487
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQM0xcMgL4Q3pFuIjBMS07aIxs51XC_g0lw2ev5ziMYc1JjVApZKrposZoRb89OlLfKx5exN1vlNVyHEbUDtbzcAI4EfaK0qIkQnT3lvCjZqMT79SZkB9ErPZmhf4dapbDEX6v36N5eE_mTaN_gxeGEY_9RrX5tIPfT34d0wj_Na31Y?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=4dBAwfyWqH5MSVc35yvm2g&_nc_oc=AdqzTGy1djcn0J5dkcN6qOlzLJd7a8sgDyM46Bjbvq40satbhLdxT-nNHHh1xb8cks5togzYJYRXdnV9ceA94OLc&ccb=10-5&oh=00_AQXBGaMqLtkIFNUu3jqboxcrQMbYpknpATP1Z1VBxukQsw&oe=6B3271D5&_nc_sid=201bca",
+      "reason": "Since the pavement is only 1 meter wide, planting a tree there could obstruct the pedestrian path. Instead, using a planter or a climbing plant would beautify the area without blocking the walkway."
+    },
+    {
+      "id": "spot-003",
+      "lng": 100.59317698326467,
+      "lat": 13.713965895612873,
+      "size": "none",
+      "speciesId": null,
+      "priority": 0,
+      "conditions": {
+        "pavementWidthM": 1.0,
+        "overheadWires": true,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 132.55330025607475,
+        "nearStationM": 186.02957748962302
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQMkhhZBCnAXC7O_QurtBiP5CFml-jnxSbs9lMwHVHgwoOt9y0yQROtniSgjODYSncI7mYDP4pABjC4bmbkWMh1PqNtCZSZFpTQ9E1ZQBbGkdUYcY5oE-nTpgl-HxBFUOoY7hBOi0ft3bFFd2z7uHMJje-e8i0v_SZFbn-5sPVjrhTk?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=OfMsC7zTMTPobyh0FmlEhw&_nc_oc=AdoccFR5PVo7pE2m1RcVd7mOR22OdiS0eAAqWn1u3-sNIQ-d8LY0DPEs6XtCebLbK8qN-mZBPLUuDyiK7AV6bujH&ccb=10-5&oh=00_AQV3ofYz_YLxDkIRqJm0BwQ43Yc8haU6R8syBF9qyBVmiw&oe=6B3273D7&_nc_sid=201bca",
+      "reason": "Since the pavement width is only 1.0 meter, planting a tree there could obstruct the pedestrian path, so it is better to use a planter or a climbing plant that stays clear of walkways. This ensures safety and accessibility while accommodating planting despite the medium flood risk and nearby overhead wires."
+    },
+    {
+      "id": "spot-004",
+      "lng": 100.5929883785902,
+      "lat": 13.714096170266423,
+      "size": "medium",
+      "speciesId": "wa",
+      "priority": 55,
+      "conditions": {
+        "pavementWidthM": 2.5,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 116.97683534461231,
+        "nearStationM": 161.03565596453802
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQO267r6kN8FYmt8fg516PpuguAtWaDj22woNc1KbbFeBHSNMhUdvvXZaKGrQAK35FfGpQepknxylDSGwqtG7BFrsIzhmEDohxM7aQMkJTeWxaSlItW5d857GCLtTuEde6LnJewvzmbO7Z9dnfuG_t0zG1pllTkn7UM3F_3s5va1Vg?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=mRNnjd4DrM6AKpWIwqgfxg&_nc_oc=AdryP6QIi4J2I4YMvLB9GuDOo950agafwS9rmBZl4xcKBgcImessUueHIEQ_QPjocuU5vBUCuF6P-2cIjzvzwqOS&ccb=10-5&oh=00_AQWePk6844ttMpMvP_b71Bcx4wji6hS9AsEO0uEe8H_DeA&oe=6B326410&_nc_sid=201bca",
+      "reason": "The Syzygium cumini is suitable because the pavement width of 2.5 meters allows enough space for its canopy without obstructing pedestrians, and it is flood tolerant which suits the medium flood risk condition."
+    },
+    {
+      "id": "spot-005",
+      "lng": 100.59280176659558,
+      "lat": 13.71422913064983,
+      "size": "medium",
+      "speciesId": "wa",
+      "priority": 55,
+      "conditions": {
+        "pavementWidthM": 2,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 104.76403354071999,
+        "nearStationM": 136.0371509246784
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQMt2K02D6Wke426sI89_E5Lzh8iyQyyQKieZvMuli9H54f2TYMzJABTU9CG-A4eRIr0MF_EaYZN5wHpPfJVQKopJn9vYmdezd_GQh6wlZocFdVU611Ly7Rnv7is8Ry7owJlDNLGiNM6sCmQZaUTSzU5yBPrlA_r9cgXHW76QKbYxO0?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=QKic5oEvPJh1VFXMotSG4w&_nc_oc=AdqN5pcEFvVQUxq4WKygYv89TAJF-bon9qJ5YxvkZCLS5uk-RcwfjVqLu3XMS-eBQKGWqhfQ8GcIs0scd5OvuZn7&ccb=10-5&oh=00_AQWfkEEIT7eSCjyrqkb8fa93bTSEgGvf6KWQHncoffe8Dg&oe=6B327AA4&_nc_sid=201bca",
+      "reason": "The pavement width of 2 meters is sufficient to plant the medium-sized Syzygium cumini without obstructing the pedestrian path, and since there are no overhead wires or driveways, planting this flood-tolerant tree is appropriate given the medium flood risk."
+    },
+    {
+      "id": "spot-006",
+      "lng": 100.59261722877945,
+      "lat": 13.714364808181115,
+      "size": "small",
+      "speciesId": "jik",
+      "priority": 40,
+      "conditions": {
+        "pavementWidthM": 1.5,
+        "overheadWires": true,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 97.18657753894462,
+        "nearStationM": 111.0379952869628
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQPSQJve8uz8tmxFAthzwAZPl7b2FP7suA37z_FVmNjXtZON-uHWkrkVDRhvQcHaDVAP5F3Ifogyi78X3UTQvBwVjN92wLrcno3XyhX7iv1PVuhjlusZIGKCLvhmD0twzRA5U8JMb1eFESyIgqdXbD8ppb4SPeAJufVbUaC0AuXtUQ?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=7jkn-o_tJb8q4XE9syGRHQ&_nc_oc=AdpKV5P-2xrNHJbJgLzHk6juIf_L5vi_S9z1yDHIfPgbpJWFtn53mCsVKMYcslu88dnqdv20AK6DoYLGpQgsKpRK&ccb=10-5&oh=00_AQWLAQTi1ITMlfoMF7Bh_rFc2q2X6y3uRQY8Y1ZsnFv29w&oe=6B3275F4&_nc_sid=201bca",
+      "reason": "The chosen species, Barringtonia acutangula, is suitable because it is native, flood-tolerant, and can be planted under overhead wires, matching the site conditions and allowing safe growth without obstructing pedestrian paths."
+    },
+    {
+      "id": "spot-007",
+      "lng": 100.5924326909633,
+      "lat": 13.714500485712401,
+      "size": "medium",
+      "speciesId": "wa",
+      "priority": 58,
+      "conditions": {
+        "pavementWidthM": 1.5,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 95.73374806789859,
+        "nearStationM": 86.03932025852285
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQO8AwsEiQedRXAptattM9XXUtkbqDHe41omxpVD7Pra2Vf1wG49TbiXoc_GXQvM-mI2oLM15I84WzsUL4IcH8w34cE5boBdcPtdMR3yzOKER0Rgp6iBdRZvvkaCA55axgFBVz3j6NJTQ37bGDx9PSey-c1GKOvEI3lU8nqSKzhZ0RY?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=gKC7E_zlC4fLscR9CGN9Rw&_nc_oc=AdrN3sS6kfQTCNr8l30JP_cq3ugPX_pIEgin_u_mEnEmbcaQLjbihm9Sr3W_vUJsJwZqnlxWqOnwjkVSpuNzBOps&ccb=10-5&oh=00_AQULQ3wnNOv3a25rE7kaSN8qB6ztxbWt4GzHWK7-CctHgQ&oe=6B326A81&_nc_sid=201bca",
+      "reason": "The medium-sized Syzygium cumini is suitable here because the 1.5-meter pavement width is sufficient for its planting, and it is flood tolerant, which fits the medium flood risk at the location. Since there are no overhead wires or driveways nearby, and the tree's canopy can be accommodated safely, planting it will enhance the area without obstructing pedestrian paths."
+    },
+    {
+      "id": "spot-008",
+      "lng": 100.59224822662065,
+      "lat": 13.714636239095702,
+      "size": "small",
+      "speciesId": "jik",
+      "priority": 47,
+      "conditions": {
+        "pavementWidthM": 2,
+        "overheadWires": true,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 100.65973570741401,
+        "nearStationM": 61.04313166892959
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQN-iVsmQ9W_LRMLvQuNQrl0qIiRx-VbWOKOXSOha4kuUt5Lji6Qnoo_Lvk5fHQEcc55Y_2Ay9j9csytn9tn9Xj3hv5x7A8xHPK-M0GEWQLZfp2uxHn5nn4wPevYhD3QP0GGbIvn1Wz_r0r3F-CjS4EiZRCmJRr8Sk_50Gp045UZnjY?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=_NyviT18MuHVJn2vul6Ktw&_nc_oc=AdqTr5_qqjRmrCfy1eRWkzEjoYHTW7Oq8t7pHI16aadHHz2XGgZklkQxdn4wgAuYlCU9soSbaS2Sk0-oULzfXprG&ccb=10-5&oh=00_AQXfA_QwSl7VAAp6DyXw51vHU2ikMQSBgu8ZXyK-u6GDbA&oe=6B32854B&_nc_sid=201bca",
+      "reason": "Barringtonia acutangula is suitable here because it is flood-tolerant and can safely grow under overhead wires, making it ideal for the medium flood risk and overhead wire conditions. The 2-meter pavement width is sufficient for this small tree, allowing pedestrian paths to remain clear without blocking access."
+    },
+    {
+      "id": "spot-009",
+      "lng": 100.59206166101448,
+      "lat": 13.714769235709236,
+      "size": "none",
+      "speciesId": null,
+      "priority": 0,
+      "conditions": {
+        "pavementWidthM": 1.0,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 111.45488585572797,
+        "nearStationM": 36.04573871734896
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQNULttbmK5UpKWQdSwJE_zzMT_NTO859oUZQqYOi2QPAnCpDzY5yQ56-G3BMTBwvrxA3_DJSuZYBQzZTMAE1NI6-RPlBh99SR5eNLQyDV9MX_BP8DiN-f05eBtOQ0X7QkJ2xdPIlNZPVYSL4IPJ47hRgO3jbU_oYQOcz2RNISnPelU?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=z_um1IE8hgdGNX87-aUmrQ&_nc_oc=AdpOsqH-MbVujWenB9WHvfD_yAkfGEDHW_bIKtfUWSYl1X8O3kwqjVI-69vopRWIh1xuslsdIQIS7UeF8jwjeeto&ccb=10-5&oh=00_AQVwMWpK1Te5ppZEPbgyDhvMl9LcpSyJ-jTauIcNR1yf9g&oe=6B326C95&_nc_sid=201bca",
+      "reason": "Since the pavement width is only 1.0 meter, planting a tree would narrow the pedestrian path too much, so it is better to use a planter or climbing plant to keep the walkway clear and safe."
+    },
+    {
+      "id": "spot-010",
+      "lng": 100.59187405926333,
+      "lat": 13.714900887768007,
+      "size": "medium",
+      "speciesId": "wa",
+      "priority": 70,
+      "conditions": {
+        "pavementWidthM": 2,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 126.48143205304724,
+        "nearStationM": 11.046728354687623
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQM0ayNgYk0qFz2587elr8mQiJgrDvF8s4O0QcUI_FO4boQJ-tQobSmma05XjJJ6W8kYX-UHgmiNWN0ueSUJFzQLIwKYJcedcpgYYMiIKUSF3i_9jZxPZQIMrV8Dd1NYE1_ZRQ-qcqH7WzDOHalnwSVrek0iFPQjDlIzdfbN1B0wDA?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=nJcuTGTzcSCqPSWeAEQNKQ&_nc_oc=AdpgIoBe9sW8fMMLj4s3DTzWnTm5aZul4QCq4Rtn-8MGBiBnchQ9qVDqbflMZbFKcx2S2136NliffgYk8ee3Bzmx&ccb=10-5&oh=00_AQWK86r7EsMVVsSSFzNiBUIUO-GtCHgAmJ603QRXhEWo7Q&oe=6B3250F1&_nc_sid=201bca",
+      "reason": "The medium pavement width of 2 meters is sufficient to accommodate the medium-sized Syzygium cumini tree without obstructing pedestrians, and since there are no overhead wires or driveways nearby, planting this flood-tolerant native species near the station is appropriate."
+    },
+    {
+      "id": "spot-011",
+      "lng": 100.59168653673227,
+      "lat": 13.715032646279019,
+      "size": "large",
+      "speciesId": "yangna",
+      "priority": 80,
+      "conditions": {
+        "pavementWidthM": 3,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 144.29184426187427,
+        "nearStationM": 13.955381924880786
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQMrN-SOp9lqNLjeskd8qJc3f1qHYupS83H38yL7U2Y5Sj0O-wBB3g2jLrjv0rfuBDPCfo8jTCmccnMzGhQeT3lHYrrFlJFocXKt_gMfsM1t0xnUYqlzmbBnSFdqzjRdjbvlXlW2IFkSUXg0G2JtnAxze4wxPkQeYFhbTsdHfNTHfQ?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=mexeoKxmU_aq05E6L6EGHw&_nc_oc=AdrwSCvD0ssJhogXCH1aEvvJpSJRdTOWVsLFZmt33O47j30gOalxkcciQJJGFtoNj0iiJijyxVoIhh2JhdYrrlHE&ccb=10-5&oh=00_AQXPjJmerzRSagUPqP07YyBTXln-PiUvU386g8fOz6C3TA&oe=6B3251D0&_nc_sid=201bca",
+      "reason": "The large native Dipterocarpus alatus is recommended because it suits the 3-meter pavement width without overhead wires or a driveway, but since it is not flood tolerant and the area has medium flood risk, care should be taken during planting and maintenance."
+    },
+    {
+      "id": "spot-012",
+      "lng": 100.5914990441449,
+      "lat": 13.71516444502695,
+      "size": "none",
+      "speciesId": null,
+      "priority": 0,
+      "conditions": {
+        "pavementWidthM": 1.0,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 163.98676771021775,
+        "nearStationM": 28.366318921625158
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQMLKtBJapUjh-HmzOs2dBI8rDwmM9aSoyvupsqDnsVRwZwGe3CYM_ofnoqSJB0AHMWAM50FQuDkgHLghWRK0CEegxFyvGT0zQ0HAM7-XQ34ip8CMg0L49WVC4OgY35KWqW0531ec_exjI21jJTFMSx3gVeHl_-3t49v1Bt23_tErX4?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=g0AY5PGPpcFbYV2tqV7sEg&_nc_oc=Adpn48gx8q0iOXK8wUUNE0155Eh0Ld7TCRUHDhH50bL3vXBA4QTBAgycs01A7T9XHNaEQYXHhcAgEwFlVxDownr-&ccb=10-5&oh=00_AQWbbg7OntAPhqlLgARPy08__femqxYPEAj2Z-5_tj4WpQ&oe=6B3266B5&_nc_sid=201bca",
+      "reason": "Since the pavement width is only 1.0 meter, adding a tree might obstruct the pedestrian path, so it is better to use a planter or climbing plant to keep the walkway clear and accessible."
+    },
+    {
+      "id": "spot-013",
+      "lng": 100.59131155155751,
+      "lat": 13.71529624377488,
+      "size": "none",
+      "speciesId": null,
+      "priority": 0,
+      "conditions": {
+        "pavementWidthM": null,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "low",
+        "nearBusStopM": 184.96801537588135,
+        "nearStationM": 16.27813360322503
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQMYsQdjgZyWqDTvjCZWU0nv5nor8Px30eC2tgvYzCzPZ8gtLvfk9e-Km1n03Mu__JrKO5V2iodJxD23-ue9my0pgQdHhBEzR2D0GKiX8RrAf8JbCpXKquy3YYeBDCGqBehd26uyCqmvgZfGBuuyz7BJrq6HW6Z8RdMr5imGJEQRTQ?stp=s1024x576_tt6&edm=AOnQwmMEAAAA&_nc_gid=Db6n7V97-OUtEs2GCMjxwQ&_nc_oc=AdobxQQXMJHmYbUhApAkreQomQI3dor-BZnZGlR2wVRRSp3krZH0pUfIUlUxHpBWIbye0W4jzcP2Oa2rwDYTslzz&ccb=10-5&oh=00_AQUuSUEaihEVXzwVsI8r3139pnd3fZ-ZcyexjbSV72fszQ&oe=6B325340&_nc_sid=201bca",
+      "reason": "Since the pavement width is unknown and no species is chosen, it is recommended to use a planter or a climbing plant to enhance greenery without obstructing the pedestrian path, especially because there are no overhead wires or driveways nearby and flood risk is low."
+    },
+    {
+      "id": "spot-014",
+      "lng": 100.59112402430677,
+      "lat": 13.715427995776922,
+      "size": "medium",
+      "speciesId": "wa",
+      "priority": 67,
+      "conditions": {
+        "pavementWidthM": 2,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 206.8474379720763,
+        "nearStationM": 27.99756143367843
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQPZM5rLDpx6ga-HQaqIat8scFczSTfOFeKaySjYspZxpKq3SnLmpc-L4o8r1OAl7siDyXTxUAhC4tNAOFsg35Zo-M5a4G_9Mw6Gv90wWIpF3KkJxuQdUpBYtQ7LW7ZwAav2JY1l6L7yhJH6LlReDVpuo6w3_wMBowAjplqlZ20F-X0?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=0knkveoWWUpHh3ErqckghA&_nc_oc=Adpx63y7QpGxlw86mC-DPD66M_eLODOXdyO1Yi92A8ijfwUGMtx21iYiDUo9o725u7r8SCPUVCcEL_BgKQpuFJhp&ccb=10-5&oh=00_AQVMzjqUl9TYrJWkGd_eNHMgtko_B63ls-Wp7mmbyLHkOw&oe=6B325FB0&_nc_sid=201bca",
+      "reason": "Given the 2-meter pavement width, planting the medium-sized Syzygium cumini is appropriate because it is flood tolerant and does not interfere with overhead wires, ensuring safe growth without obstructing the pedestrian path."
+    },
+    {
+      "id": "spot-015",
+      "lng": 100.59093596366529,
+      "lat": 13.715559028465545,
+      "size": "none",
+      "speciesId": null,
+      "priority": 0,
+      "conditions": {
+        "pavementWidthM": 1.2,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 229.40601353180875,
+        "nearStationM": 10.255180783533255
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQMY2oEy8fHdYKw5NK1cFP1JB5jKuxVTQYKXACpjLzhiCyIOXSkgCzEm-xif3wt93q6xTcTIU_nd-KLhQDttKrHt5i1uzxVSZkEvgoZOm0F3fzvD2CreS-DV6T_EjHAFMcMUU81WARyGKodZVTPsEROQ3ZhuphrVD8juQV80T7TSWw?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=PRc_QHGOnEnGIKd3zvyP0Q&_nc_oc=AdpwPbqkx36sBcsx3eKxzbrC4pDhUkcDWf0wjYVC0UZJpQrG3cqV6ja130Yez7EzHYmo-onqq6uIeMSJMUF7d4IR&ccb=10-5&oh=00_AQXXeHobX8gcWy52du4X9XystgPrFhPUeS45AmksRVhA0w&oe=6B326E16&_nc_sid=201bca",
+      "reason": "The pavement width of 1.2 meters is insufficient for planting a tree without obstructing the pedestrian path, so using a planter or climbing plant is recommended to keep the walkway clear while adding greenery."
+    },
+    {
+      "id": "spot-016",
+      "lng": 100.5907479030238,
+      "lat": 13.715690061154168,
+      "size": "none",
+      "speciesId": null,
+      "priority": 0,
+      "conditions": {
+        "pavementWidthM": 1.0,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 236.6365914872392,
+        "nearStationM": 14.84178128215855
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQMF4EHyigjDT_GF00TlA3yFNjBV79931WJkcMw1Tgn_l6B3zb_4GX-RXMJzZFhowtxCQTBS6n64Y2HejAoDrTv84ErJPDy4K32gJxnxc9tLI_b__2aPaWZcdz6Y08h5G88xJsRY9yFgHoEuH3Gf7ThTQMEibF0K4bIpG8c9hvpb3s4?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=J5AX42SRcZgk8VxbNh4YxQ&_nc_oc=Adorqt6YQUersQAOpkKWbjXspfVqHDYO5bJU3c5zaVEhOoLmMvpUCIa0Oji5Rd-c1okJdSWauzrv6kfgMd6nueiW&ccb=10-5&oh=00_AQUnEl8bpQKzuahNk0XN98K04x7pTHM0OQsLEgri2-7ASA&oe=6B3267AC&_nc_sid=201bca",
+      "reason": "Since the pavement width is only 1.0 meter, planting a tree would likely obstruct the pedestrian path; therefore, using a planter or a climbing plant is recommended to keep the walkway clear while still adding greenery."
+    },
+    {
+      "id": "spot-017",
+      "lng": 100.59056328072299,
+      "lat": 13.715825597727466,
+      "size": "medium",
+      "speciesId": "wa",
+      "priority": 65,
+      "conditions": {
+        "pavementWidthM": 2,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 211.64056077022133,
+        "nearStationM": 39.79472400913986
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQOxVHKGT2IHg8NmqV9pbgoQUNuR4HteHhqguFX-EbdGSCCkLpZpgkaexG37Ixdwy6gRI_8bs1te8iHMCaze7CzKNwn0Op5Kxwnpd8F5NhRhL6dbz6OXKkkrKWu9UXWOk7XLUfuLuUjKmVPby3w8D_7wYBcX7JrMG4QhViaoSfRXGt0?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=SQsgxi6tJ7JHl90KBlXpcQ&_nc_oc=Adoc1M8k-YDaWf3oyFHwbk9xNDdq95WAzWG_nzJbbrG7iUwpLQgWnna8yKabmRe62bb__XxY-9WSn6y02MykiCzV&ccb=10-5&oh=00_AQW5x5H_aAqxKGo_2e4HJ9B_CMIUViOzSH2KfDwXPywrTQ&oe=6B326B03&_nc_sid=201bca",
+      "reason": "The selected species, Syzygium cumini, is flood tolerant and suitable for the medium pavement width of 2 meters without a driveway, making it a good choice near the station. Since there are no overhead wires or driveway conflicts, the recommendation to plant this tree is appropriate and maintains pedestrian path clearance."
+    }
+  ],
+  "species": [
+    {
+      "id": "yangna",
+      "thaiName": "ยางนา",
+      "latin": "Dipterocarpus alatus",
+      "native": true,
+      "matureHeightM": 35,
+      "canopyRadiusM": 8,
+      "floodTolerant": false,
+      "underWiresOk": false
+    },
+    {
+      "id": "pradu",
+      "thaiName": "ประดู่",
+      "latin": "Pterocarpus indicus",
+      "native": true,
+      "matureHeightM": 20,
+      "canopyRadiusM": 8,
+      "floodTolerant": false,
+      "underWiresOk": false
+    },
+    {
+      "id": "yomhin",
+      "thaiName": "ยมหิน",
+      "latin": "Chukrasia tabularis",
+      "native": true,
+      "matureHeightM": 25,
+      "canopyRadiusM": 7,
+      "floodTolerant": false,
+      "underWiresOk": false
+    },
+    {
+      "id": "tamarind",
+      "thaiName": "มะขาม",
+      "latin": "Tamarindus indica",
+      "native": false,
+      "matureHeightM": 18,
+      "canopyRadiusM": 7,
+      "floodTolerant": false,
+      "underWiresOk": false
+    },
+    {
+      "id": "inthanin",
+      "thaiName": "อินทนิล",
+      "latin": "Lagerstroemia speciosa",
+      "native": true,
+      "matureHeightM": 15,
+      "canopyRadiusM": 5,
+      "floodTolerant": true,
+      "underWiresOk": false
+    },
+    {
+      "id": "pikul",
+      "thaiName": "พิกุล",
+      "latin": "Mimusops elengi",
+      "native": true,
+      "matureHeightM": 12,
+      "canopyRadiusM": 5,
+      "floodTolerant": false,
+      "underWiresOk": false
+    },
+    {
+      "id": "wa",
+      "thaiName": "หว้า",
+      "latin": "Syzygium cumini",
+      "native": true,
+      "matureHeightM": 15,
+      "canopyRadiusM": 6,
+      "floodTolerant": true,
+      "underWiresOk": false
+    },
+    {
+      "id": "ratchaphruek",
+      "thaiName": "ราชพฤกษ์",
+      "latin": "Cassia fistula",
+      "native": true,
+      "matureHeightM": 12,
+      "canopyRadiusM": 4,
+      "floodTolerant": false,
+      "underWiresOk": false
+    },
+    {
+      "id": "jik",
+      "thaiName": "จิก",
+      "latin": "Barringtonia acutangula",
+      "native": true,
+      "matureHeightM": 8,
+      "canopyRadiusM": 4,
+      "floodTolerant": true,
+      "underWiresOk": true
+    },
+    {
+      "id": "sok",
+      "thaiName": "โสก",
+      "latin": "Saraca indica",
+      "native": true,
+      "matureHeightM": 7,
+      "canopyRadiusM": 3,
+      "floodTolerant": false,
+      "underWiresOk": true
+    }
+  ]
+}

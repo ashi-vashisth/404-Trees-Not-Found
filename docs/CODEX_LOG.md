@@ -141,3 +141,16 @@ Widened the desktop report by up to 36 px and increased the size of the planting
 ## Person B · Highlight live planting findings
 
 Grouped planned trees, potential planting area and scan progress in a dark green results panel. The larger live totals use pale green numerals with aligned digits. Checked desktop and phone layouts in Chrome and verified the production build.
+
+## 28 Nov 2026 · Features built with Claude Code (not Codex)
+
+For an honest count: these commits were written with Claude Code, not Codex, and use the `feat:` prefix. 24 of 31 commits before them were Codex (`codex:`).
+
+| Commit | What | Why it was done outside Codex |
+| --- | --- | --- |
+| `e45aefc` | Real-map street view: satellite + OSM buildings, 4-drone formation, canopy-based tree capacity with tests | The Codex-built toy scene counted trees at 4–6 m spacing; capacity had to follow the species rules |
+| `a148d2a` | Planting report and real-sun shadows on the Codex-built site survey | Joined B's survey with the shade simulation |
+| `3051939` | Google-Maps-style labels, building facades | Feedback: judges could not tell where they were |
+| `65cc732` | Thailand impact map (1,568 Bangkok sites), sponsor dashboard (sample data), drone survey of any site | Judge feedback: scale, "why Thailand", numbers for companies |
+
+What went wrong and how we caught it: the custom-site survey restarted every frame because a new mission object was created on each render; found by checking the survey clock in the browser and fixed by creating the mission once.

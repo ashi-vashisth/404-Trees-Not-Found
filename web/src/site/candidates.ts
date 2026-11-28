@@ -114,3 +114,24 @@ export function bangkokCandidates(bounds: LngLatBounds): Candidate[] {
       outline: { type: "Polygon", coordinates: [] },
     }));
 }
+
+/** Give unnamed sites a readable name from the nearest neighbourhood or district label in the tiles. */
+export function nameSites(map: Map, source: string, list: Candidate[]) {
+  const places = map.querySourceFeatures(source, { sourceLayer: "place" })
+    .filter((p) => p.geometry.type === "Point" && ["suburb", "quarter", "neighbourhood", "town", "village"].includes(String(p.properties.class)))
+    .map((p) => ({ at: (p.geometry as GeoJSON.Point).coordinates,
+      name: String(p.properties["name:en"] ?? p.properties.name_en ?? p.properties["name:latin"] ?? p.properties.name ?? "") }))
+    .filter((p) => p.name);
+  const label: Record<string, string> = { grass: "Grass verge", park: "Park", recreation_ground: "Recreation ground", pitch: "Sports field", meadow: "Meadow", village_green: "Green" };
+  for (const c of list) {
+    if (c.name) continue;
+    let best: { name: string; d: number } | null = null;
+    for (const p of places) {
+      const d = (p.at[0] - c.lng) ** 2 + (p.at[1] - c.lat) ** 2;
+      if (!best || d < best.d) best = { name: p.name, d };
+    }
+    // Only borrow a place name within ~2 km; zoomed out, the tiles carry few labels.
+    c.name = `${label[c.kind] ?? "Open ground"}${best && best.d < 0.018 ** 2 ? ` in ${best.name}` : ""}`;
+  }
+  return list;
+}

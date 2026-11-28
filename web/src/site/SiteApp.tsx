@@ -23,9 +23,9 @@ function eventsFor(file: SpotsFile): ScanEvent[] {
 }
 
 const streets: Street[] = [
+  // Real streets scanned by the AI pipeline (data/cache), replayed offline. First, so the demo opens on real data.
+  ...cachedStreets.map((file) => ({ id: file.streetId, name: `${file.streetName} (AI scan)`, events: eventsFor(file) })),
   ...missions.map(m => ({ id: m.id, name: m.title, point: m.from, events: [] })),
-
-  ...cachedStreets.map((file) => ({ id: file.streetId, name: file.streetName, events: eventsFor(file) })),
   // A's mock spots, placed on the real Sukhumvit footpath (OSM geometry) so the 3D scene lines up.
   { id: "sample", name: "Sukhumvit Road near BTS On Nut", events: sample.events as ScanEvent[], flightPath: sample.flightPath as Position[] },
 ];

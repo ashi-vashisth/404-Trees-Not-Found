@@ -1,0 +1,307 @@
+{
+  "streetId": "824116538",
+  "streetName": "Soi Sukhumvit 50",
+  "generatedAt": "2026-11-28T16:02:16.505557+00:00",
+  "spots": [
+    {
+      "id": "spot-001",
+      "lng": 100.5983379,
+      "lat": 13.7056535,
+      "size": "none",
+      "speciesId": null,
+      "priority": 0,
+      "conditions": {
+        "pavementWidthM": 2,
+        "overheadWires": true,
+        "driveway": true,
+        "floodRisk": "medium",
+        "nearBusStopM": 268.81965913000363,
+        "nearStationM": 254.2861886338216
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQOHW3Q2ubT40U3OYOqum62PvaQ0t-S1izuQQuLxOcLTyLz9O8OUggf-9DLMleXqCy_LkwoI-j-FHWhkchnO8yqkb0S4-RsKY3tMYXIRMu8RTioMrGhG05Vr73e8m7G3qvztGAOEWTcfUv7d8qny1qbU1OCbgVwyWlVjIObVfQ8gYw?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=3oPezkan-l8j00mbBewM4g&_nc_oc=AdozTBEGstg9LX-ijGpSD6BWpJy_542RgstW1rs2b1MGha0RN3kWDbA_xa2r1jr0qIlCxDZ3c_fPm5iekgxVL2fq&ccb=10-5&oh=00_AQX0SOPU5OkbyJQIOagH0ntSo9LZUzmeetj4E_LrqTIreA&oe=6B326D41&_nc_sid=201bca",
+      "reason": "Since there is insufficient pavement width and a driveway present, a climbing plant or planter should be used to avoid obstructing the pedestrian path or driveway, especially given the presence of overhead wires and medium flood risk."
+    },
+    {
+      "id": "spot-002",
+      "lng": 100.59854363714891,
+      "lat": 13.705756443606234,
+      "size": "small",
+      "speciesId": "jik",
+      "priority": 40,
+      "conditions": {
+        "pavementWidthM": 2,
+        "overheadWires": true,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 246.6665876251916,
+        "nearStationM": 230.29915138811342
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQPxWK-tll3a1HwUpmpCPpzgtbvAJ3Id9EkTDVv67no83GHPDKbo7t5udUjWRR4cwwdKTn-cSqD6J-17ggLm7nxPPDJmGdZ8ZvIy60ajU-HbiWCJ48RKjx0s3zfO0I4QfwMrWN-Zxxh4GLiiluGKW6JjylKm478dfXLCubqK-qcnk-c?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=ZWOGeKR7p8JzCyxsqpNY_g&_nc_oc=AdorEOgcTO0FLTdZ_z8Dnpks0qxF7ImoNTLfFXrZrwaAm-6kfgJOteMJjh_mMb3WaNuxzBYvzh62Y98S3gmJLMzd&ccb=10-5&oh=00_AQXUUafJHiw32A014Q1xHrnXqbkDilYyKXZPeMpAFpa2VQ&oe=6B325DE9&_nc_sid=201bca",
+      "reason": "The chosen species, จิก (Barringtonia acutangula), is suitable here because it tolerates flooding, can safely grow under overhead wires, and fits well within the small size and 2-meter pavement width without obstructing pedestrian paths."
+    },
+    {
+      "id": "spot-003",
+      "lng": 100.59874937732695,
+      "lat": 13.70585938124463,
+      "size": "small",
+      "speciesId": "jik",
+      "priority": 40,
+      "conditions": {
+        "pavementWidthM": 1.5,
+        "overheadWires": true,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 225.11030054956169,
+        "nearStationM": 206.55229693987732
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQNNNG_bXuBBFvxPpZvbPQbZVuoX8jmrqIujzrN6jJTqJRAbvV7VxwZqKkEC6ui6fSeO-WL_a7hcX_fysDaXIIU41jwFg5YWVpHdMpxLP4CY88KZlvn-_xorRd1ONw0hunnxDzOGmn3ApPkGHocNu8qAh2TGh1bRpnSITmXXq8nBP10?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=Si5LOu0Sc-9fRI1JD20BVA&_nc_oc=AdqWYxtOUZ-OeEcl_grX5-3Pta5NYKr0-myaEjLYNcVYmcPdn7muznEeX8QDhJW7H9z3TmwgW_FXe6OuzEh5JuZx&ccb=10-5&oh=00_AQWbmUfQjGhpBZLmIZXDZoubFaBBK-59LhIb7sy7DrOf2w&oe=6B326104&_nc_sid=201bca",
+      "reason": "The species Barringtonia acutangula is suitable because it is flood tolerant, can grow under overhead wires, and with a small tree size and a pavement width of 1.5 meters, it can be accommodated without obstructing the pedestrian path."
+    },
+    {
+      "id": "spot-004",
+      "lng": 100.59895869002318,
+      "lat": 13.705955280553576,
+      "size": "small",
+      "speciesId": "sok",
+      "priority": 40,
+      "conditions": {
+        "pavementWidthM": 2,
+        "overheadWires": true,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 203.63398223713438,
+        "nearStationM": 182.83047799159908
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQNuf1mMvleV7yrtDeQp8q1hM_Hz_Z32pdsTX9YnPn5QDPkkl6an5opxU5HdRa4kq5sHl3ep96L6bT6OpI-spDs_T4di7gd5NXJrOTRf_I01w4GA4qvzh_asfAc8Z3bkj5z10FTqcDMUUEHJcQNbqMxJ7jCDa8xzNu7buHYoCXFyE_Y?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=6CsCQDq4Za_WrKFVTlvJgg&_nc_oc=Adq7FDmAXz71bEwdLzz0uZotgXHu7_9CRusYhy7uVNTaUzkusPbms2yJ0uYmAqoZ0RvsA9MwRO12wkjnT8bEUupX&ccb=10-5&oh=00_AQUslGddSKZi31WboART5kmIlwCcwIwwNIbmGqCH3JZwvQ&oe=6B3284C5&_nc_sid=201bca",
+      "reason": "Since the pavement width is 2 meters, there is enough space to plant the small Saraca indica without obstructing pedestrians, especially because it tolerates growing under wires. Its moderate size and flood tolerance being low are acceptable due to only medium flood risk nearby."
+    },
+    {
+      "id": "spot-005",
+      "lng": 100.59916758520808,
+      "lat": 13.706052033468845,
+      "size": "small",
+      "speciesId": "jik",
+      "priority": 40,
+      "conditions": {
+        "pavementWidthM": 2.5,
+        "overheadWires": true,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 179.0966659969748,
+        "nearStationM": 159.5403398722342
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQPiDKguwP09GiQzR3FJJha_xFgOcINLzu4B68GxjbsPeyVDucI_ZkAOqWXOu4DgK_8VlSr3wtiOPz0vjla_-QuPWvq-55aLkBdAZ72Nb7PlZh2sRSbACUhutwUi8N5pVZiyBmRDzTamI5l-yrvMyOvPpZe-GrCNim3l2GBWu9X0bcg?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=MBtpCSjuCNi3rc9t4WUIaQ&_nc_oc=AdrmxcQoaxVrdTFuMX4ENbRGl1Mu5j-SjgN8K7QeRCM-8AqwpYmQaGmuCaLOqPpYuoc1Cm15LjeeU6Rn9p6XPV38&ccb=10-5&oh=00_AQVQwqQoRwQkBUUVXgXmesw-LJRjgbN0MG_bMQIdVsa82Q&oe=6B327D64&_nc_sid=201bca",
+      "reason": "Barringtonia acutangula is suitable because it is flood tolerant, can grow under overhead wires without issues, and the available pavement width of 2.5 meters can accommodate its small size without obstructing pedestrians."
+    },
+    {
+      "id": "spot-006",
+      "lng": 100.59937631492342,
+      "lat": 13.706149124688395,
+      "size": "small",
+      "speciesId": "jik",
+      "priority": 40,
+      "conditions": {
+        "pavementWidthM": 2.5,
+        "overheadWires": true,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 154.69767328342442,
+        "nearStationM": 136.87372348148554
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQMaKsDAMaYObY5oAUNpjzZPY9dCOSFXbElnekujG49-ph5OARaGg8SnHke1PajIFS870beUWomyrlCxzdQNZbKEfcGt9PuKfq54PamFkpddUS2mXAwty7r69evPPOByA-yaH8Vf0upQixHRG3yHqjWA2wqhDKrNTA0xSmY5FEE75zI?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=WvdgBPh_PX6HrMiAZtr3yA&_nc_oc=AdrPNXI42Mlop5-nJ9TqOoO2iq3YthLBUyK4T3qnnKvjeSosNb-xsez5TbSKpw0NR8a6f-Z-MoZ3ZRIZOYwt4xJF&ccb=10-5&oh=00_AQXIbLEAHeCCUdRdtrY8G8XRQmFOHJcGRMa5kIqsKvMD_w&oe=6B327203&_nc_sid=201bca",
+      "reason": "The chosen species, Barringtonia acutangula, is suitable because it is flood tolerant and can grow under overhead wires, making it appropriate for the site with medium flood risk and overhead wires. Additionally, a pavement width of 2.5 meters is sufficient to accommodate this small tree without obstructing pedestrian movement."
+    },
+    {
+      "id": "spot-007",
+      "lng": 100.59958504463874,
+      "lat": 13.706246215907944,
+      "size": "none",
+      "speciesId": null,
+      "priority": 0,
+      "conditions": {
+        "pavementWidthM": 2.5,
+        "overheadWires": true,
+        "driveway": true,
+        "floodRisk": "medium",
+        "nearBusStopM": 130.52635488176932,
+        "nearStationM": 115.1769149291891
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQPdQOYtia_1Xi7MTP4pfwRlODGKBN9117AFtQc1iT7jmfWkDuklNiGpHHeo6F23fPw593lvMZwLyhQAK7ZXvkeoYYwk82B2Yhj6XnySYZvfqZclJy5ZFt0p4Xir90pSvA8RNOVCGWSACgJT-Nm0GeK8cryyXd1OaulW3Oebun1Cy_c?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=G0jTjrM7iGhk4AM8ld2Nxw&_nc_oc=AdpD49eJQ2nD2MrpyiQW7MKRIhHDlrqCTIJz-5S8C5a9uE8Fvmx88Qq_osUxmnf0e5GNOPIbsZLR8DjCUTMUGm6D&ccb=10-5&oh=00_AQV5AZxQRMKOmYUyGdEyl7pkRwrFAgeYbIyIutnPilnftw&oe=6B32862A&_nc_sid=201bca",
+      "reason": "Since there is insufficient pavement width of 2.5 meters and a driveway is present, a climbing plant or a planter should be used to avoid blocking the pedestrian path or driveway, while overhead wires and flood risk require careful placement without changing species."
+    },
+    {
+      "id": "spot-008",
+      "lng": 100.59979379136685,
+      "lat": 13.70634327255848,
+      "size": "small",
+      "speciesId": "jik",
+      "priority": 41,
+      "conditions": {
+        "pavementWidthM": 2,
+        "overheadWires": true,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 106.73894178215704,
+        "nearStationM": 95.11311643090535
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQN2s_tl7Jo7eYLAzZ7Mz64Wsy9AtLY3MRCNs1MC8E8cGvU9GN1hPShdInaSTSYgXcLWIbzs8i9JOHq09q3mZHPgGbJkqQQ1Jk6tjnKokpDs34GrpOnVXKjMOzIteHUp-TK4tahmYeIFn-2lh29ZoQfnlhYecz3bBhzLUtAU67iV9kxz?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=zQ6fXcnNpzQK1uFF_4JCsg&_nc_oc=AdqpJXntSvrcy-rME2zF9_fOnS4hLgpxRgNPmkOASymWVQS1mQJqNznIHBmcw4XSsS3uWFOwyWwbrBQnh5VXg-gr&ccb=10-5&oh=00_AQX2PVoC_vu1B1c7sdIpSQr2pCtGWN9Z6xDxbJvTLjVBMA&oe=6B327196&_nc_sid=201bca",
+      "reason": "The chosen species Barringtonia acutangula is flood tolerant and suitable under overhead wires, making it appropriate for the site conditions. With a 2-meter pavement width, it can be planted without obstructing the pedestrian path."
+    },
+    {
+      "id": "spot-009",
+      "lng": 100.60000246050834,
+      "lat": 13.706440486594577,
+      "size": "small",
+      "speciesId": "jik",
+      "priority": 47,
+      "conditions": {
+        "pavementWidthM": 1.5,
+        "overheadWires": true,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 83.65326569690546,
+        "nearStationM": 77.97251307077993
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQOfA0nPCXdi_2og8eyDt65qpJ5EhAuedAfyPKBM4go1oodF2iM_SI8L7n5OEP2R8bLM2qZg5eUqpvgHtaQxVhq-UwvT8UUYaED9CV2C7RrEB5QGm28H3wnlMNe8IYKnHo-XOSNakFgzXPFBq6oO-_WSXRikNaboTXm2U7YYvrURBNI?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=6pPnf1Sr5xEIrn_Z8Xb9Hg&_nc_oc=AdrNAyMJNZbDGXCjw81DvUjY2SFUL4OYa3OFigVaM2YkSFzg_aUwl29XxPAYMCyNuxD_geNyc85L75mY2fAeJBJY&ccb=10-5&oh=00_AQXD6rZy_E5pzr0uGt7SQoOEmVPUlNcQ70xgcuBQd6vzAw&oe=6B32867B&_nc_sid=201bca",
+      "reason": "Barringtonia acutangula is suitable because it is flood tolerant and can grow safely under overhead wires, making it appropriate for the medium flood risk and presence of overhead wires; additionally, the pavement width of 1.5 meters is sufficient for this small tree without obstructing pedestrian paths."
+    },
+    {
+      "id": "spot-010",
+      "lng": 100.60021112964981,
+      "lat": 13.706537700630674,
+      "size": "none",
+      "speciesId": null,
+      "priority": 0,
+      "conditions": {
+        "pavementWidthM": 1.0,
+        "overheadWires": true,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 62.06880940997994,
+        "nearStationM": 66.05245120106044
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQMtX5sCUsmnmL4Pje-ns2WwIEKirqBC6YfhlNr_h4XUhGdj6Y9mq33C9Ybju2UpWS3TcjD5dMtzuzjZ2O0XXJSo_9WyfyuqH0imgs3QoAkfMrnS1UTadsPRyeXGG3ZdkHB5GvJcIq7DY0uWNyGKFAfeL_lN2-Y-Rv-zJLKAYrHNmQ?stp=s1024x768_tt6&edm=AOnQwmMEAAAA&_nc_gid=lkJmZvXGY5kRIY6mjQcjjg&_nc_oc=AdoWdAv5oLoIwq7vGSw6VUHvYdiWGkuMXfkICiOvkdpHsV9Cuviv6fGtzX8GLyABIlqyVdg-w7d0fC0M6Kvcnahe&ccb=10-5&oh=00_AQXk116IgxEqCYG8diyETjO_uQAt0g589Z_krKuzhiBxng&oe=6B32818A&_nc_sid=201bca",
+      "reason": "Since the pavement is only 1 meter wide and there are overhead wires, it is best to use a planter or climbing plant to keep the pedestrian path clear while fitting the space safely under the wires."
+    },
+    {
+      "id": "spot-011",
+      "lng": 100.60042189303353,
+      "lat": 13.706630378321476,
+      "size": "none",
+      "speciesId": null,
+      "priority": 0,
+      "conditions": {
+        "pavementWidthM": null,
+        "overheadWires": true,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 44.70189003750112,
+        "nearStationM": 61.86644746091352
+      },
+      "streetPhoto": "https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQP4yErUNqzeLu5UDGtBFRDmI3l76QJBBIKsQfk_PLs-46n-SS0fWJuQN0NjgVJVCDu6WluMwBqAT_x-zQC_gTE97w1JvyFwWH33rvoPhHFM9Vx5Ne9xdYj3z8sGeNx_7TFTUB6M60ooZjSn_tduiONmxbwqRAFSaOk2rXw1wQXroQ?stp=s1024x576_tt6&edm=AOnQwmMEAAAA&_nc_gid=kvDkGWJt3sQPlkYXYBENfA&_nc_oc=AdqOwQEHQp7uPEPp0vmzJ7_HauLDRg4EddYVRzLVDyCopLko0aJPDG-VpnHQeUvpLdQYvJG6w5vas9PdH38H5KAb&ccb=10-5&oh=00_AQVSoOp8WhjK9XI3x7ykS0Bfqb_IhFhbcPNXiuE13v8OUg&oe=6B327A88&_nc_sid=201bca",
+      "reason": "Since there is no specified pavement width and overhead wires are present, it is best to recommend a planter or climbing plant to keep the pedestrian path clear and avoid conflicts with overhead wires."
+    }
+  ],
+  "species": [
+    {
+      "id": "yangna",
+      "thaiName": "ยางนา",
+      "latin": "Dipterocarpus alatus",
+      "native": true,
+      "matureHeightM": 35,
+      "canopyRadiusM": 8,
+      "floodTolerant": false,
+      "underWiresOk": false
+    },
+    {
+      "id": "pradu",
+      "thaiName": "ประดู่",
+      "latin": "Pterocarpus indicus",
+      "native": true,
+      "matureHeightM": 20,
+      "canopyRadiusM": 8,
+      "floodTolerant": false,
+      "underWiresOk": false
+    },
+    {
+      "id": "yomhin",
+      "thaiName": "ยมหิน",
+      "latin": "Chukrasia tabularis",
+      "native": true,
+      "matureHeightM": 25,
+      "canopyRadiusM": 7,
+      "floodTolerant": false,
+      "underWiresOk": false
+    },
+    {
+      "id": "tamarind",
+      "thaiName": "มะขาม",
+      "latin": "Tamarindus indica",
+      "native": false,
+      "matureHeightM": 18,
+      "canopyRadiusM": 7,
+      "floodTolerant": false,
+      "underWiresOk": false
+    },
+    {
+      "id": "inthanin",
+      "thaiName": "อินทนิล",
+      "latin": "Lagerstroemia speciosa",
+      "native": true,
+      "matureHeightM": 15,
+      "canopyRadiusM": 5,
+      "floodTolerant": true,
+      "underWiresOk": false
+    },
+    {
+      "id": "pikul",
+      "thaiName": "พิกุล",
+      "latin": "Mimusops elengi",
+      "native": true,
+      "matureHeightM": 12,
+      "canopyRadiusM": 5,
+      "floodTolerant": false,
+      "underWiresOk": false
+    },
+    {
+      "id": "wa",
+      "thaiName": "หว้า",
+      "latin": "Syzygium cumini",
+      "native": true,
+      "matureHeightM": 15,
+      "canopyRadiusM": 6,
+      "floodTolerant": true,
+      "underWiresOk": false
+    },
+    {
+      "id": "ratchaphruek",
+      "thaiName": "ราชพฤกษ์",
+      "latin": "Cassia fistula",
+      "native": true,
+      "matureHeightM": 12,
+      "canopyRadiusM": 4,
+      "floodTolerant": false,
+      "underWiresOk": false
+    },
+    {
+      "id": "jik",
+      "thaiName": "จิก",
+      "latin": "Barringtonia acutangula",
+      "native": true,
+      "matureHeightM": 8,
+      "canopyRadiusM": 4,
+      "floodTolerant": true,
+      "underWiresOk": true
+    },
+    {
+      "id": "sok",
+      "thaiName": "โสก",
+      "latin": "Saraca indica",
+      "native": true,
+      "matureHeightM": 7,
+      "canopyRadiusM": 3,
+      "floodTolerant": false,
+      "underWiresOk": true
+    }
+  ]
+}
