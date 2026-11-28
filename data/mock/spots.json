@@ -1,0 +1,381 @@
+{
+  "streetId": "mock-sukhumvit-on-nut",
+  "streetName": "Sukhumvit Road near BTS On Nut (MOCK)",
+  "generatedAt": "2026-11-28T11:00:00Z",
+  "spots": [
+    {
+      "id": "spot-001",
+      "lng": 100.598,
+      "lat": 13.7085,
+      "size": "large",
+      "conditions": {
+        "pavementWidthM": 3.6,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "low",
+        "nearBusStopM": 40,
+        "nearStationM": 520
+      },
+      "speciesId": "pradu",
+      "reason": "[MOCK] 3.6 m pavement with no wires leaves room for a large native canopy; it would shade the bus stop 40 m east through the afternoon.",
+      "priority": 78,
+      "streetPhoto": "data/mock/photos/spot-001.jpg"
+    },
+    {
+      "id": "spot-002",
+      "lng": 100.598464,
+      "lat": 13.708107,
+      "size": "small",
+      "conditions": {
+        "pavementWidthM": 2.4,
+        "overheadWires": true,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 120,
+        "nearStationM": 430
+      },
+      "speciesId": "sok",
+      "reason": "[MOCK] Overhead wires limit height here, so a small native sok fits under them and still shades the footpath.",
+      "priority": 42,
+      "streetPhoto": "data/mock/photos/spot-002.jpg"
+    },
+    {
+      "id": "spot-003",
+      "lng": 100.598929,
+      "lat": 13.707714,
+      "size": "none",
+      "conditions": {
+        "pavementWidthM": 1.2,
+        "overheadWires": false,
+        "driveway": true,
+        "floodRisk": "low",
+        "nearBusStopM": 200,
+        "nearStationM": 350
+      },
+      "speciesId": null,
+      "reason": "[MOCK] Only 1.2 m of pavement beside a driveway, which is too narrow for a tree; a planter or climbing plant would fit.",
+      "priority": 0,
+      "streetPhoto": "data/mock/photos/spot-003.jpg"
+    },
+    {
+      "id": "spot-004",
+      "lng": 100.599393,
+      "lat": 13.707321,
+      "size": "medium",
+      "conditions": {
+        "pavementWidthM": 2.8,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "high",
+        "nearBusStopM": 60,
+        "nearStationM": 280
+      },
+      "speciesId": "inthanin",
+      "reason": "[MOCK] This stretch floods often, and inthanin tolerates waterlogging; medium height suits the 2.8 m pavement near the bus stop.",
+      "priority": 71,
+      "streetPhoto": "data/mock/photos/spot-004.jpg"
+    },
+    {
+      "id": "spot-005",
+      "lng": 100.599857,
+      "lat": 13.706929,
+      "size": "large",
+      "conditions": {
+        "pavementWidthM": 3.2,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "low",
+        "nearBusStopM": 150,
+        "nearStationM": 190
+      },
+      "speciesId": "yomhin",
+      "reason": "[MOCK] Wide pavement with no wires allows a large yom hin, among the best cooling species tested in Bangkok.",
+      "priority": 66,
+      "streetPhoto": "data/mock/photos/spot-005.jpg"
+    },
+    {
+      "id": "spot-006",
+      "lng": 100.600321,
+      "lat": 13.706536,
+      "size": "small",
+      "conditions": {
+        "pavementWidthM": 2.6,
+        "overheadWires": true,
+        "driveway": false,
+        "floodRisk": "high",
+        "nearBusStopM": 90,
+        "nearStationM": 140
+      },
+      "speciesId": "jik",
+      "reason": "[MOCK] Wires overhead and frequent flooding point to jik, a small native tree that handles standing water, 140 m from the station.",
+      "priority": 74,
+      "streetPhoto": "data/mock/photos/spot-006.jpg"
+    },
+    {
+      "id": "spot-007",
+      "lng": 100.600786,
+      "lat": 13.706143,
+      "size": "none",
+      "conditions": {
+        "pavementWidthM": 1.4,
+        "overheadWires": true,
+        "driveway": true,
+        "floodRisk": "medium",
+        "nearBusStopM": 30,
+        "nearStationM": 110
+      },
+      "speciesId": null,
+      "reason": "[MOCK] A driveway, wires and 1.4 m of pavement leave no safe planting space.",
+      "priority": 0,
+      "streetPhoto": "data/mock/photos/spot-007.jpg"
+    },
+    {
+      "id": "spot-008",
+      "lng": 100.60125,
+      "lat": 13.70575,
+      "size": "medium",
+      "conditions": {
+        "pavementWidthM": 2.9,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 25,
+        "nearStationM": 60
+      },
+      "speciesId": "pikul",
+      "reason": "[MOCK] On the main walking route 60 m from BTS On Nut and next to a bus stop; dense pikul shade would cover people waiting.",
+      "priority": 92,
+      "streetPhoto": "data/mock/photos/spot-008.jpg",
+      "futureImage": "data/mock/future/spot-008.png"
+    },
+    {
+      "id": "spot-009",
+      "lng": 100.601714,
+      "lat": 13.705357,
+      "size": "large",
+      "conditions": {
+        "pavementWidthM": 3.8,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "low",
+        "nearBusStopM": 70,
+        "nearStationM": 40
+      },
+      "speciesId": "yangna",
+      "reason": "[MOCK] The widest pavement on the street, 40 m from the station entrance, with room for a large native yang na giving maximum shade.",
+      "priority": 95,
+      "streetPhoto": "data/mock/photos/spot-009.jpg",
+      "futureImage": "data/mock/future/spot-009.png"
+    },
+    {
+      "id": "spot-010",
+      "lng": 100.602179,
+      "lat": 13.704964,
+      "size": "small",
+      "conditions": {
+        "pavementWidthM": 2.2,
+        "overheadWires": true,
+        "driveway": false,
+        "floodRisk": "low",
+        "nearBusStopM": 110,
+        "nearStationM": 150
+      },
+      "speciesId": "sok",
+      "reason": "[MOCK] Wires overhead allow only a small tree; sok keeps clear of the lines.",
+      "priority": 48,
+      "streetPhoto": "data/mock/photos/spot-010.jpg"
+    },
+    {
+      "id": "spot-011",
+      "lng": 100.602643,
+      "lat": 13.704571,
+      "size": "medium",
+      "conditions": {
+        "pavementWidthM": 2.7,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "high",
+        "nearBusStopM": 180,
+        "nearStationM": 240
+      },
+      "speciesId": "wa",
+      "reason": "[MOCK] Wa handles waterlogged soil at this flood-prone spot and gives dense shade at medium height.",
+      "priority": 63,
+      "streetPhoto": "data/mock/photos/spot-011.jpg"
+    },
+    {
+      "id": "spot-012",
+      "lng": 100.603107,
+      "lat": 13.704179,
+      "size": "medium",
+      "conditions": {
+        "pavementWidthM": 3.0,
+        "overheadWires": false,
+        "driveway": true,
+        "floodRisk": "low",
+        "nearBusStopM": 220,
+        "nearStationM": 300
+      },
+      "speciesId": "ratchaphruek",
+      "reason": "[MOCK] Enough room for a medium tree beside a driveway; ratchaphruek keeps the entrance sightline clear.",
+      "priority": 37,
+      "streetPhoto": "data/mock/photos/spot-012.jpg"
+    },
+    {
+      "id": "spot-013",
+      "lng": 100.603571,
+      "lat": 13.703786,
+      "size": "large",
+      "conditions": {
+        "pavementWidthM": 3.4,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "medium",
+        "nearBusStopM": 50,
+        "nearStationM": 380
+      },
+      "speciesId": "pradu",
+      "reason": "[MOCK] Wide, wire-free pavement near a bus stop; a second large native species alternates with the yom hin up the street.",
+      "priority": 69,
+      "streetPhoto": "data/mock/photos/spot-013.jpg"
+    },
+    {
+      "id": "spot-014",
+      "lng": 100.604036,
+      "lat": 13.703393,
+      "size": "small",
+      "conditions": {
+        "pavementWidthM": 2.5,
+        "overheadWires": true,
+        "driveway": false,
+        "floodRisk": "high",
+        "nearBusStopM": 160,
+        "nearStationM": 460
+      },
+      "speciesId": "jik",
+      "reason": "[MOCK] Flood-prone with wires overhead; jik suits both limits.",
+      "priority": 52,
+      "streetPhoto": "data/mock/photos/spot-014.jpg"
+    },
+    {
+      "id": "spot-015",
+      "lng": 100.6045,
+      "lat": 13.703,
+      "size": "large",
+      "conditions": {
+        "pavementWidthM": 3.1,
+        "overheadWires": false,
+        "driveway": false,
+        "floodRisk": "low",
+        "nearBusStopM": 95,
+        "nearStationM": 540
+      },
+      "speciesId": "tamarind",
+      "reason": "[MOCK] Room for a large, tough, dense canopy; tamarind does well in hot, dry pavements.",
+      "priority": 58,
+      "streetPhoto": "data/mock/photos/spot-015.jpg"
+    }
+  ],
+  "species": [
+    {
+      "id": "yangna",
+      "thaiName": "ยางนา",
+      "latin": "Dipterocarpus alatus",
+      "native": true,
+      "matureHeightM": 35,
+      "canopyRadiusM": 8,
+      "floodTolerant": false,
+      "underWiresOk": false
+    },
+    {
+      "id": "pradu",
+      "thaiName": "ประดู่",
+      "latin": "Pterocarpus indicus",
+      "native": true,
+      "matureHeightM": 20,
+      "canopyRadiusM": 8,
+      "floodTolerant": false,
+      "underWiresOk": false
+    },
+    {
+      "id": "yomhin",
+      "thaiName": "ยมหิน",
+      "latin": "Chukrasia tabularis",
+      "native": true,
+      "matureHeightM": 25,
+      "canopyRadiusM": 7,
+      "floodTolerant": false,
+      "underWiresOk": false
+    },
+    {
+      "id": "tamarind",
+      "thaiName": "มะขาม",
+      "latin": "Tamarindus indica",
+      "native": false,
+      "matureHeightM": 18,
+      "canopyRadiusM": 7,
+      "floodTolerant": false,
+      "underWiresOk": false
+    },
+    {
+      "id": "inthanin",
+      "thaiName": "อินทนิล",
+      "latin": "Lagerstroemia speciosa",
+      "native": true,
+      "matureHeightM": 15,
+      "canopyRadiusM": 5,
+      "floodTolerant": true,
+      "underWiresOk": false
+    },
+    {
+      "id": "pikul",
+      "thaiName": "พิกุล",
+      "latin": "Mimusops elengi",
+      "native": true,
+      "matureHeightM": 12,
+      "canopyRadiusM": 5,
+      "floodTolerant": false,
+      "underWiresOk": false
+    },
+    {
+      "id": "wa",
+      "thaiName": "หว้า",
+      "latin": "Syzygium cumini",
+      "native": true,
+      "matureHeightM": 15,
+      "canopyRadiusM": 6,
+      "floodTolerant": true,
+      "underWiresOk": false
+    },
+    {
+      "id": "ratchaphruek",
+      "thaiName": "ราชพฤกษ์",
+      "latin": "Cassia fistula",
+      "native": true,
+      "matureHeightM": 12,
+      "canopyRadiusM": 4,
+      "floodTolerant": false,
+      "underWiresOk": false
+    },
+    {
+      "id": "jik",
+      "thaiName": "จิก",
+      "latin": "Barringtonia acutangula",
+      "native": true,
+      "matureHeightM": 8,
+      "canopyRadiusM": 4,
+      "floodTolerant": true,
+      "underWiresOk": true
+    },
+    {
+      "id": "sok",
+      "thaiName": "โสก",
+      "latin": "Saraca indica",
+      "native": true,
+      "matureHeightM": 7,
+      "canopyRadiusM": 3,
+      "floodTolerant": false,
+      "underWiresOk": true
+    }
+  ]
+}

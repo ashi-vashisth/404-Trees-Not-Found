@@ -1,0 +1,102 @@
+[
+  {
+    "id": "yangna",
+    "thaiName": "ยางนา",
+    "latin": "Dipterocarpus alatus",
+    "native": true,
+    "matureHeightM": 35,
+    "canopyRadiusM": 8,
+    "floodTolerant": false,
+    "underWiresOk": false
+  },
+  {
+    "id": "pradu",
+    "thaiName": "ประดู่",
+    "latin": "Pterocarpus indicus",
+    "native": true,
+    "matureHeightM": 20,
+    "canopyRadiusM": 8,
+    "floodTolerant": false,
+    "underWiresOk": false
+  },
+  {
+    "id": "yomhin",
+    "thaiName": "ยมหิน",
+    "latin": "Chukrasia tabularis",
+    "native": true,
+    "matureHeightM": 25,
+    "canopyRadiusM": 7,
+    "floodTolerant": false,
+    "underWiresOk": false
+  },
+  {
+    "id": "tamarind",
+    "thaiName": "มะขาม",
+    "latin": "Tamarindus indica",
+    "native": false,
+    "matureHeightM": 18,
+    "canopyRadiusM": 7,
+    "floodTolerant": false,
+    "underWiresOk": false
+  },
+  {
+    "id": "inthanin",
+    "thaiName": "อินทนิล",
+    "latin": "Lagerstroemia speciosa",
+    "native": true,
+    "matureHeightM": 15,
+    "canopyRadiusM": 5,
+    "floodTolerant": true,
+    "underWiresOk": false
+  },
+  {
+    "id": "pikul",
+    "thaiName": "พิกุล",
+    "latin": "Mimusops elengi",
+    "native": true,
+    "matureHeightM": 12,
+    "canopyRadiusM": 5,
+    "floodTolerant": false,
+    "underWiresOk": false
+  },
+  {
+    "id": "wa",
+    "thaiName": "หว้า",
+    "latin": "Syzygium cumini",
+    "native": true,
+    "matureHeightM": 15,
+    "canopyRadiusM": 6,
+    "floodTolerant": true,
+    "underWiresOk": false
+  },
+  {
+    "id": "ratchaphruek",
+    "thaiName": "ราชพฤกษ์",
+    "latin": "Cassia fistula",
+    "native": true,
+    "matureHeightM": 12,
+    "canopyRadiusM": 4,
+    "floodTolerant": false,
+    "underWiresOk": false
+  },
+  {
+    "id": "jik",
+    "thaiName": "จิก",
+    "latin": "Barringtonia acutangula",
+    "native": true,
+    "matureHeightM": 8,
+    "canopyRadiusM": 4,
+    "floodTolerant": true,
+    "underWiresOk": true
+  },
+  {
+    "id": "sok",
+    "thaiName": "โสก",
+    "latin": "Saraca indica",
+    "native": true,
+    "matureHeightM": 7,
+    "canopyRadiusM": 3,
+    "floodTolerant": false,
+    "underWiresOk": true
+  }
+]

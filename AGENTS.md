@@ -116,7 +116,7 @@ rom/
 
 ## 4. The contract (`shared/types.ts`)
 
-All three workstreams code against this. **Person A creates `data/mock/spots.json` matching it in the first 20 minutes** so B and C never wait.
+All three workstreams code against this. It's in `shared/types.ts` and the mock data is in `data/mock/`, so **everyone can start immediately**.
 
 ```ts
 export type SpotSize = "large" | "medium" | "small" | "none";
@@ -203,7 +203,7 @@ Each person owns one folder. **Don't edit another person's folder.** If you need
 ### Person A: Data & AI pipeline + live scan API (Python) → `pipeline/`, `data/`
 Goal: click point in, a stream of `Spot`s out, fast and reliable.
 
-1. **First 20 min:** write `shared/schema.md`, a realistic `data/mock/spots.json` (about 15 spots, all sizes) and `data/mock/events.jsonl` (the same spots as a `ScanEvent` sequence) → push.
+1. ✅ **Done:** `shared/types.ts`, `shared/schema.md`, `data/mock/spots.json` (15 mock spots), `data/mock/events.jsonl` and a starter `data/species.json` are on `main`. Start at step 2.
 2. `street.py`: Overpass `way(around:20,lat,lng)[highway]` → pick the nearest way → take ~400 m either side of the click (max `maxLengthM`) → sample a point every 25 m.
 3. `fetch.py`: per point, the nearest Mapillary image within ~20 m (`graph.mapillary.com/images?bbox=…`). Per street, buildings (`height` or `building:levels` × 3 m), bus stops and stations from Overpass, once per scan.
 4. `scan.py`: async, ~8 at once. Send the street photo (+ aerial crop) to the vision model and ask for **JSON only**, matching `SpotConditions`. Validate it, and retry once.
