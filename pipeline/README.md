@@ -21,3 +21,17 @@ To replay the fixture stream without credentials, start the same API in mock mod
 ```sh
 MOCK=1 python -m uvicorn pipeline.api:app --host 127.0.0.1 --port 8000
 ```
+
+## Prescan and illustrations
+
+Candidate clicks near BTS On Nut, Phra Khanong and Ekkamai, in longitude/latitude
+order. Start with the coverage check and replace any uncovered or duplicate
+street clicks before running the prescan.
+
+```sh
+python -m pipeline.prescan --coverage-only --click 100.5996 13.7057 --click 100.5934 13.7138 --click 100.5855 13.7205
+python -m pipeline.prescan --click 100.5996 13.7057 --click 100.5934 13.7138 --click 100.5855 13.7205
+python -m pipeline.future_images
+```
+
+Commit the resulting `data/cache/` JSON, geometry and WebP files for offline replay.

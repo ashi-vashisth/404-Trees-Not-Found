@@ -22,3 +22,7 @@ Applied the §8 rules using the existing ten species. Unknown widths and drivewa
 ## Person A · Step 6 · API
 
 Added live and fixture SSE, offline cache lookup by street geometry, atomic cache file writes, CORS, and validated survival uploads. The mock API returned all 15 spot events, a no_photo event, done, and an unclear survival response without credentials. The 16 recommendation tests still pass.
+
+## Person A · Step 7 · prescan and future images
+
+Added a coverage-first prescan CLI and image editing for each cache's three highest-priority planting spots. Selected candidate clicks near BTS On Nut, Phra Khanong and Ekkamai. The coverage command stopped before contacting Mapillary because the root .env is absent. The image command stopped for the missing OpenAI key. No verified cache files or illustrations were produced.
